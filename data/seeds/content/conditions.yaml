@@ -1,0 +1,430 @@
+# Health conditions used to connect public health surveillance, care settings and programmes.
+# Descriptions are qualitative and educational. No prevalence or mortality figures are stored here;
+# statistics come only from ingested datasets (for example BRFSS via data.cdc.gov).
+# icd10_codes are WHO ICD-10 three-character categories (the classification used for U.S. mortality
+# coding). ICD-10-CM, used for U.S. morbidity coding, differs in places; differences are noted in
+# details.surveillance_and_data. brfss_question holds a question id exactly as it appears in the
+# data.cdc.gov BRFSS prevalence dataset (dttw-5yxu), or null. MONDO mappings live elsewhere.
+table: conditions
+sources:
+  - {slug: cdc-diabetes, name: Diabetes, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/diabetes/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-heart-disease, name: Heart Disease, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/heart-disease/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-stroke, name: Stroke, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/stroke/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-high-blood-pressure, name: High Blood Pressure, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/high-blood-pressure/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-copd, name: COPD, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/copd/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nhlbi-copd, name: "COPD (health topic)", publisher: "National Heart, Lung, and Blood Institute", url: "https://www.nhlbi.nih.gov/health/copd", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-asthma, name: Asthma, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/asthma/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-kidney-disease, name: Chronic Kidney Disease, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/kidney-disease/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: niddk-ckd, name: "Chronic Kidney Disease (CKD)", publisher: National Institute of Diabetes and Digestive and Kidney Diseases, url: "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-mental-health, name: Mental Health, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/mental-health/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nimh-depression, name: Depression, publisher: National Institute of Mental Health, url: "https://www.nimh.nih.gov/health/topics/depression", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-obesity, name: Obesity, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/obesity/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-flu, name: Influenza (Flu), publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/flu/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-fluview, name: FluView, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/fluview/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-covid, name: COVID-19, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/covid/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-measles, name: Measles, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/measles/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-tb, name: Tuberculosis, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/tb/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-hiv, name: HIV, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/hiv/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-overdose, name: Overdose Prevention, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/overdose-prevention/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-alzheimers, name: "Alzheimer's Disease and Dementia", publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/alzheimers-dementia/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-arthritis, name: Arthritis, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/arthritis/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: who-icd10-browser, name: ICD-10 Version 2019 browser, publisher: World Health Organization, url: "https://icd.who.int/browse10/2019/en", license: WHO terms of use, access_method: manual}
+  - {slug: cdc-icd-10-cm, name: "ICD-10-CM", publisher: "Centers for Disease Control and Prevention, National Center for Health Statistics", url: "https://www.cdc.gov/nchs/icd/icd-10-cm/index.html", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ---------------------------------------------------------------- chronic conditions
+  - slug: diabetes-mellitus
+    name: Diabetes mellitus
+    category: Chronic disease
+    summary: A group of conditions in which blood glucose is too high because the body does not make enough insulin or cannot use it well. Type 2 diabetes is the most common form.
+    icd10_codes: [E10, E11, E12, E13, E14]
+    brfss_question: DIABETE4
+    details:
+      what_it_is: Diabetes is a chronic metabolic condition. Type 1 diabetes results from autoimmune destruction of insulin-producing cells; type 2 diabetes involves insulin resistance and relative insulin deficiency; gestational diabetes arises during pregnancy. Over time, high blood glucose can damage the heart, blood vessels, kidneys, eyes and nerves.
+      public_health_significance: Diabetes is among the most common chronic diseases in the United States, a leading cause of kidney failure, lower-limb amputation and adult blindness, and a major driver of health care spending. Type 2 diabetes can often be prevented or delayed through lifestyle change.
+      prevention:
+        - Lifestyle change programmes for people with prediabetes, such as the National Diabetes Prevention Program
+        - Healthy eating, physical activity and weight management
+        - Screening adults at increased risk for prediabetes and type 2 diabetes
+        - Self-management education and regular eye, foot and kidney checks to prevent complications
+      surveillance_and_data:
+        - BRFSS question DIABETE4 (ever told by a doctor you have diabetes) provides state-level self-reported prevalence
+        - National surveys and death certificates provide national estimates and mortality data
+        - "ICD-10 categories E10-E14 are used here (WHO ICD-10, including E12 malnutrition-related diabetes); ICD-10-CM omits E12 and E14 and adds E08 (due to underlying condition) and E09 (drug or chemical induced)"
+      care_settings: [physician-office, federally-qualified-health-center, retail-pharmacy, clinical-laboratory, dialysis-facility, general-acute-care-hospital]
+      programs: [chronic-disease-prevention, brfss, vital-statistics]
+    sources: [cdc-diabetes, cdc-brfss, who-icd10-browser, cdc-icd-10-cm]
+    related: ["program:chronic-disease-prevention", "program:brfss", "condition:chronic-kidney-disease", "condition:obesity", "facility:physician-office", "payer:medicare", "standard:icd-10-cm"]
+    last_verified: 2026-12-20
+  - slug: coronary-heart-disease
+    name: Coronary heart disease
+    category: Chronic disease
+    summary: Narrowing or blockage of the arteries that supply the heart, usually caused by atherosclerosis. It can cause chest pain (angina) and heart attacks.
+    icd10_codes: [I20, I21, I22, I23, I24, I25]
+    brfss_question: CVDCRHD4
+    details:
+      what_it_is: Coronary heart disease (coronary artery disease) occurs when plaque builds up in the coronary arteries, reducing blood flow to the heart muscle. A sudden blockage causes a myocardial infarction (heart attack).
+      public_health_significance: Heart disease is a leading cause of death in the United States. Major risk factors — high blood pressure, high cholesterol, smoking, diabetes, obesity and physical inactivity — are largely modifiable.
+      prevention:
+        - Blood pressure and cholesterol control
+        - Tobacco cessation
+        - Physical activity and heart-healthy diet
+        - Diabetes management
+        - Recognising heart attack symptoms and calling emergency services promptly
+      surveillance_and_data:
+        - BRFSS question CVDCRHD4 (ever told you had angina or coronary heart disease); the calculated variable _MICHD combines coronary heart disease and heart attack
+        - Death certificates coded to ICD-10 I20-I25 support mortality surveillance
+        - Hospital discharge and claims data track procedures and admissions
+      care_settings: [physician-office, general-acute-care-hospital, freestanding-emergency-department, inpatient-rehabilitation-facility, federally-qualified-health-center]
+      programs: [chronic-disease-prevention, tobacco-control, brfss, vital-statistics]
+    sources: [cdc-heart-disease, cdc-brfss, who-icd10-browser]
+    related: ["program:chronic-disease-prevention", "program:tobacco-control", "condition:hypertension", "condition:diabetes-mellitus", "facility:general-acute-care-hospital", "payer:medicare"]
+    last_verified: 2026-12-20
+  - slug: stroke
+    name: Stroke
+    category: Chronic disease
+    summary: Damage to the brain caused by interrupted blood supply (ischemic stroke) or bleeding (hemorrhagic stroke). Rapid treatment reduces disability.
+    icd10_codes: [I60, I61, I62, I63, I64]
+    brfss_question: CVDSTRK3
+    details:
+      what_it_is: A stroke occurs when a blood vessel supplying the brain is blocked or bursts, so brain cells are deprived of oxygen. Ischemic strokes are the most common type. Transient ischemic attacks are temporary warning events.
+      public_health_significance: Stroke is a leading cause of death and of serious long-term disability in the United States. Outcomes depend strongly on how quickly people reach a hospital able to provide time-sensitive treatment, making stroke a key test of emergency and hospital system performance.
+      prevention:
+        - Blood pressure control (the most important modifiable risk factor)
+        - Tobacco cessation
+        - Management of atrial fibrillation, diabetes and cholesterol
+        - Public education on recognising stroke signs (for example BE FAST) and calling emergency services
+      surveillance_and_data:
+        - BRFSS question CVDSTRK3 (ever told you had a stroke)
+        - "Acute stroke mortality uses ICD-10 I60-I64; I69 (sequelae of cerebrovascular disease) is excluded here because it describes late effects rather than acute events"
+        - Hospital stroke registries and quality programmes such as the Paul Coverdell National Acute Stroke Program
+      care_settings: [general-acute-care-hospital, critical-access-hospital, inpatient-rehabilitation-facility, skilled-nursing-facility, home-health-agency, physician-office]
+      programs: [chronic-disease-prevention, tobacco-control, brfss, vital-statistics]
+    sources: [cdc-stroke, cdc-brfss, who-icd10-browser]
+    related: ["program:chronic-disease-prevention", "condition:hypertension", "facility:general-acute-care-hospital", "facility:inpatient-rehabilitation-facility", "safety:diagnostic-safety", "payer:medicare"]
+    last_verified: 2026-12-20
+  - slug: hypertension
+    name: Hypertension (high blood pressure)
+    category: Chronic disease
+    summary: Persistently elevated pressure in the arteries. It usually has no symptoms but raises the risk of heart disease, stroke and kidney disease.
+    icd10_codes: [I10, I11, I12, I13, I15]
+    brfss_question: _RFHYPE6
+    details:
+      what_it_is: Hypertension is a condition in which the force of blood against artery walls is consistently too high. It is diagnosed by repeated blood pressure measurement and is often called a silent condition because many people are unaware they have it.
+      public_health_significance: High blood pressure is very common among U.S. adults and is a major modifiable risk factor for heart disease, stroke and chronic kidney disease. Many people with hypertension do not have it under control, making detection and control a public health priority.
+      prevention:
+        - Regular blood pressure screening, including self-measured blood pressure monitoring
+        - Reducing sodium intake, healthy diet and physical activity
+        - Limiting alcohol and avoiding tobacco
+        - Team-based care and medication adherence support for people with hypertension
+      surveillance_and_data:
+        - "BRFSS calculated variable _RFHYPE6 (adults told they have high blood pressure), which is present in the data.cdc.gov dataset; the underlying question BPHIGH6 is not exposed there. The hypertension module is asked in odd-numbered years"
+        - "ICD-10 I10-I15 (hypertensive diseases); there is no category I14"
+        - National examination surveys measure blood pressure directly to estimate undiagnosed hypertension
+      care_settings: [physician-office, federally-qualified-health-center, retail-pharmacy, urgent-care-center]
+      programs: [chronic-disease-prevention, brfss]
+    sources: [cdc-high-blood-pressure, cdc-brfss, who-icd10-browser]
+    related: ["program:chronic-disease-prevention", "program:brfss", "condition:stroke", "condition:coronary-heart-disease", "condition:chronic-kidney-disease", "technology:remote-patient-monitoring", "facility:physician-office"]
+    last_verified: 2026-12-20
+  - slug: copd
+    name: Chronic obstructive pulmonary disease (COPD)
+    category: Chronic disease
+    summary: A group of lung diseases, mainly emphysema and chronic bronchitis, that block airflow and make breathing difficult.
+    icd10_codes: [J43, J44]
+    brfss_question: CHCCOPD3
+    details:
+      what_it_is: COPD is a chronic, progressive lung disease characterised by persistent airflow limitation. It includes emphysema, which damages the air sacs, and chronic bronchitis, which inflames the airways. Symptoms include shortness of breath, cough and sputum.
+      public_health_significance: COPD is a leading cause of death and disability in the United States. Cigarette smoking is the main cause, with occupational exposures, air pollution and genetic factors also contributing. Exacerbations drive emergency visits and hospital admissions.
+      prevention:
+        - Preventing tobacco initiation and supporting cessation
+        - Reducing exposure to secondhand smoke, occupational dusts and fumes and air pollution
+        - Vaccination against influenza, COVID-19 and pneumococcal disease to prevent exacerbations
+        - Pulmonary rehabilitation and inhaler technique education
+      surveillance_and_data:
+        - BRFSS question CHCCOPD3 (ever told you have COPD, emphysema or chronic bronchitis)
+        - "ICD-10 J43 (emphysema) and J44 (other COPD) are used here; some CDC mortality definitions use J40-J44, also counting bronchitis categories J40-J42"
+      care_settings: [physician-office, general-acute-care-hospital, inpatient-rehabilitation-facility, home-health-agency, skilled-nursing-facility, hospice]
+      programs: [tobacco-control, chronic-disease-prevention, brfss, immunization-programs]
+    sources: [cdc-copd, nhlbi-copd, cdc-brfss, who-icd10-browser]
+    related: ["program:tobacco-control", "program:brfss", "condition:asthma", "facility:home-health-agency", "payer:medicare", "program:environmental-health"]
+    last_verified: 2026-12-20
+  - slug: asthma
+    name: Asthma
+    category: Chronic disease
+    summary: A chronic lung condition in which the airways become inflamed and narrow, causing episodes of wheezing, breathlessness, chest tightness and coughing.
+    icd10_codes: [J45, J46]
+    brfss_question: _CASTHM1
+    details:
+      what_it_is: Asthma is a chronic inflammatory disease of the airways. Attacks are triggered by allergens, respiratory infections, tobacco smoke, air pollution, exercise and other factors. It can be controlled with medication and trigger management.
+      public_health_significance: Asthma affects both children and adults, causes missed school and work days, and is a common reason for emergency department visits. Burden is unequal, with higher rates in some communities linked to housing and environmental exposures.
+      prevention:
+        - Asthma action plans and guideline-based controller medications
+        - Reducing exposure to triggers such as tobacco smoke, mould and outdoor air pollution
+        - Home-based environmental interventions
+        - Influenza vaccination
+      surveillance_and_data:
+        - "BRFSS calculated variable _CASTHM1 (adults told they currently have asthma); the related variable _LTASTH1 measures lifetime asthma. The question ASTHNOW is not exposed in the data.cdc.gov dataset"
+        - "ICD-10 J45 (asthma) and J46 (status asthmaticus); ICD-10-CM has no J46 and codes status asthmaticus within J45"
+      care_settings: [physician-office, childrens-hospital, freestanding-emergency-department, urgent-care-center, federally-qualified-health-center, retail-pharmacy]
+      programs: [chronic-disease-prevention, environmental-health, brfss, tobacco-control]
+    sources: [cdc-asthma, cdc-brfss, who-icd10-browser]
+    related: ["program:environmental-health", "program:brfss", "condition:copd", "facility:childrens-hospital", "payer:medicaid", "program:tobacco-control"]
+    last_verified: 2026-12-20
+  - slug: chronic-kidney-disease
+    name: Chronic kidney disease (CKD)
+    category: Chronic disease
+    summary: Gradual loss of kidney function over time. Advanced disease can lead to kidney failure requiring dialysis or a transplant.
+    icd10_codes: [N18]
+    brfss_question: CHCKDNY2
+    details:
+      what_it_is: CKD means the kidneys are damaged and cannot filter blood as well as they should. It is staged by estimated glomerular filtration rate and markers of kidney damage. Diabetes and high blood pressure are the most common causes. End-stage kidney disease requires dialysis or transplantation.
+      public_health_significance: CKD is common and often undiagnosed in its early stages. People with kidney failure depend on regular dialysis treatments, making them highly vulnerable to disruptions such as power and water outages, disasters and health system cyber incidents. Medicare covers most people with end-stage renal disease regardless of age.
+      prevention:
+        - Control of blood glucose and blood pressure
+        - Testing people at risk (such as those with diabetes or hypertension) with blood and urine tests
+        - Avoiding medications that harm the kidneys where possible
+        - Emergency planning for dialysis patients
+      surveillance_and_data:
+        - BRFSS question CHCKDNY2 (ever told you have kidney disease); self-report under-counts CKD because early disease is often undiagnosed
+        - The United States Renal Data System and CMS data track end-stage kidney disease
+        - "ICD-10 N18 (chronic kidney disease); N18 is subdivided by stage in ICD-10-CM"
+      care_settings: [dialysis-facility, physician-office, clinical-laboratory, general-acute-care-hospital, federally-qualified-health-center]
+      programs: [chronic-disease-prevention, brfss]
+    sources: [cdc-kidney-disease, niddk-ckd, cdc-brfss, who-icd10-browser]
+    related: ["facility:dialysis-facility", "condition:diabetes-mellitus", "condition:hypertension", "payer:medicare", "guidance:extreme-weather-utility-loss", "program:chronic-disease-prevention"]
+    last_verified: 2026-12-20
+  - slug: depression
+    name: Depression
+    category: Mental health
+    summary: A common but serious mood disorder that causes persistent sadness or loss of interest and affects how people feel, think and handle daily activities.
+    icd10_codes: [F32, F33]
+    brfss_question: ADDEPEV3
+    details:
+      what_it_is: Major depressive disorder involves symptoms such as persistent low mood, loss of interest, changes in sleep and appetite, fatigue and difficulty concentrating, lasting at least two weeks. It may occur as a single episode or recur. It is treatable with psychotherapy, medication or both.
+      public_health_significance: Depression is one of the most common mental health conditions and a leading cause of disability. It is linked to suicide risk and frequently co-occurs with chronic physical conditions and substance use disorders.
+      prevention:
+        - Screening for depression in primary care with systems for follow-up
+        - Integrated behavioural health in primary care
+        - Access to crisis services such as the 988 Suicide & Crisis Lifeline
+        - Community and social support programmes
+      surveillance_and_data:
+        - BRFSS question ADDEPEV3 (ever told you have a depressive disorder)
+        - National surveys such as the National Survey on Drug Use and Health measure major depressive episodes
+        - "ICD-10 F32 (depressive episode) and F33 (recurrent depressive disorder)"
+      care_settings: [physician-office, federally-qualified-health-center, psychiatric-hospital, general-acute-care-hospital]
+      programs: [brfss, injury-prevention]
+    sources: [nimh-depression, cdc-mental-health, cdc-brfss, who-icd10-browser]
+    related: ["org:samhsa", "facility:psychiatric-hospital", "facility:federally-qualified-health-center", "condition:opioid-use-disorder", "program:brfss", "technology:telehealth-platforms"]
+    last_verified: 2026-12-20
+  - slug: obesity
+    name: Obesity
+    category: Chronic disease
+    summary: A chronic condition of excess body fat, commonly screened for in adults using body mass index (BMI) of 30 or higher. It raises the risk of many other conditions.
+    icd10_codes: [E66]
+    brfss_question: _BMI5CAT
+    details:
+      what_it_is: Obesity is a complex chronic disease influenced by genetics, behaviour, medications, sleep and the social and physical environment. In adults it is commonly classified using BMI calculated from height and weight, although BMI is a screening measure rather than a diagnostic test of body fat.
+      public_health_significance: Obesity is common among U.S. adults and children and increases the risk of type 2 diabetes, heart disease, stroke, some cancers and osteoarthritis. Prevalence differs across communities, reflecting differences in access to healthy food and safe places for activity.
+      prevention:
+        - Community access to healthy, affordable food and safe places for physical activity
+        - Breastfeeding support and healthy early care environments
+        - Clinical screening and evidence-based treatment including behavioural, pharmacological and surgical options
+      surveillance_and_data:
+        - "BRFSS calculated variable _BMI5CAT (weight classification by BMI) from self-reported height and weight; self-report tends to understate BMI relative to measured values"
+        - National examination surveys measure height and weight directly
+        - "ICD-10 E66 (obesity)"
+      care_settings: [physician-office, federally-qualified-health-center, general-acute-care-hospital, ambulatory-surgical-center]
+      programs: [chronic-disease-prevention, maternal-child-health, brfss]
+    sources: [cdc-obesity, cdc-brfss, who-icd10-browser]
+    related: ["program:chronic-disease-prevention", "program:brfss", "condition:diabetes-mellitus", "condition:arthritis", "condition:coronary-heart-disease", "facility:physician-office"]
+    last_verified: 2026-12-20
+  - slug: arthritis
+    name: Arthritis
+    category: Chronic disease
+    summary: A group of more than 100 conditions that cause joint pain and inflammation, the most common being osteoarthritis, with rheumatoid arthritis, gout, lupus and fibromyalgia also included.
+    icd10_codes: [M05, M06, M15, M16, M17, M18, M19]
+    brfss_question: _DRDXAR2
+    details:
+      what_it_is: Arthritis refers to conditions affecting joints and surrounding tissues. Osteoarthritis involves breakdown of joint cartilage; rheumatoid arthritis is an autoimmune disease causing joint inflammation. Symptoms include pain, stiffness and reduced range of motion.
+      public_health_significance: Arthritis is a leading cause of work disability and limits daily activities for many adults. It commonly co-occurs with heart disease, diabetes and obesity, and physical activity is an effective but under-used way to reduce pain and improve function.
+      prevention:
+        - Physical activity and evidence-based self-management education programmes
+        - Weight management to reduce load on joints
+        - Injury prevention to protect joints
+        - Early diagnosis and treatment of inflammatory arthritis
+      surveillance_and_data:
+        - "BRFSS calculated variable _DRDXAR2 (adults told they have arthritis); the underlying question HAVARTH4 is not exposed in the data.cdc.gov dataset"
+        - "ICD-10 categories chosen here: M05 and M06 (rheumatoid arthritis) and M15-M19 (osteoarthritis/arthrosis); surveillance definitions of doctor-diagnosed arthritis are broader and include gout, lupus and fibromyalgia"
+      care_settings: [physician-office, ambulatory-surgical-center, inpatient-rehabilitation-facility, home-health-agency]
+      programs: [chronic-disease-prevention, brfss, injury-prevention]
+    sources: [cdc-arthritis, cdc-brfss, who-icd10-browser]
+    related: ["program:chronic-disease-prevention", "program:brfss", "condition:obesity", "facility:ambulatory-surgical-center", "payer:medicare", "safety:falls-prevention"]
+    last_verified: 2026-12-20
+  - slug: alzheimer-disease
+    name: "Alzheimer's disease"
+    category: Neurological
+    summary: A progressive brain disease and the most common cause of dementia, gradually impairing memory, thinking and the ability to carry out daily tasks.
+    icd10_codes: [G30]
+    brfss_question: null
+    details:
+      what_it_is: "Alzheimer's disease is a neurodegenerative disease marked by the accumulation of amyloid plaques and tau tangles in the brain and loss of neurons. It typically begins with memory problems and progresses to severe impairment requiring full-time care."
+      public_health_significance: "Alzheimer's disease is a leading cause of death among older adults and a major driver of long-term care needs. Much of the care is provided by unpaid family caregivers, and people living with dementia are especially vulnerable during evacuations and disasters."
+      prevention:
+        - Managing cardiovascular risk factors such as high blood pressure, which are associated with cognitive decline
+        - Physical activity, hearing care and social engagement
+        - Early detection and care planning
+        - Caregiver support programmes
+      surveillance_and_data:
+        - "No question in the data.cdc.gov BRFSS prevalence dataset; BRFSS optional Cognitive Decline and Caregiver modules collect related data in participating states"
+        - Death certificates coded to ICD-10 G30 support mortality surveillance
+        - Medicare claims are used in research on diagnosed dementia
+      care_settings: [physician-office, skilled-nursing-facility, home-health-agency, hospice, psychiatric-hospital]
+      programs: [chronic-disease-prevention, vital-statistics]
+    sources: [cdc-alzheimers, who-icd10-browser]
+    related: ["org:nih", "facility:skilled-nursing-facility", "facility:hospice", "payer:medicare", "payer:medicaid", "guidance:evacuation-shelter-in-place"]
+    last_verified: 2026-12-20
+  # ---------------------------------------------------------------- infectious diseases
+  - slug: influenza
+    name: Influenza
+    category: Infectious disease
+    summary: A contagious respiratory illness caused by influenza viruses that circulates seasonally and can cause pandemics when a novel strain emerges.
+    icd10_codes: [J09, J10, J11]
+    brfss_question: null
+    details:
+      what_it_is: Influenza is caused by influenza A and B viruses spread mainly by respiratory droplets. It causes fever, cough, sore throat and body aches, and can lead to pneumonia and hospitalisation, especially among older adults, young children, pregnant people and those with chronic conditions.
+      public_health_significance: Seasonal influenza places recurring strain on hospitals and outpatient care each winter. Novel influenza A viruses with pandemic potential are a core focus of national preparedness planning.
+      prevention:
+        - Annual influenza vaccination for people aged 6 months and older, as recommended
+        - Hand hygiene, respiratory etiquette and staying home when sick
+        - Antiviral treatment for people at higher risk
+        - Infection prevention and control in health care settings
+      surveillance_and_data:
+        - "CDC FluView integrates virologic surveillance from clinical and public health laboratories, outpatient influenza-like illness surveillance, hospitalisation surveillance and mortality data"
+        - Syndromic surveillance and wastewater testing provide additional early signals
+        - "Novel influenza A virus infection is nationally notifiable; ICD-10 J09 (zoonotic or pandemic influenza), J10 (seasonal influenza virus identified) and J11 (virus not identified)"
+        - "BRFSS does not measure influenza illness; the calculated variable _FLSHOT7 measures flu vaccination among adults aged 65 and older"
+      care_settings: [physician-office, urgent-care-center, retail-pharmacy, general-acute-care-hospital, clinical-laboratory, public-health-department]
+      programs: [immunization-programs, syndromic-surveillance, nndss, wastewater-surveillance, hospital-preparedness-program]
+    sources: [cdc-flu, cdc-fluview, who-icd10-browser]
+    related: ["program:immunization-programs", "program:syndromic-surveillance", "guidance:pandemic-preparedness", "guidance:surge-capacity-planning", "org:who", "facility:retail-pharmacy"]
+    last_verified: 2026-12-20
+  - slug: covid-19
+    name: COVID-19
+    category: Infectious disease
+    summary: A respiratory disease caused by the SARS-CoV-2 coronavirus, first identified in 2019, which caused a global pandemic and continues to circulate.
+    icd10_codes: [U07]
+    brfss_question: null
+    details:
+      what_it_is: COVID-19 is caused by SARS-CoV-2 and spreads mainly through respiratory particles. Illness ranges from mild to severe and can affect many organ systems; some people experience long-term symptoms (Long COVID).
+      public_health_significance: The COVID-19 pandemic tested every part of the Healthcare and Public Health Sector — hospital surge capacity, supply chains for personal protective equipment, laboratory testing, public health data systems and the health workforce — and accelerated telehealth and public health data modernization.
+      prevention:
+        - Vaccination as recommended
+        - Improving indoor ventilation and air filtration
+        - Testing, treatment for people at higher risk, and staying home when sick
+        - Infection prevention and control in health care settings
+      surveillance_and_data:
+        - National Wastewater Surveillance System tracks community SARS-CoV-2 levels
+        - Hospital reporting, emergency department syndromic surveillance and death certificates track severe outcomes
+        - "ICD-10 emergency code U07.1 (COVID-19, virus identified); the three-character category is U07. ICD-10-CM uses U07.1 and U09.9 (post COVID-19 condition)"
+      care_settings: [general-acute-care-hospital, physician-office, urgent-care-center, retail-pharmacy, skilled-nursing-facility, clinical-laboratory]
+      programs: [immunization-programs, wastewater-surveillance, syndromic-surveillance, nndss, strategic-national-stockpile]
+    sources: [cdc-covid, who-icd10-browser, cdc-icd-10-cm]
+    related: ["program:wastewater-surveillance", "program:strategic-national-stockpile", "guidance:pandemic-preparedness", "guidance:crisis-standards-of-care", "technology:telehealth-platforms", "regulation:prep-act"]
+    last_verified: 2026-12-20
+  - slug: measles
+    name: Measles
+    category: Infectious disease
+    summary: A highly contagious viral disease that causes fever and a characteristic rash and can lead to serious complications. It is preventable with the MMR vaccine.
+    icd10_codes: [B05]
+    brfss_question: null
+    details:
+      what_it_is: Measles is caused by the measles virus and spreads through the air when an infected person breathes, coughs or sneezes. Complications include pneumonia, encephalitis and death, especially in young children.
+      public_health_significance: Measles is one of the most contagious human diseases. Measles elimination in the United States depends on maintaining high vaccination coverage; importations and pockets of low coverage lead to outbreaks that require intensive public health response.
+      prevention:
+        - Two doses of measles, mumps and rubella (MMR) vaccine as recommended
+        - School and child care vaccination requirements
+        - Rapid case identification, isolation, contact tracing and post-exposure prophylaxis
+        - Airborne infection isolation and screening in health care facilities
+      surveillance_and_data:
+        - Measles is nationally notifiable; clinicians report suspected cases promptly to the health department under state reporting rules
+        - Public health laboratories confirm cases and genotype viruses
+        - Immunization Information Systems and school coverage surveys monitor vaccination coverage
+        - "ICD-10 B05 (measles)"
+      care_settings: [physician-office, childrens-hospital, urgent-care-center, freestanding-emergency-department, public-health-department, clinical-laboratory]
+      programs: [immunization-programs, nndss, laboratory-response-network]
+    sources: [cdc-measles, who-icd10-browser]
+    related: ["program:immunization-programs", "program:nndss", "journey:public-health-case-reporting", "facility:public-health-department", "safety:healthcare-associated-infections", "org:who"]
+    last_verified: 2026-12-20
+  - slug: tuberculosis
+    name: Tuberculosis (TB)
+    category: Infectious disease
+    summary: A bacterial disease caused by Mycobacterium tuberculosis that usually affects the lungs. It can exist as latent infection or active disease and is preventable and curable.
+    icd10_codes: [A15, A16, A17, A18, A19]
+    brfss_question: null
+    details:
+      what_it_is: TB spreads through the air when a person with active pulmonary TB coughs or speaks. Many infected people have latent TB infection, which is not contagious but can progress to active disease. Treatment requires several months of antibiotics; drug-resistant TB is harder to treat.
+      public_health_significance: TB is a leading infectious cause of death worldwide. In the United States, public health TB programmes provide case management and directly observed therapy, and treating latent TB infection is a central strategy for elimination.
+      prevention:
+        - Testing and treatment of latent TB infection in people at higher risk
+        - Contact investigation around active cases
+        - Directly observed therapy to ensure treatment completion
+        - Airborne infection control in health care and congregate settings
+      surveillance_and_data:
+        - TB is nationally notifiable and reported through the National Tuberculosis Surveillance System
+        - Public health laboratories perform culture, drug susceptibility testing and genotyping
+        - "ICD-10 A15-A19 (respiratory, nervous system, other organ and miliary tuberculosis)"
+      care_settings: [public-health-department, clinical-laboratory, general-acute-care-hospital, federally-qualified-health-center, physician-office]
+      programs: [nndss, laboratory-response-network]
+    sources: [cdc-tb, who-icd10-browser]
+    related: ["program:nndss", "facility:public-health-department", "facility:clinical-laboratory", "org:who", "org:cdc", "safety:healthcare-associated-infections"]
+    last_verified: 2026-12-20
+  - slug: hiv-infection
+    name: HIV infection
+    category: Infectious disease
+    summary: Infection with the human immunodeficiency virus, which attacks the immune system. Without treatment it can progress to AIDS; with effective treatment people can live long, healthy lives.
+    icd10_codes: [B20, B21, B22, B23, B24]
+    brfss_question: null
+    details:
+      what_it_is: HIV is transmitted through certain body fluids, mainly through sexual contact, sharing injection equipment and from mother to child. Antiretroviral therapy suppresses the virus; people who maintain an undetectable viral load do not transmit HIV sexually.
+      public_health_significance: HIV remains a public health priority with marked disparities across populations and regions. National strategy focuses on diagnosis, rapid treatment, prevention with pre-exposure prophylaxis and rapid outbreak response.
+      prevention:
+        - Routine HIV testing in health care settings
+        - Pre-exposure and post-exposure prophylaxis
+        - Rapid linkage to antiretroviral treatment and viral suppression
+        - Syringe services programmes and condom distribution
+      surveillance_and_data:
+        - HIV diagnoses are reportable in all states and reported to CDC through the National HIV Surveillance System
+        - Laboratories report CD4 and viral load results that support monitoring of care outcomes
+        - "BRFSS question HIVTST7 (ever tested for HIV) measures testing, not infection, so brfss_question is null"
+        - "ICD-10 B20-B24 (HIV disease); ICD-10-CM uses B20 for HIV disease and Z21 for asymptomatic HIV infection status"
+      care_settings: [federally-qualified-health-center, physician-office, clinical-laboratory, public-health-department, retail-pharmacy]
+      programs: [nndss]
+    sources: [cdc-hiv, who-icd10-browser, cdc-icd-10-cm]
+    related: ["org:hrsa", "org:cdc", "program:nndss", "facility:federally-qualified-health-center", "payer:medicaid", "regulation:hipaa-privacy-rule"]
+    last_verified: 2026-12-20
+  # ---------------------------------------------------------------- substance use
+  - slug: opioid-use-disorder
+    name: Opioid use disorder
+    category: Substance use
+    summary: A chronic, treatable condition involving a problematic pattern of opioid use that causes significant impairment or distress. It greatly increases the risk of overdose.
+    icd10_codes: [F11]
+    brfss_question: null
+    details:
+      what_it_is: Opioid use disorder involves loss of control over opioid use, cravings, continued use despite harm, tolerance and withdrawal. It may involve prescription opioids, heroin or illicitly manufactured fentanyl. Medications for opioid use disorder (buprenorphine, methadone and naltrexone) are effective treatments.
+      public_health_significance: Opioid overdose has been a major cause of preventable death in the United States, driven increasingly by illicitly manufactured fentanyl. Expanding access to medications for opioid use disorder and naloxone are central public health strategies.
+      prevention:
+        - Safer opioid prescribing in line with clinical practice guidelines
+        - Prescription drug monitoring programmes
+        - Naloxone distribution and training
+        - Access to medications for opioid use disorder, including in emergency departments
+        - Harm reduction services and linkage to care
+      surveillance_and_data:
+        - Fatal overdoses are tracked through death certificates and medical examiner and coroner reports
+        - Nonfatal overdoses are tracked through emergency department syndromic surveillance and EMS data
+        - National surveys such as the National Survey on Drug Use and Health estimate substance use disorder
+        - "ICD-10 F11 (mental and behavioural disorders due to use of opioids); overdose deaths are coded with underlying-cause codes for poisoning plus T40 drug codes, not F11"
+        - "Substance use disorder treatment records may be protected by 42 CFR Part 2 in addition to HIPAA"
+      care_settings: [physician-office, federally-qualified-health-center, freestanding-emergency-department, general-acute-care-hospital, psychiatric-hospital, retail-pharmacy]
+      programs: [overdose-prevention, syndromic-surveillance, vital-statistics]
+    sources: [cdc-overdose, who-icd10-browser]
+    related: ["program:overdose-prevention", "org:samhsa", "regulation:42-cfr-part-2", "guidance:controlled-substance-security", "facility:retail-pharmacy", "condition:depression"]
+    last_verified: 2026-12-20

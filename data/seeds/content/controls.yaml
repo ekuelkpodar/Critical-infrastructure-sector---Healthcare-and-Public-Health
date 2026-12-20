@@ -1,0 +1,1195 @@
+table: security_controls
+# Defensive security controls for healthcare organizations, mapped to NIST CSF 2.0 functions and the
+# HHS Healthcare and Public Health Sector Cybersecurity Performance Goals (CPGs).
+sources:
+  - {slug: nist-sp-800-66r2-pub, name: "NIST SP 800-66 Rev. 2, Implementing the HIPAA Security Rule: A Cybersecurity Resource Guide", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/66/r2/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-61r3-pub, name: "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: onc-sra-tool, name: Security Risk Assessment Tool, publisher: Assistant Secretary for Technology Policy / Office of the National Coordinator for Health IT (with HHS OCR), url: "https://www.healthit.gov/topic/privacy-security-and-hipaa/security-risk-assessment-tool", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: onc-safer-guides, name: SAFER Guides (Safety Assurance Factors for EHR Resilience), publisher: Assistant Secretary for Technology Policy / Office of the National Coordinator for Health IT, url: "https://www.healthit.gov/topic/safety/safer-guides", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-premarket-guidance-doc, name: "Cybersecurity in Medical Devices: Quality System Considerations and Content of Premarket Submissions (guidance)", publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cybersecurity-medical-devices-quality-system-considerations-and-content-premarket-submissions", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-postmarket-guidance-doc, name: Postmarket Management of Cybersecurity in Medical Devices (guidance), publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/postmarket-management-cybersecurity-medical-devices", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ---------------------------------------------------------------- Govern
+  - slug: cybersecurity-governance
+    name: Cybersecurity governance
+    category: Governance
+    summary: Leadership assigns clear accountability for cybersecurity, sets risk appetite, funds the program and reviews cyber risk alongside patient safety, quality and financial risk.
+    details:
+      csf_function: Govern
+      objective: Give cybersecurity the authority, resources and leadership visibility it needs, and connect it to clinical and enterprise risk decisions.
+      threats_addressed: [ransomware, third-party-compromise, legacy-systems, ehr-outage]
+      description: Governance names an accountable executive and a security leader, documents the HIPAA security official, defines responsibilities across IT, clinical engineering, privacy, compliance and clinical operations, and establishes a committee or board reporting cadence. Cyber risk is expressed in terms of care delivery, patient safety and financial resilience so that boards can weigh it against other priorities.
+      implementation_considerations:
+        - Designate the HIPAA security official and a deputy and document their authority
+        - Include clinical leadership, such as the chief medical or nursing information officer, in security governance
+        - Report a small set of meaningful measures to the board, such as multifactor coverage, patch timeliness and restore test results
+        - Fold cybersecurity into capital planning for device and system replacement
+      roles:
+        - Board or governing body
+        - Chief executive and accountable executive
+        - Chief information security officer or HIPAA security official
+        - Clinical, compliance and privacy leaders
+      evidence:
+        - Charter and membership of the security governance committee
+        - Board minutes showing cyber risk review
+        - Approved policies and program plan with budget
+      verification:
+        - Confirm the security official is named and policies are reviewed on schedule
+        - Check that board reporting occurs at the stated interval
+      standards:
+        - NIST CSF 2.0 Govern function (GV.OC, GV.RM, GV.RR, GV.PO, GV.OV)
+        - HICP 2023, Practice 10 (Cybersecurity Oversight and Governance)
+        - "HIPAA Security Rule, 45 CFR 164.308(a)(2) assigned security responsibility"
+      hhs_cpg: none
+      limitations: Governance structures accomplish little without sustained funding, skilled staff and follow-through on decisions.
+      patient_safety_note: Governance should give clinical leaders a formal voice so that security decisions are tested for their effect on care workflows before they are mandated.
+    sources: [nist-csf, hhs-405d, hhs-hipaa]
+    related:
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:hicp-405d"
+      - "GUIDED_BY regulation:hipaa-security-rule"
+      - control:risk-analysis
+      - control:incident-response-plans
+      - threat:third-party-compromise
+    last_verified: 2026-12-20
+
+  - slug: risk-analysis
+    name: HIPAA security risk analysis
+    category: Governance
+    summary: An accurate and thorough assessment of risks to the confidentiality, integrity and availability of electronic protected health information, followed by a risk management plan. It is a required implementation specification under the HIPAA Security Rule.
+    details:
+      csf_function: Identify
+      objective: Understand where ePHI lives, what threatens it, how likely and harmful those threats are, and what will be done about them.
+      threats_addressed: [ransomware, data-exfiltration, legacy-systems, medical-device-vulnerabilities, cloud-misconfiguration]
+      description: The risk analysis inventories systems and data flows that create, receive, maintain or transmit ePHI, identifies threats and vulnerabilities, evaluates current controls, and rates likelihood and impact. A risk management plan then records decisions, owners and timelines. HHS OCR has repeatedly cited missing or incomplete risk analyses in enforcement actions.
+      implementation_considerations:
+        - Cover the whole enterprise, including medical devices, cloud services, business associates and remote work
+        - Update the analysis when systems, threats or the organization change, not only on a fixed calendar
+        - Smaller practices can use the HHS Security Risk Assessment Tool as a starting point
+        - Link each identified risk to a tracked remediation item
+      roles:
+        - HIPAA security official
+        - IT, clinical engineering and application owners
+        - Privacy and compliance officers
+        - Executive risk owners
+      evidence:
+        - Dated risk analysis report with scope and methodology
+        - Risk register and risk management plan with owners and status
+      verification:
+        - Confirm scope includes all ePHI systems, including devices and cloud
+        - Sample remediation items to check they were completed or formally accepted
+      standards:
+        - "HIPAA Security Rule, 45 CFR 164.308(a)(1)(ii)(A) risk analysis and (B) risk management"
+        - NIST SP 800-66 Rev. 2
+        - NIST SP 800-30 Rev. 1 (Guide for Conducting Risk Assessments)
+        - NIST CSF 2.0 ID.RA
+      hhs_cpg: none
+      limitations: A risk analysis is only as good as the inventory and honesty behind it, and it reduces no risk until the management plan is carried out.
+      patient_safety_note: Include availability of clinical systems and safety impacts, not only confidentiality, so that risks to care delivery are ranked appropriately.
+    sources: [hhs-hipaa, nist-sp-800-66r2-pub, onc-sra-tool]
+    related:
+      - "GUIDED_BY regulation:hipaa-security-rule"
+      - "GUIDED_BY regulation:nist-sp-800-66r2"
+      - "GUIDED_BY regulation:hipaa-security-rule-nprm-2025"
+      - control:asset-inventory
+      - control:cybersecurity-governance
+      - threat:legacy-systems
+    last_verified: 2026-12-20
+
+  - slug: vendor-risk-management
+    name: Vendor and third-party risk management
+    category: Governance
+    summary: A program to identify, assess, contract with and monitor vendors, business associates and service providers according to how critical they are to care delivery, revenue and data protection.
+    details:
+      csf_function: Govern
+      objective: Reduce the chance and impact of security failures at third parties, including concentration risk where many organizations rely on the same provider.
+      threats_addressed: [third-party-compromise, software-supply-chain, cloud-misconfiguration, data-exfiltration]
+      description: Vendors are inventoried and tiered by criticality and data access. Critical vendors receive security due diligence before contracting and periodically afterwards, contracts set minimum security and incident notification requirements, and contingency arrangements are documented for vendors whose loss would interrupt care or cash flow. The 2024 Change Healthcare incident illustrated how a single clearinghouse can become a sector-wide dependency.
+      implementation_considerations:
+        - Tier vendors by clinical impact, financial impact and volume of PHI handled
+        - Use standard questionnaires or shared assessments to reduce burden on both sides
+        - Require multifactor authentication and logged, least-privilege remote access for vendor staff
+        - Identify alternate clearinghouses, pharmacies or service routes for critical transactions where feasible
+      roles:
+        - Procurement and contracting
+        - Security and privacy teams
+        - Business owners of each vendor relationship
+        - Legal counsel
+      evidence:
+        - Vendor inventory with criticality tiers
+        - Completed assessments and remediation follow-ups
+        - Contract clauses for security and incident notification
+      verification:
+        - Check that all critical vendors have a current assessment
+        - Confirm contingency plans exist for top-tier vendors
+      standards:
+        - NIST CSF 2.0 GV.SC (Cybersecurity Supply Chain Risk Management)
+        - NIST SP 800-161 Rev. 1
+        - HSCC Health Industry Cybersecurity Supply Chain Risk Management Guide
+      hhs_cpg: essential
+      limitations: Assessments capture a point in time and rely partly on vendor attestations; they cannot eliminate dependence on a provider.
+      patient_safety_note: When planning to disconnect a compromised vendor, involve clinical and revenue cycle leaders so fallback workflows are ready and patients are not left without services such as prescriptions.
+    sources: [hhs-cpg, nist-csf, hhs-405d]
+    related:
+      - "GUIDED_BY regulation:hhs-cpgs"
+      - "GUIDED_BY regulation:nist-csf-2"
+      - threat:third-party-compromise
+      - control:business-associate-agreements
+      - technology:healthcare-clearinghouses
+      - guidance:third-party-concentration-risk
+    last_verified: 2026-12-20
+
+  - slug: business-associate-agreements
+    name: Business associate agreements
+    category: Governance
+    summary: Contracts required by HIPAA between covered entities and the business associates that handle protected health information on their behalf, setting out permitted uses, safeguards and breach reporting duties.
+    details:
+      csf_function: Govern
+      objective: Ensure every party that handles PHI on the organization's behalf is contractually bound to protect it and to report incidents.
+      threats_addressed: [third-party-compromise, data-exfiltration, cloud-misconfiguration]
+      description: A business associate agreement (BAA) establishes permitted uses and disclosures, requires appropriate Security Rule safeguards, obliges reporting of security incidents and breaches, and flows requirements down to subcontractors. BAAs are a legal baseline; organizations increasingly add security requirements and notification timelines beyond the minimum.
+      implementation_considerations:
+        - Maintain a register of all business associates and their agreements
+        - Use a standard template reviewed by counsel and add security terms for critical vendors
+        - Confirm cloud providers hosting PHI sign BAAs
+        - Define practical incident notification timelines and contacts
+      roles:
+        - Privacy officer
+        - Legal counsel
+        - Procurement
+      evidence:
+        - Signed BAAs for every business associate
+        - BAA register reconciled against the vendor inventory
+      verification:
+        - Reconcile accounts payable or vendor lists against the BAA register to find gaps
+      standards:
+        - "HIPAA Security Rule, 45 CFR 164.308(b) and 164.314(a)"
+        - "HIPAA Privacy Rule, 45 CFR 164.504(e)"
+      hhs_cpg: essential
+      limitations: A signed agreement assigns obligations but does not by itself verify that safeguards exist.
+      patient_safety_note: Contract negotiations should not delay access to services needed for care; use pre-approved templates to keep procurement moving.
+    sources: [hhs-hipaa, hhs-cpg]
+    related:
+      - "GUIDED_BY regulation:hipaa-security-rule"
+      - "GUIDED_BY regulation:hipaa-privacy-rule"
+      - "GUIDED_BY regulation:hipaa-breach-notification-rule"
+      - control:vendor-risk-management
+      - threat:third-party-compromise
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- Identify
+  - slug: asset-inventory
+    name: IT asset inventory
+    category: Asset management
+    summary: A complete, current inventory of hardware, software, cloud services and data stores, with owners and criticality, so the organization knows what it must protect.
+    details:
+      csf_function: Identify
+      objective: Know every asset, who owns it and how important it is to care delivery and business operations.
+      threats_addressed: [legacy-systems, ransomware, cloud-misconfiguration, software-supply-chain]
+      description: The inventory combines automated discovery with authoritative records from procurement and configuration management. Each asset records owner, location, operating system and software versions, support status and whether it handles ePHI or supports critical clinical services.
+      implementation_considerations:
+        - Combine network discovery, endpoint agents and cloud provider inventories
+        - Record end-of-support dates to drive replacement planning
+        - Mark systems that support critical clinical services to guide restoration priorities
+      roles:
+        - IT operations
+        - Application owners
+        - Security team
+      evidence:
+        - Inventory with ownership and criticality fields populated
+        - Reconciliation reports between discovery tools and records
+      verification:
+        - Compare discovered assets against the inventory and track unknown devices to resolution
+      standards:
+        - NIST CSF 2.0 ID.AM
+        - HICP 2023, Practice 5 (Asset Management)
+      hhs_cpg: enhanced
+      limitations: Inventories decay quickly without automation and process discipline.
+      patient_safety_note: Active discovery scans can disrupt some clinical devices; coordinate with clinical engineering and prefer passive methods on device networks.
+    sources: [hhs-cpg, hhs-405d, nist-csf]
+    related:
+      - "GUIDED_BY regulation:hhs-cpgs"
+      - "GUIDED_BY regulation:hicp-405d"
+      - control:medical-device-inventory
+      - control:vulnerability-management
+      - threat:legacy-systems
+    last_verified: 2026-12-20
+
+  - slug: medical-device-inventory
+    name: Medical device inventory
+    category: Asset management
+    summary: An inventory of networked medical devices that records model, software version, network connectivity, manufacturer support status and clinical use, maintained jointly by clinical engineering and IT.
+    details:
+      csf_function: Identify
+      objective: Give clinical engineering and security a shared, accurate view of connected medical devices and their risks.
+      threats_addressed: [medical-device-vulnerabilities, legacy-systems, software-supply-chain]
+      description: Building on the clinical engineering equipment management system, the inventory adds cybersecurity attributes such as operating system, open network services, whether ePHI is stored, Manufacturer Disclosure Statement for Medical Device Security (MDS2) data, SBOM availability and end-of-support dates.
+      implementation_considerations:
+        - Use passive network monitoring designed for medical devices to supplement manual records
+        - Capture MDS2 forms and SBOMs at procurement
+        - Link devices to clinical departments so impact can be judged quickly
+      roles:
+        - Clinical engineering (biomedical engineering)
+        - IT security
+        - Supply chain and procurement
+      evidence:
+        - Device inventory with cybersecurity fields
+        - MDS2 and SBOM records for device models
+      verification:
+        - Sample devices on the floor and confirm they appear accurately in the inventory
+      standards:
+        - HICP 2023, Practice 9 (Network Connected Medical Devices)
+        - IEC 80001-1:2021
+        - NIST CSF 2.0 ID.AM
+      hhs_cpg: enhanced
+      limitations: Device software details may be incomplete without manufacturer disclosure.
+      patient_safety_note: Inventory work must never interrupt devices in clinical use; schedule physical checks with clinical staff and avoid active scanning unless the manufacturer confirms it is safe.
+    sources: [fda-device-cybersecurity, hhs-405d, hhs-cpg]
+    related:
+      - "GUIDED_BY regulation:iec-80001-1"
+      - "GUIDED_BY regulation:fda-postmarket-cybersecurity-guidance"
+      - technology:iomt-devices
+      - threat:medical-device-vulnerabilities
+      - control:clinical-engineering-it-collaboration
+      - control:sbom-management
+    last_verified: 2026-12-20
+
+  - slug: sbom-management
+    name: Software Bill of Materials management
+    category: Supply chain
+    summary: Collecting and using Software Bills of Materials (SBOMs), machine-readable lists of the software components in a product, to understand exposure when new vulnerabilities are announced.
+    details:
+      csf_function: Identify
+      objective: Quickly determine which devices and applications contain a vulnerable component.
+      threats_addressed: [software-supply-chain, medical-device-vulnerabilities, legacy-systems]
+      description: Under section 524B of the Federal Food, Drug, and Cosmetic Act, manufacturers of cyber devices must provide an SBOM in premarket submissions, and FDA guidance describes SBOM expectations. Healthcare delivery organizations can request SBOMs in procurement, store them alongside the asset and device inventories, and match them against vulnerability advisories.
+      implementation_considerations:
+        - Add SBOM delivery and update expectations to procurement contracts
+        - Store SBOMs in a format that can be searched automatically
+        - Combine SBOM matches with manufacturer guidance before acting, since a component may not be exploitable in context
+      roles:
+        - Procurement
+        - Clinical engineering
+        - Vulnerability management team
+      evidence:
+        - SBOM repository linked to inventory records
+        - Records of advisory-to-SBOM matching
+      verification:
+        - Test that a sample advisory can be matched to affected assets within a defined time
+      standards:
+        - "FD&C Act section 524B (cyber devices)"
+        - FDA premarket cybersecurity guidance
+        - NTIA Minimum Elements for a Software Bill of Materials (2021)
+      hhs_cpg: none
+      limitations: SBOMs vary in quality and completeness and do not state whether a vulnerability is exploitable.
+      patient_safety_note: An SBOM match is a trigger for coordinated analysis with the manufacturer, not for unilateral changes to clinical devices.
+    sources: [fda-device-cybersecurity, fda-premarket-guidance-doc]
+    related:
+      - "GUIDED_BY regulation:fdca-524b-cyber-devices"
+      - "GUIDED_BY regulation:fda-premarket-cybersecurity-guidance"
+      - threat:software-supply-chain
+      - control:medical-device-inventory
+      - control:vulnerability-management
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- Protect
+  - slug: multifactor-authentication
+    name: Multifactor authentication
+    category: Identity and access
+    summary: Requiring two or more independent factors, such as a password plus a hardware key or authenticator app, before granting access. It is one of the most effective protections against stolen passwords.
+    details:
+      csf_function: Protect
+      objective: Prevent stolen or guessed passwords alone from granting access to email, remote access, cloud services and privileged functions.
+      threats_addressed: [credential-compromise, phishing, ransomware, business-email-compromise]
+      description: Multifactor authentication is prioritized for internet-facing access, email, remote access, cloud applications, privileged accounts and third-party access. Phishing-resistant methods such as FIDO2 security keys or smart cards offer stronger protection than codes sent by text message.
+      implementation_considerations:
+        - Start with remote access, email and administrator accounts, then expand
+        - Offer clinician-friendly methods such as badge tap plus PIN on shared workstations
+        - Avoid allowing unlimited push approvals; use number matching or phishing-resistant factors
+        - Pair with strong help-desk verification for factor resets
+      roles:
+        - Identity and access management team
+        - Clinical informatics
+        - Service desk
+      evidence:
+        - Coverage reports showing enforcement by application and user group
+        - Documented exceptions with compensating controls
+      verification:
+        - Test that sign-in without a second factor is refused for in-scope systems
+        - Review exception list periodically
+      standards:
+        - NIST CSF 2.0 PR.AA
+        - NIST SP 800-63B
+        - HICP 2023, Practice 3 (Access Management)
+        - "HIPAA Security Rule, 45 CFR 164.312(d) person or entity authentication"
+      hhs_cpg: essential
+      limitations: Multifactor authentication can still be undermined by social engineering of the help desk or by session token theft.
+      patient_safety_note: Design emergency access and fast re-authentication so clinicians are not locked out during urgent care; test workflows in clinical areas before enforcement.
+    sources: [hhs-cpg, hhs-405d, nist-csf]
+    related:
+      - "GUIDED_BY regulation:hhs-cpgs"
+      - "GUIDED_BY regulation:hipaa-security-rule"
+      - threat:credential-compromise
+      - threat:phishing
+      - technology:identity-access-management
+      - control:help-desk-verification
+    last_verified: 2026-12-20
+
+  - slug: privileged-access-management
+    name: Privileged access management
+    category: Identity and access
+    summary: Controls that separate, protect and monitor administrative accounts, so that powerful access is used only when needed and by verified people.
+    details:
+      csf_function: Protect
+      objective: Limit the damage an intruder or mistake can cause by restricting and watching administrative privileges.
+      threats_addressed: [ransomware, credential-compromise, insider-misuse, third-party-compromise]
+      description: Administrators use separate privileged accounts from their everyday accounts, privileged credentials are stored and rotated in a vault, just-in-time elevation is used where possible, and privileged sessions are logged. Vendor administrative access is brokered and recorded.
+      implementation_considerations:
+        - Inventory all privileged, service and vendor accounts
+        - Remove local administrator rights from standard workstations where clinical applications allow
+        - Protect directory services and backup administration with the strongest controls
+      roles:
+        - Identity team
+        - System administrators
+        - Security operations
+      evidence:
+        - Privileged account inventory
+        - Vault and session logs
+      verification:
+        - Confirm administrators do not use privileged accounts for email or web browsing
+      standards:
+        - NIST CSF 2.0 PR.AA
+        - NIST SP 800-53 Rev. 5 AC-6 (Least Privilege)
+        - HICP 2023, Practice 3 (Access Management)
+      hhs_cpg: essential
+      limitations: Service accounts embedded in clinical applications can be hard to rotate without vendor support.
+      patient_safety_note: Some legacy clinical applications require elevated rights; test changes with the vendor and clinical users before removing them.
+    sources: [hhs-cpg, hhs-405d, nist-csf]
+    related:
+      - "GUIDED_BY regulation:hhs-cpgs"
+      - "GUIDED_BY regulation:nist-csf-2"
+      - threat:ransomware
+      - threat:credential-compromise
+      - control:multifactor-authentication
+      - control:identity-lifecycle
+    last_verified: 2026-12-20
+
+  - slug: identity-lifecycle
+    name: Identity lifecycle management
+    category: Identity and access
+    summary: Processes that create, change and remove accounts as people join, move within and leave the organization, including employees, students, contractors and vendor staff.
+    details:
+      csf_function: Protect
+      objective: Ensure every person has unique credentials and only the access their current role requires, and that access ends promptly when it is no longer needed.
+      threats_addressed: [credential-compromise, insider-misuse, help-desk-social-engineering]
+      description: Identity lifecycle management connects human resources, credentialing and contractor records to account provisioning. Role-based access templates speed onboarding of clinicians, and termination triggers immediate disabling of accounts and badges. Shared generic accounts are minimized.
+      implementation_considerations:
+        - Integrate HR and medical staff credentialing systems with identity management
+        - Define role templates with clinical informatics
+        - Include residents, students, travel nurses and contractors whose access changes frequently
+      roles:
+        - Human resources
+        - Medical staff office
+        - Identity and access management team
+      evidence:
+        - Provisioning and deprovisioning records with timestamps
+        - List of remaining shared accounts with justification
+      verification:
+        - Compare recent terminations to account status to confirm timely disabling
+      standards:
+        - "HIPAA Security Rule, 45 CFR 164.308(a)(3) workforce security and (a)(4) information access management"
+        - NIST CSF 2.0 PR.AA
+        - HICP 2023, Practice 3 (Access Management)
+      hhs_cpg: essential
+      limitations: Manual processes and contractor turnover create gaps unless reviews catch them.
+      patient_safety_note: New clinicians need access on day one; streamlined role-based provisioning prevents unsafe workarounds such as credential sharing.
+    sources: [hhs-cpg, hhs-hipaa, hhs-405d]
+    related:
+      - "GUIDED_BY regulation:hipaa-security-rule"
+      - "GUIDED_BY regulation:hhs-cpgs"
+      - threat:insider-misuse
+      - control:access-reviews
+      - technology:identity-access-management
+    last_verified: 2026-12-20
+
+  - slug: access-reviews
+    name: Access reviews
+    category: Identity and access
+    summary: Periodic reviews by managers and system owners to confirm that each person's access is still appropriate, with removal of anything unneeded.
+    details:
+      csf_function: Protect
+      objective: Catch excessive, outdated or orphaned access that lifecycle processes missed.
+      threats_addressed: [insider-misuse, credential-compromise, third-party-compromise]
+      description: System owners and managers certify user access on a defined schedule, with higher frequency for privileged and vendor accounts. Reviews include EHR security classes, file shares and cloud applications.
+      implementation_considerations:
+        - Provide reviewers with readable reports rather than raw permission lists
+        - Prioritize privileged, vendor and dormant accounts
+        - Track and verify removal of revoked access
+      roles:
+        - System owners
+        - Department managers
+        - Identity team
+      evidence:
+        - Signed-off review records and removal tickets
+      verification:
+        - Sample reviewed accounts to confirm revocations were applied
+      standards:
+        - "HIPAA Security Rule, 45 CFR 164.308(a)(4) information access management"
+        - NIST SP 800-53 Rev. 5 AC-2 (Account Management)
+      hhs_cpg: none
+      limitations: Reviews can become rubber-stamp exercises if reviewers lack context or time.
+      patient_safety_note: Before removing clinical access flagged as unused, confirm the person does not cover occasional shifts or on-call duties.
+    sources: [hhs-hipaa, nist-sp-800-66r2-pub]
+    related:
+      - "GUIDED_BY regulation:hipaa-security-rule"
+      - threat:insider-misuse
+      - control:identity-lifecycle
+      - control:privileged-access-management
+    last_verified: 2026-12-20
+
+  - slug: help-desk-verification
+    name: Help-desk identity verification
+    category: Identity and access
+    summary: Strong procedures for verifying a caller's identity before the IT service desk resets passwords, unlocks accounts or enrolls new multifactor devices.
+    details:
+      csf_function: Protect
+      objective: Prevent impersonators from using the service desk to take over accounts.
+      threats_addressed: [help-desk-social-engineering, credential-compromise]
+      description: Verification relies on factors an impersonator is unlikely to have, such as a callback to a phone number on record, confirmation by a manager, video verification against a badge photo or in-person checks for high-risk changes. Resets of multifactor factors and privileged accounts receive the strictest treatment, and account owners are notified of changes.
+      implementation_considerations:
+        - Do not rely on information that is publicly available or commonly leaked, such as date of birth or employee ID
+        - Write scripts that give staff permission to decline and escalate without blame
+        - Provide self-service reset with strong verification to reduce call volume
+      roles:
+        - Service desk leadership and agents
+        - Identity team
+        - Security operations
+      evidence:
+        - Documented verification procedure
+        - Reset and enrollment logs with verification method recorded
+      verification:
+        - Periodic quality review of recorded calls or tickets against the procedure
+      standards:
+        - NIST SP 800-63B (authenticator recovery)
+        - NIST CSF 2.0 PR.AA
+      hhs_cpg: none
+      limitations: Stricter verification can frustrate legitimate users and depends on accurate contact records.
+      patient_safety_note: Provide a fast, verified route for clinicians locked out during patient care, such as verification by the charge nurse or house supervisor in person.
+    sources: [hhs-cpg, health-isac, nist-csf]
+    related:
+      - "GUIDED_BY regulation:nist-csf-2"
+      - threat:help-desk-social-engineering
+      - control:multifactor-authentication
+      - control:security-awareness-training
+    last_verified: 2026-12-20
+
+  - slug: network-segmentation
+    name: Network segmentation
+    category: Network protection
+    summary: Dividing the network into zones, such as clinical systems, medical devices, administrative systems, building systems and guest Wi-Fi, and allowing only necessary traffic between them.
+    details:
+      csf_function: Protect
+      objective: Contain intrusions and protect systems that cannot defend themselves, such as legacy medical devices.
+      threats_addressed: [ransomware, medical-device-vulnerabilities, legacy-systems, third-party-compromise]
+      description: Segmentation uses VLANs, firewalls and access control to create zones with defined allowed flows. Medical devices are grouped by function and risk, building automation is separated, and vendor connections terminate in controlled zones. Segmentation is designed from documented data flows so required clinical connections keep working.
+      implementation_considerations:
+        - Map device-to-system data flows with clinical engineering before writing rules
+        - Phase changes unit by unit with rollback plans
+        - Separate backup infrastructure and management networks from general user networks
+      roles:
+        - Network engineering
+        - Clinical engineering
+        - Security architecture
+      evidence:
+        - Network zone diagrams and firewall rule sets with justifications
+        - Change records for segmentation projects
+      verification:
+        - Test that disallowed paths are blocked and required clinical flows succeed
+      standards:
+        - NIST CSF 2.0 PR.IR
+        - HICP 2023, Practice 6 (Network Management)
+        - IEC 80001-1:2021
+        - NIST SP 800-207 (Zero Trust Architecture)
+      hhs_cpg: enhanced
+      limitations: Segmentation requires ongoing rule maintenance and accurate flow knowledge; overly broad rules give a false sense of security.
+      patient_safety_note: Blocking a required flow can stop device data, alarms or results reaching clinicians; validate changes with clinical engineering and test in a maintenance window.
+    sources: [hhs-cpg, hhs-405d, fda-device-cybersecurity]
+    related:
+      - "GUIDED_BY regulation:hhs-cpgs"
+      - "GUIDED_BY regulation:iec-80001-1"
+      - threat:ransomware
+      - threat:medical-device-vulnerabilities
+      - technology:iomt-devices
+      - technology:building-automation
+    last_verified: 2026-12-20
+
+  - slug: secure-configuration
+    name: Secure configuration management
+    category: Platform security
+    summary: Establishing hardened baseline configurations for systems and controlling changes to them, so that unnecessary services, default passwords and risky settings are removed.
+    details:
+      csf_function: Protect
+      objective: Reduce attack surface and prevent configuration drift.
+      threats_addressed: [cloud-misconfiguration, ransomware, software-supply-chain, legacy-systems]
+      description: Organizations adopt baselines such as CIS Benchmarks adapted to clinical needs, apply them through automated tools, and route changes through change management with testing. Default credentials are changed and unused services disabled.
+      implementation_considerations:
+        - Maintain separate baselines for clinical workstations, servers and kiosks
+        - Monitor for drift automatically
+        - Stage updates to pilot groups before broad deployment
+      roles:
+        - Infrastructure teams
+        - Change advisory board
+        - Security engineering
+      evidence:
+        - Approved baselines and compliance reports
+        - Change records with testing results
+      verification:
+        - Scan a sample of systems for compliance with their baseline
+      standards:
+        - NIST CSF 2.0 PR.PS
+        - NIST SP 800-53 Rev. 5 CM-2 and CM-6
+        - CIS Benchmarks
+      hhs_cpg: enhanced
+      limitations: Strict baselines may conflict with vendor requirements for clinical applications.
+      patient_safety_note: Clinical application vendors may require specific settings; confirm support before hardening and keep a tested rollback path.
+    sources: [hhs-cpg, nist-csf]
+    related:
+      - "GUIDED_BY regulation:hhs-cpgs"
+      - "GUIDED_BY regulation:nist-csf-2"
+      - threat:cloud-misconfiguration
+      - control:cloud-security-posture
+      - control:patch-management
+    last_verified: 2026-12-20
+
+  - slug: patch-management
+    name: Patch management
+    category: Platform security
+    summary: Applying software updates that fix security flaws, prioritized by risk and coordinated with clinical operations and manufacturers.
+    details:
+      csf_function: Protect
+      objective: Close known vulnerabilities before they can be used, starting with internet-facing systems and known exploited vulnerabilities.
+      threats_addressed: [ransomware, legacy-systems, medical-device-vulnerabilities, credential-compromise]
+      description: Patches are tested, scheduled and deployed according to severity and exposure, with the CISA Known Exploited Vulnerabilities catalog used to set priorities. Medical devices are patched only with manufacturer-validated updates through clinical engineering.
+      implementation_considerations:
+        - Define timelines by severity and exposure, with fastest action for internet-facing systems
+        - Use maintenance windows agreed with clinical departments
+        - Track exceptions with compensating controls for systems that cannot be patched
+      roles:
+        - IT operations
+        - Clinical engineering
+        - Application owners
+      evidence:
+        - Patch compliance reports by system group
+        - Exception register
+      verification:
+        - Measure time from release to deployment for critical patches
+      standards:
+        - NIST SP 800-40 Rev. 4 (Guide to Enterprise Patch Management Planning)
+        - HICP 2023, Practice 7 (Vulnerability Management)
+        - NIST CSF 2.0 PR.PS
+      hhs_cpg: essential
+      limitations: Some systems cannot be patched because of vendor support, validation or clinical uptime constraints.
+      patient_safety_note: Patching medical devices requires manufacturer coordination and clinical engineering involvement; never apply unvalidated updates to devices in clinical use.
+    sources: [hhs-cpg, hhs-405d, fda-device-cybersecurity]
+    related:
+      - "GUIDED_BY regulation:hhs-cpgs"
+      - "GUIDED_BY regulation:fda-postmarket-cybersecurity-guidance"
+      - threat:ransomware
+      - threat:legacy-systems
+      - control:vulnerability-management
+    last_verified: 2026-12-20
+
+  - slug: email-security
+    name: Email security
+    category: Messaging protection
+    summary: Technical controls that reduce spoofed, malicious and fraudulent email, including sender authentication, filtering, sandboxing and warning banners.
+    details:
+      csf_function: Protect
+      objective: Stop most malicious email before it reaches staff and make the rest easier to recognize and report.
+      threats_addressed: [phishing, business-email-compromise, ransomware, credential-compromise]
+      description: Organizations publish SPF, DKIM and DMARC records moving toward an enforcing DMARC policy, filter inbound messages for malicious links and attachments, flag external senders, and provide a report button. Outbound email containing PHI is encrypted.
+      implementation_considerations:
+        - Move DMARC from monitoring to enforcement in stages
+        - Integrate reported messages with automated triage
+        - Use secure messaging for PHI sent outside the organization
+      roles:
+        - Messaging administrators
+        - Security operations
+      evidence:
+        - DMARC configuration and reports
+        - Filtering statistics and reported-message metrics
+      verification:
+        - Check DMARC policy status and test filtering with safe simulations
+      standards:
+        - HICP 2023, Practice 1 (Email Protection Systems)
+        - NIST SP 800-177 Rev. 1 (Trustworthy Email)
+        - NIST CSF 2.0 PR.PS
+      hhs_cpg: essential
+      limitations: Filters cannot catch every message, especially those sent from legitimately compromised partner accounts.
+      patient_safety_note: Make sure aggressive filtering does not quarantine legitimate referrals, results or communications from partner organizations; monitor quarantines for clinical messages.
+    sources: [hhs-cpg, hhs-405d]
+    related:
+      - "GUIDED_BY regulation:hhs-cpgs"
+      - "GUIDED_BY regulation:hicp-405d"
+      - threat:phishing
+      - threat:business-email-compromise
+      - control:security-awareness-training
+    last_verified: 2026-12-20
+
+  - slug: encryption
+    name: Encryption
+    category: Data protection
+    summary: Protecting data at rest and in transit with strong, current encryption so that lost devices, intercepted traffic or stolen storage do not expose patient information.
+    details:
+      csf_function: Protect
+      objective: Keep ePHI unreadable to unauthorized parties wherever it is stored or transmitted.
+      threats_addressed: [data-exfiltration, cloud-misconfiguration, insider-misuse]
+      description: Full-disk encryption on laptops and mobile devices, encryption of databases and backups, and TLS for data in transit. Under HHS breach guidance, PHI encrypted consistent with that guidance is not considered unsecured, which can affect breach notification obligations.
+      implementation_considerations:
+        - Prioritize portable devices, removable media, backups and external interfaces
+        - Manage keys separately from the data they protect
+        - Retire outdated protocols on interfaces with partners
+      roles:
+        - Infrastructure and endpoint teams
+        - Security engineering
+      evidence:
+        - Encryption coverage reports for endpoints and storage
+        - Key management procedures
+      verification:
+        - Sample devices to confirm encryption is active
+      standards:
+        - "HIPAA Security Rule, 45 CFR 164.312(a)(2)(iv) and 164.312(e)"
+        - NIST SP 800-111 (storage encryption for end user devices)
+        - NIST CSF 2.0 PR.DS
+        - HICP 2023, Practice 4 (Data Protection and Loss Prevention)
+      hhs_cpg: essential
+      limitations: Encryption does not protect data from someone using valid credentials, and older devices may not support it.
+      patient_safety_note: Ensure encryption does not prevent access to data during emergencies, such as on downtime devices, and test key recovery.
+    sources: [hhs-hipaa, hhs-cpg, hhs-405d]
+    related:
+      - "GUIDED_BY regulation:hipaa-security-rule"
+      - "GUIDED_BY regulation:hipaa-breach-notification-rule"
+      - threat:data-exfiltration
+      - control:data-loss-prevention
+    last_verified: 2026-12-20
+
+  - slug: data-loss-prevention
+    name: Data loss prevention
+    category: Data protection
+    summary: Tools and policies that detect and block sensitive data, such as patient information, from leaving the organization through email, web uploads, cloud storage or removable media.
+    details:
+      csf_function: Protect
+      objective: Reduce accidental and deliberate disclosure of PHI.
+      threats_addressed: [data-exfiltration, insider-misuse, cloud-misconfiguration]
+      description: DLP rules identify patterns such as medical record numbers and diagnoses, then warn, encrypt or block. Policies are tuned to avoid disrupting legitimate disclosures for treatment, payment and operations.
+      implementation_considerations:
+        - Start in monitor mode to learn normal flows before blocking
+        - Coordinate rules with privacy, health information management and clinical teams
+      roles:
+        - Privacy office
+        - Security engineering
+      evidence:
+        - DLP policies and incident reports
+      verification:
+        - Test rules with synthetic data
+      standards:
+        - HICP 2023, Practice 4 (Data Protection and Loss Prevention)
+        - NIST CSF 2.0 PR.DS
+      hhs_cpg: none
+      limitations: DLP produces false positives and can be evaded by determined insiders.
+      patient_safety_note: Blocking legitimate transfers of clinical information can delay care; provide a quick exception and escalation route.
+    sources: [hhs-405d, nist-csf]
+    related:
+      - "GUIDED_BY regulation:hipaa-privacy-rule"
+      - "GUIDED_BY regulation:hicp-405d"
+      - threat:data-exfiltration
+      - control:encryption
+    last_verified: 2026-12-20
+
+  - slug: security-awareness-training
+    name: Security awareness training
+    category: Workforce
+    summary: Ongoing education that helps the workforce recognize and report phishing, social engineering and unsafe practices, tailored to clinical and administrative roles.
+    details:
+      csf_function: Protect
+      objective: Make every workforce member an effective early warning sensor and reduce risky behavior.
+      threats_addressed: [phishing, business-email-compromise, help-desk-social-engineering, insider-misuse]
+      description: Short, role-relevant training is delivered at onboarding and periodically, with phishing simulations used to teach rather than punish. Content covers reporting, password and multifactor hygiene, privacy obligations and what to do during downtime.
+      implementation_considerations:
+        - Keep modules short to fit clinical schedules
+        - Tailor content for clinicians, finance, service desk and executives
+        - Celebrate reporting rather than shaming clicks
+      roles:
+        - Security awareness lead
+        - Human resources and education departments
+      evidence:
+        - Completion records and simulation results trends
+      verification:
+        - Track reporting rates and time to report
+      standards:
+        - "HIPAA Security Rule, 45 CFR 164.308(a)(5) security awareness and training"
+        - NIST CSF 2.0 PR.AT
+        - NIST SP 800-50
+      hhs_cpg: essential
+      limitations: Training reduces but never eliminates human error.
+      patient_safety_note: Schedule training so it does not pull staff from patient care, and avoid simulations that impersonate urgent clinical alerts.
+    sources: [hhs-cpg, hhs-hipaa, hhs-405d]
+    related:
+      - "GUIDED_BY regulation:hipaa-security-rule"
+      - "GUIDED_BY regulation:hhs-cpgs"
+      - threat:phishing
+      - control:email-security
+    last_verified: 2026-12-20
+
+  - slug: clinical-engineering-it-collaboration
+    name: Clinical engineering and IT collaboration
+    category: Medical devices
+    summary: A formal working relationship between clinical engineering, IT security and clinical departments for managing medical device cybersecurity across procurement, deployment, maintenance and incident response.
+    details:
+      csf_function: Govern
+      objective: Ensure medical device security decisions combine clinical, engineering and security expertise.
+      threats_addressed: [medical-device-vulnerabilities, legacy-systems, software-supply-chain]
+      description: Joint processes cover security review during device procurement, network onboarding, vulnerability triage with manufacturers, change control and incident response. Responsibilities are documented in line with IEC 80001-1 risk management for networks incorporating medical devices.
+      implementation_considerations:
+        - Establish a joint device security committee or working group
+        - Include security requirements, MDS2 and SBOMs in procurement
+        - Agree who contacts manufacturers about vulnerabilities
+      roles:
+        - Clinical engineering
+        - IT security
+        - Supply chain
+        - Clinical department leaders
+      evidence:
+        - Charter and meeting records
+        - Procurement security review records
+      verification:
+        - Confirm recent device purchases went through security review
+      standards:
+        - IEC 80001-1:2021
+        - HICP 2023, Practice 9 (Network Connected Medical Devices)
+        - AAMI TIR57 (principles for medical device security risk management)
+      hhs_cpg: none
+      limitations: Collaboration depends on staffing and leadership support in both departments.
+      patient_safety_note: Clinical engineering should have the deciding voice on any action affecting a device connected to a patient.
+    sources: [fda-device-cybersecurity, hhs-405d]
+    related:
+      - "GUIDED_BY regulation:iec-80001-1"
+      - "GUIDED_BY regulation:fda-postmarket-cybersecurity-guidance"
+      - threat:medical-device-vulnerabilities
+      - control:medical-device-inventory
+      - technology:iomt-devices
+    last_verified: 2026-12-20
+
+  - slug: cloud-security-posture
+    name: Cloud security posture management
+    category: Platform security
+    summary: Continuous checking of cloud environments for risky configurations, excessive permissions and missing logging, with remediation workflows.
+    details:
+      csf_function: Protect
+      objective: Keep cloud services hosting health data configured securely over time.
+      threats_addressed: [cloud-misconfiguration, data-exfiltration]
+      description: Posture tools compare cloud configurations against baselines and alert on issues such as public storage, unencrypted data or overly permissive identities. Findings are triaged and fixed in deployment templates as well as in production.
+      implementation_considerations:
+        - Cover all cloud accounts, including those created by departments
+        - Integrate findings with ticketing and ownership
+        - Confirm BAAs and HIPAA-eligible services for PHI workloads
+      roles:
+        - Cloud engineering
+        - Security operations
+      evidence:
+        - Posture reports and remediation tickets
+      verification:
+        - Track open high-risk findings over time
+      standards:
+        - NIST CSF 2.0 PR.PS
+        - CIS Benchmarks for major cloud providers
+      hhs_cpg: none
+      limitations: Tools find configuration issues but not logic flaws or compromised credentials.
+      patient_safety_note: Automated remediation can break clinical applications hosted in the cloud; use review before auto-fixing production systems.
+    sources: [nist-csf, hhs-hipaa]
+    related:
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:hipaa-security-rule"
+      - threat:cloud-misconfiguration
+      - technology:cloud-hosting
+      - control:secure-configuration
+    last_verified: 2026-12-20
+
+  - slug: offline-backups
+    name: Offline and immutable backups
+    category: Resilience
+    summary: Backups of critical systems and data that are kept offline, immutable or otherwise isolated so ransomware and intruders cannot alter or delete them.
+    details:
+      csf_function: Protect
+      objective: Guarantee a clean recovery source for the EHR and other critical systems.
+      threats_addressed: [ransomware, ehr-outage, software-supply-chain]
+      description: Backups follow a pattern such as multiple copies on different media with at least one isolated or immutable copy. Backup administration uses separate credentials and multifactor authentication. Backups cover not only data but also configuration and infrastructure needed to rebuild, such as directory services.
+      implementation_considerations:
+        - Protect backup consoles with separate identities and multifactor authentication
+        - Include identity, interface engines and configuration in backup scope
+        - Align retention with recovery needs and records requirements
+      roles:
+        - Backup and storage administrators
+        - Application owners
+      evidence:
+        - Backup schedules, job reports and isolation design
+      verification:
+        - Confirm at least one copy cannot be modified from the production network
+      standards:
+        - "HIPAA Security Rule, 45 CFR 164.308(a)(7)(ii)(A) data backup plan"
+        - NIST CSF 2.0 PR.DS
+        - CISA StopRansomware Guide
+      hhs_cpg: none
+      limitations: Backups do not prevent data theft and are useless without tested restoration.
+      patient_safety_note: Recovery time objectives for clinical systems should be set with clinical leaders based on how long safe paper operations can be sustained.
+    sources: [cisa-stopransomware, hhs-hipaa, nist-csf]
+    related:
+      - "GUIDED_BY regulation:hipaa-security-rule"
+      - threat:ransomware
+      - control:restoration-testing
+      - control:contingency-planning
+      - technology:ehr-systems
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- Detect
+  - slug: vulnerability-management
+    name: Vulnerability management
+    category: Platform security
+    summary: Continuously identifying, prioritizing and tracking remediation of vulnerabilities across IT systems, cloud services and medical devices.
+    details:
+      csf_function: Identify
+      objective: Find and reduce exploitable weaknesses in priority order.
+      threats_addressed: [ransomware, legacy-systems, medical-device-vulnerabilities, cloud-misconfiguration]
+      description: The program uses authenticated scanning for IT systems, passive methods for medical devices, external attack surface monitoring and threat intelligence, prioritizing known exploited vulnerabilities and internet-exposed systems. It includes a way for outside researchers to report vulnerabilities.
+      implementation_considerations:
+        - Prioritize by exploitation status, exposure and clinical criticality, not severity score alone
+        - Monitor internet-facing exposure continuously
+        - Publish a vulnerability disclosure policy
+      roles:
+        - Vulnerability management team
+        - System owners
+        - Clinical engineering
+      evidence:
+        - Scan coverage and remediation metrics
+        - Exception and compensating control records
+      verification:
+        - Review time to remediate known exploited vulnerabilities
+      standards:
+        - NIST CSF 2.0 ID.RA
+        - HICP 2023, Practice 7 (Vulnerability Management)
+      hhs_cpg: essential
+      limitations: Scanning cannot safely reach all clinical devices and does not fix anything by itself.
+      patient_safety_note: Active vulnerability scans can disrupt some medical devices; exclude or use manufacturer-approved methods for device networks.
+    sources: [hhs-cpg, hhs-405d, cisa-cpg-source]
+    related:
+      - "GUIDED_BY regulation:hhs-cpgs"
+      - "GUIDED_BY regulation:cisa-cpg"
+      - threat:legacy-systems
+      - control:patch-management
+      - control:asset-inventory
+    last_verified: 2026-12-20
+
+  - slug: logging-monitoring
+    name: Centralized logging and monitoring
+    category: Detection
+    summary: Collecting security-relevant logs from systems, applications, identity services and cloud platforms in a central place and monitoring them for signs of compromise or misuse.
+    details:
+      csf_function: Detect
+      objective: Detect intrusions and misuse early enough to limit harm, and preserve evidence for investigations.
+      threats_addressed: [ransomware, credential-compromise, insider-misuse, data-exfiltration, cloud-misconfiguration]
+      description: Logs from identity providers, remote access, EHR audit trails, firewalls, endpoints and cloud services are sent to a central platform with use cases tuned to healthcare risks, such as unusual record access and new administrative accounts. Monitoring may be performed internally or by a managed service provider.
+      implementation_considerations:
+        - Start with the highest-value sources such as identity, remote access and endpoints
+        - Protect logs from tampering and retain them long enough for investigations
+        - Combine EHR privacy monitoring with security monitoring where practical
+      roles:
+        - Security operations center
+        - Privacy office
+        - System administrators
+      evidence:
+        - Log source inventory and retention settings
+        - Alert handling records
+      verification:
+        - Test that key events generate alerts
+      standards:
+        - "HIPAA Security Rule, 45 CFR 164.312(b) audit controls and 164.308(a)(1)(ii)(D) information system activity review"
+        - NIST SP 800-92
+        - NIST CSF 2.0 DE.CM and DE.AE
+        - HICP 2023, Practice 8 (Security Operations Center and Incident Response)
+      hhs_cpg: enhanced
+      limitations: Logging without staff or service to review alerts provides limited protection.
+      patient_safety_note: Avoid installing logging agents on clinical systems or devices without vendor approval; use network-based collection where needed.
+    sources: [hhs-cpg, hhs-hipaa, hhs-405d]
+    related:
+      - "GUIDED_BY regulation:hipaa-security-rule"
+      - "GUIDED_BY regulation:hhs-cpgs"
+      - threat:insider-misuse
+      - threat:ransomware
+      - control:endpoint-detection-response
+    last_verified: 2026-12-20
+
+  - slug: endpoint-detection-response
+    name: Endpoint detection and response
+    category: Detection
+    summary: Software on workstations and servers that detects suspicious behavior, supports investigation and can isolate compromised machines.
+    details:
+      csf_function: Detect
+      objective: Detect and contain malicious activity on endpoints quickly.
+      threats_addressed: [ransomware, credential-compromise, data-exfiltration]
+      description: EDR tools monitor processes and behavior, alert analysts and allow remote isolation. They are deployed widely on IT endpoints and servers, with careful testing on clinical workstations and exclusion from devices where the manufacturer does not support them.
+      implementation_considerations:
+        - Ensure 24x7 monitoring, internally or through a managed service
+        - Test on clinical application workstations before broad deployment
+        - Stage agent and content updates to limit the impact of faulty updates
+      roles:
+        - Security operations
+        - Endpoint engineering
+      evidence:
+        - Deployment coverage reports and alert response metrics
+      verification:
+        - Check coverage against the asset inventory
+      standards:
+        - NIST CSF 2.0 DE.CM
+        - HICP 2023, Practice 2 (Endpoint Protection Systems)
+      hhs_cpg: enhanced
+      limitations: EDR cannot run on many medical devices and depends on skilled analysts.
+      patient_safety_note: Automatic isolation of a workstation in a clinical area can disrupt care; define which endpoints can be isolated automatically and which require clinical confirmation.
+    sources: [hhs-cpg, hhs-405d]
+    related:
+      - "GUIDED_BY regulation:hhs-cpgs"
+      - "GUIDED_BY regulation:hicp-405d"
+      - threat:ransomware
+      - control:logging-monitoring
+      - incident:crowdstrike-outage-2024
+    last_verified: 2026-12-20
+
+  - slug: information-sharing
+    name: Threat information sharing
+    category: Detection
+    summary: Participating in sector information sharing communities such as Health-ISAC and receiving government advisories so the organization learns quickly about active threats and vulnerabilities.
+    details:
+      csf_function: Detect
+      objective: Gain early warning of threats targeting healthcare and share what the organization observes.
+      threats_addressed: [ransomware, ddos, help-desk-social-engineering, third-party-compromise]
+      description: Organizations join Health-ISAC or similar communities, subscribe to CISA, FBI, FDA and HHS advisories, and route relevant information to the teams that can act on it. Sharing works both ways, with appropriate protections for sensitive information.
+      implementation_considerations:
+        - Assign someone to triage incoming advisories daily
+        - Establish relationships with local FBI field offices and CISA regional staff before incidents
+      roles:
+        - Security operations or threat intelligence lead
+        - Clinical engineering for device advisories
+      evidence:
+        - Membership records and advisory triage logs
+      verification:
+        - Trace a recent advisory from receipt to action
+      standards:
+        - NIST CSF 2.0 ID.RA (threat intelligence received from information sharing forums)
+        - HICP 2023, Practice 8 (Security Operations Center and Incident Response)
+      hhs_cpg: none
+      limitations: Information has value only if the organization has capacity to act on it.
+      patient_safety_note: Device-related advisories should go to clinical engineering for assessment with the manufacturer before action.
+    sources: [health-isac, hhs-405d, cisa-cpg-source]
+    related:
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:circia"
+      - org:health-isac
+      - threat:ransomware
+      - control:incident-response-plans
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- Respond
+  - slug: incident-response-plans
+    name: Incident response plans
+    category: Response
+    summary: Documented, practiced plans that define how the organization detects, escalates, contains and recovers from cyber incidents, integrated with emergency management and clinical operations.
+    details:
+      csf_function: Respond
+      objective: Respond quickly and in a coordinated way that protects patients, data and the organization.
+      threats_addressed: [ransomware, third-party-compromise, data-exfiltration, ehr-outage, ddos]
+      description: The plan defines roles, severity levels, decision authority, communication paths, external contacts (law enforcement, CISA, Health-ISAC, insurers, counsel, forensic firms) and HIPAA breach assessment steps. It links to the hospital incident command system so cyber events with clinical impact are managed like other emergencies.
+      implementation_considerations:
+        - Integrate with emergency operations and the hospital incident command system
+        - Keep out-of-band contact lists and communication tools that do not depend on the corporate network
+        - Pre-arrange incident response retainers and legal counsel
+      roles:
+        - Incident response lead
+        - Emergency management
+        - Clinical, legal, communications and executive leaders
+      evidence:
+        - Approved plan, playbooks and contact lists
+        - Records of incidents and post-incident reviews
+      verification:
+        - Confirm contact lists are current and accessible offline
+      standards:
+        - "HIPAA Security Rule, 45 CFR 164.308(a)(6) security incident procedures"
+        - NIST SP 800-61 Rev. 3
+        - NIST CSF 2.0 RS.MA
+        - HICP 2023, Practice 8 (Security Operations Center and Incident Response)
+      hhs_cpg: essential
+      limitations: Plans that are not exercised tend to fail under pressure.
+      patient_safety_note: Containment decisions such as disconnecting networks should involve clinical leaders through incident command so patient care impacts are weighed.
+    sources: [nist-sp-800-61r3-pub, hhs-cpg, aspr-tracie]
+    related:
+      - "GUIDED_BY regulation:nist-sp-800-61r3"
+      - "GUIDED_BY regulation:hipaa-security-rule"
+      - "GUIDED_BY regulation:hipaa-breach-notification-rule"
+      - threat:ransomware
+      - control:cyber-incident-exercises
+      - guidance:hospital-incident-command-system
+    last_verified: 2026-12-20
+
+  - slug: cyber-incident-exercises
+    name: Cyber incident exercises
+    category: Response
+    summary: Tabletop and functional exercises that rehearse cyber incident response and EHR downtime with clinical, technical and executive participants.
+    details:
+      csf_function: Respond
+      objective: Test plans, build familiarity and find gaps before a real incident.
+      threats_addressed: [ransomware, ehr-outage, third-party-compromise]
+      description: Exercises range from discussion-based tabletops for executives to functional drills in which units operate on downtime procedures. Scenarios include prolonged EHR loss, loss of a clearinghouse and medical device incidents. After-action reports drive improvements.
+      implementation_considerations:
+        - Include clinical leadership, emergency management, communications and key vendors
+        - Use HHS and ASPR resources and healthcare coalition partners
+        - Track after-action items to completion
+      roles:
+        - Emergency management
+        - Security leadership
+        - Clinical operations
+      evidence:
+        - Exercise plans, participation lists and after-action reports
+      verification:
+        - Confirm improvement items from previous exercises were completed
+      standards:
+        - NIST SP 800-84 (test, training and exercise programs)
+        - NIST CSF 2.0 ID.IM
+        - CMS Emergency Preparedness Rule testing requirements
+      hhs_cpg: enhanced
+      limitations: Exercises simulate stress but cannot reproduce every real-world condition.
+      patient_safety_note: Functional downtime drills should be scheduled and staffed so that patient care continues safely during the exercise.
+    sources: [aspr-tracie, hhs-cpg, nist-sp-800-61r3-pub]
+    related:
+      - "GUIDED_BY regulation:cms-emergency-preparedness-rule"
+      - "GUIDED_BY regulation:hhs-cpgs"
+      - control:incident-response-plans
+      - control:downtime-procedures
+      - guidance:healthcare-coalitions
+    last_verified: 2026-12-20
+
+  - slug: downtime-procedures
+    name: Clinical downtime procedures
+    category: Resilience
+    summary: Prepared procedures, forms and tools that let clinicians keep delivering safe care when the EHR or other clinical systems are unavailable.
+    details:
+      csf_function: Respond
+      objective: Maintain safe patient care during planned and unplanned system outages of any length.
+      threats_addressed: [ehr-outage, ransomware, software-supply-chain, third-party-compromise]
+      description: Downtime procedures include criteria for declaring downtime, paper forms for orders, documentation and medication administration, downtime viewers or reports with current patient information, communication methods, and steps for recovery and back-entry. Plans address extended downtime lasting weeks, not only hours.
+      implementation_considerations:
+        - Maintain downtime kits on every unit and check them regularly
+        - Keep protected downtime workstations or printed census and medication reports refreshed
+        - Plan for laboratory, pharmacy, imaging and registration workflows, not only nursing units
+        - Address staffing for back-entry after recovery
+      roles:
+        - Nursing and medical leadership
+        - Clinical informatics
+        - Health information management
+        - Emergency management
+      evidence:
+        - Downtime policies, forms and kit checklists
+        - Drill records
+      verification:
+        - Spot-check downtime kits and test downtime report access
+      standards:
+        - SAFER Guides (Contingency Planning)
+        - "HIPAA Security Rule, 45 CFR 164.308(a)(7)(ii)(C) emergency mode operation plan"
+        - CMS Emergency Preparedness Rule
+      hhs_cpg: none
+      limitations: Paper processes are slower and error-prone, and capacity may still need to be reduced.
+      patient_safety_note: Downtime procedures are themselves a patient safety control; involve frontline clinicians in designing and practicing them.
+    sources: [onc-safer-guides, aspr-tracie, hhs-hipaa]
+    related:
+      - "GUIDED_BY regulation:cms-emergency-preparedness-rule"
+      - "GUIDED_BY regulation:hipaa-security-rule"
+      - threat:ehr-outage
+      - technology:ehr-systems
+      - guidance:ehr-downtime-planning
+      - safety:health-it-safety
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- Recover
+  - slug: restoration-testing
+    name: Restoration testing
+    category: Resilience
+    summary: Regularly restoring systems and data from backups in a test setting to prove that recovery works and to measure how long it takes.
+    details:
+      csf_function: Recover
+      objective: Ensure backups can actually restore critical clinical and business systems within agreed timeframes.
+      threats_addressed: [ransomware, ehr-outage, software-supply-chain]
+      description: Tests restore representative systems, including the EHR, identity services and interface engines, and record recovery times against objectives. Results inform restoration order and investment.
+      implementation_considerations:
+        - Test full system rebuilds, not just individual file restores
+        - Include dependencies such as directory services and network configuration
+        - Document restoration runbooks that work without access to the corporate network
+      roles:
+        - Infrastructure and backup teams
+        - Application owners
+        - Clinical informatics for validation
+      evidence:
+        - Test reports with measured recovery times
+      verification:
+        - Compare measured times with recovery objectives agreed with clinical leaders
+      standards:
+        - "HIPAA Security Rule, 45 CFR 164.308(a)(7)(ii)(D) testing and revision procedures"
+        - NIST CSF 2.0 RC.RP
+        - NIST SP 800-34 Rev. 1
+      hhs_cpg: none
+      limitations: Test environments may not match production scale.
+      patient_safety_note: Validate restored clinical systems with clinical users before returning them to patient care, including medication and allergy data integrity.
+    sources: [hhs-hipaa, cisa-stopransomware, nist-csf]
+    related:
+      - "GUIDED_BY regulation:hipaa-security-rule"
+      - threat:ransomware
+      - control:offline-backups
+      - control:contingency-planning
+      - guidance:cyber-recovery-planning
+    last_verified: 2026-12-20
+
+  - slug: contingency-planning
+    name: Contingency and continuity planning
+    category: Resilience
+    summary: Plans that prioritize critical clinical and business functions and describe how to sustain and restore them through outages, including loss of vendors and third-party services.
+    details:
+      csf_function: Recover
+      objective: Keep essential services running and restore them in the right order after a disruption.
+      threats_addressed: [ehr-outage, ransomware, third-party-compromise, ddos]
+      description: Contingency planning includes an applications and data criticality analysis, business impact analysis, disaster recovery plans, emergency mode operations and alternatives for critical third-party services such as clearinghouses. It aligns with the CMS Emergency Preparedness Rule and hospital emergency operations plans.
+      implementation_considerations:
+        - Rank systems by clinical and financial impact with clinical leaders
+        - Plan for loss of revenue cycle services and cash flow, not only clinical systems
+        - Coordinate with healthcare coalitions for regional events
+      roles:
+        - Business continuity lead
+        - Emergency management
+        - Finance and revenue cycle
+        - IT disaster recovery
+      evidence:
+        - Business impact analysis and criticality ranking
+        - Disaster recovery and continuity plans
+      verification:
+        - Confirm plans are reviewed after exercises and incidents
+      standards:
+        - "HIPAA Security Rule, 45 CFR 164.308(a)(7) contingency plan"
+        - NIST SP 800-34 Rev. 1
+        - NIST CSF 2.0 RC.RP
+      hhs_cpg: none
+      limitations: Plans cannot remove all dependence on critical vendors or eliminate financial strain from long outages.
+      patient_safety_note: Restoration priorities should reflect patient safety needs, such as medication administration and results reporting, ahead of administrative convenience.
+    sources: [hhs-hipaa, aspr-tracie, nist-csf]
+    related:
+      - "GUIDED_BY regulation:hipaa-security-rule"
+      - "GUIDED_BY regulation:cms-emergency-preparedness-rule"
+      - threat:third-party-compromise
+      - control:downtime-procedures
+      - guidance:business-continuity-healthcare
+      - guidance:revenue-cycle-continuity
+    last_verified: 2026-12-20

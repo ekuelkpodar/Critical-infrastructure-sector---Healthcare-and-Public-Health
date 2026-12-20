@@ -1,0 +1,617 @@
+table: threat_categories
+# Defensive, educational descriptions of the main cyber threat categories facing the Healthcare and
+# Public Health sector. No attack techniques, tooling or targeting information is included.
+sources:
+  - {slug: nist-sp-800-61r3-pub, name: "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-66r2-pub, name: "NIST SP 800-66 Rev. 2, Implementing the HIPAA Security Rule: A Cybersecurity Resource Guide", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/66/r2/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fbi-ic3, name: Internet Crime Complaint Center (IC3), publisher: Federal Bureau of Investigation, url: "https://www.ic3.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-postmarket-guidance-doc, name: Postmarket Management of Cybersecurity in Medical Devices (guidance), publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/postmarket-management-cybersecurity-medical-devices", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: onc-safer-guides, name: SAFER Guides (Safety Assurance Factors for EHR Resilience), publisher: Assistant Secretary for Technology Policy / Office of the National Coordinator for Health IT, url: "https://www.healthit.gov/topic/safety/safer-guides", license: U.S. Government work (public domain), access_method: manual}
+items:
+  - slug: ransomware
+    name: Ransomware
+    category: Extortion and disruption
+    summary: Ransomware is malicious software that makes systems or data unusable, usually by encrypting them, so that criminals can demand payment. Many groups also steal patient and business data first and threaten to publish it.
+    details:
+      care_delivery_consequences:
+        - Loss of the electronic health record, order entry, results review and medication administration records, forcing paper downtime procedures
+        - Ambulance diversion and postponed elective procedures while clinical systems are unavailable
+        - Delays in laboratory, imaging and pharmacy turnaround that can affect time-sensitive care
+        - Disruption of scheduling, registration, billing and payroll, with financial strain that can last for months
+        - Exposure of protected health information and the breach notification duties that follow
+      defensive_principles:
+        - Assume clinical IT could be lost for days or weeks and plan to keep delivering safe care without it
+        - Limit how far an intrusion can spread through segmentation, least privilege and protected administrative accounts
+        - Make recovery dependable with backups an intruder cannot reach and restores that have been rehearsed
+        - Decide in advance who has authority to isolate networks, divert patients or declare downtime
+      prevention:
+        - Require multifactor authentication for remote access, email, cloud services and privileged accounts
+        - Remediate known exploited vulnerabilities on internet-facing systems promptly
+        - Segment clinical, medical device, administrative and guest networks and restrict the paths between them
+        - Reduce exposure to malicious email and train the workforce to report suspicious messages
+        - Separate everyday user accounts from administrative accounts and protect privileged credentials
+      detection:
+        - Centralize logs and alert on unusual authentication, new administrative accounts and remote access at odd hours
+        - Use endpoint detection and response on servers and workstations where clinically suitable
+        - Watch for unexpected large outbound data transfers that may indicate theft before encryption
+        - Monitor backup systems for tampering, deletion or failed jobs
+      incident_response:
+        - Activate the incident response plan and the hospital incident command system together so clinical and technical decisions are coordinated
+        - Isolate affected systems while clinical leaders decide on downtime, diversion and patient safety measures
+        - Preserve evidence and engage legal counsel, cyber insurance and specialist responders as planned
+        - Report to the FBI or CISA, contact Health-ISAC, and assess HIPAA breach notification obligations with counsel
+      recovery:
+        - Restore from offline, tested backups in a clinically prioritized order agreed beforehand
+        - Rebuild or verify systems before reconnecting them, and reset credentials that may have been exposed
+        - Reconcile paper records created during downtime back into the electronic record
+        - Validate interfaces to laboratory, pharmacy, imaging and devices before returning to normal operations
+        - Review lessons learned with clinical, technical and executive staff and update plans
+      workforce_education:
+        - How to recognize and report suspicious messages and unusual system behavior
+        - What to do, and not do, when a ransom note, lockout or widespread slowness appears
+        - Paper downtime forms, manual medication administration records and communication fallbacks
+      guidance:
+        - CISA and partners StopRansomware Guide
+        - HHS Healthcare and Public Health Sector Cybersecurity Performance Goals
+        - Health Industry Cybersecurity Practices (HICP), 405(d) Program
+        - NIST SP 800-61 Rev. 3 incident response recommendations
+        - ASPR TRACIE healthcare cybersecurity resources
+    sources: [cisa-stopransomware, hhs-cpg, hhs-405d, nist-sp-800-61r3-pub, aspr-tracie]
+    related:
+      - threat:phishing
+      - threat:credential-compromise
+      - threat:ehr-outage
+      - "MITIGATED_BY control:offline-backups"
+      - "MITIGATED_BY control:network-segmentation"
+      - "MITIGATED_BY control:multifactor-authentication"
+      - "MITIGATED_BY control:downtime-procedures"
+      - "MITIGATED_BY control:restoration-testing"
+    last_verified: 2026-12-20
+
+  - slug: phishing
+    name: Phishing
+    category: Social engineering
+    summary: Phishing is the use of deceptive emails, text messages, phone calls or websites to trick people into revealing credentials, opening harmful files or taking an action such as changing payment details. It remains one of the most common ways intrusions into healthcare organizations begin.
+    details:
+      care_delivery_consequences:
+        - Stolen clinician or staff credentials that open the way to the EHR, email containing patient information or remote access
+        - Malware introduced onto workstations used in clinical areas
+        - Unauthorized disclosure of protected health information from compromised mailboxes
+        - Fraudulent changes to payroll or supplier payment details
+      defensive_principles:
+        - Expect that some deceptive messages will get through and that someone will eventually be fooled
+        - Make a single mistaken click insufficient to cause serious harm
+        - Encourage fast, blame-free reporting so the security team can act on early warnings
+      prevention:
+        - Use email authentication (SPF, DKIM, DMARC), filtering and external-sender banners
+        - Require phishing-resistant multifactor authentication where feasible and multifactor authentication everywhere else
+        - Verify requests to change payment, payroll or bank details through a separate, known channel
+        - Restrict execution of unapproved software and macros on clinical and administrative workstations
+      detection:
+        - Provide an easy report button and triage reported messages quickly
+        - Alert on new mailbox forwarding rules and sign-ins from unusual locations
+        - Search for and remove similar messages from other mailboxes once one is reported
+      incident_response:
+        - Reset passwords and revoke active sessions for accounts that may be compromised
+        - Determine whether mailboxes containing patient information were accessed, to inform breach assessment
+        - Warn the workforce about active campaigns without blaming individuals
+      recovery:
+        - Review and remove malicious mailbox rules and unauthorized application consents
+        - Confirm affected accounts are clean before restoring normal access
+        - Use the incident to refine filtering rules and training content
+      workforce_education:
+        - Common signs of deceptive messages, including urgency, unusual requests and look-alike sender addresses
+        - How to report a suspicious message and why fast reporting matters
+        - Never sharing passwords or multifactor codes, including with someone claiming to be IT support
+      guidance:
+        - HICP Technical Volumes, Practice 1 (Email Protection Systems)
+        - HHS HPH Cybersecurity Performance Goals (email security, multifactor authentication, basic cybersecurity training)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+    sources: [hhs-405d, hhs-cpg, cisa-cpg-source]
+    related:
+      - threat:credential-compromise
+      - threat:business-email-compromise
+      - threat:ransomware
+      - "MITIGATED_BY control:email-security"
+      - "MITIGATED_BY control:security-awareness-training"
+      - "MITIGATED_BY control:multifactor-authentication"
+    last_verified: 2026-12-20
+
+  - slug: credential-compromise
+    name: Credential compromise
+    category: Identity
+    summary: Credential compromise happens when a username, password, token or multifactor factor falls into the wrong hands, letting someone act as a legitimate user. Remote access portals, shared clinical workstations and accounts without multifactor authentication are recurring weak points.
+    details:
+      care_delivery_consequences:
+        - Unauthorized access to patient records, prescribing systems or payer portals under a real user's identity
+        - A foothold for ransomware or data theft that is hard to distinguish from normal clinical activity
+        - Lockouts of legitimate clinicians when accounts must be reset during busy shifts
+      defensive_principles:
+        - A password alone should never be enough to reach sensitive systems from outside the network
+        - Give each person unique credentials and only the access their role requires
+        - Treat identity systems as critical infrastructure in their own right
+      prevention:
+        - Enforce multifactor authentication for remote access, cloud applications, email and privileged use
+        - Use unique credentials for every workforce member and eliminate shared generic accounts where workflows allow
+        - Remove access promptly when people leave or change roles
+        - Use fast, secure sign-on methods (such as badge tap with a second factor) so security does not slow clinical work
+      detection:
+        - Alert on impossible travel, sign-ins from unfamiliar devices and repeated multifactor prompts
+        - Review use of dormant, service and vendor accounts
+        - Monitor EHR access logs for unusual patterns such as mass record lookups
+      incident_response:
+        - Disable or reset affected accounts and revoke active sessions and tokens
+        - Identify what the account accessed, including patient records, to support breach assessment
+        - Check for persistence such as new accounts, registered devices or changed recovery details
+      recovery:
+        - Re-enroll multifactor factors through a verified process
+        - Review privileges granted during the compromise window
+        - Strengthen controls on the entry point that was used
+      workforce_education:
+        - Why passwords and codes must never be shared, even with colleagues covering a shift
+        - How to respond to unexpected multifactor prompts
+        - Locking or signing out of shared workstations
+      guidance:
+        - HICP Technical Volumes, Practice 3 (Access Management)
+        - HHS HPH Cybersecurity Performance Goals (multifactor authentication, unique credentials, revoke credentials for departing workforce)
+        - NIST SP 800-66 Rev. 2
+    sources: [hhs-405d, hhs-cpg, nist-sp-800-66r2-pub]
+    related:
+      - threat:phishing
+      - threat:help-desk-social-engineering
+      - technology:identity-access-management
+      - "MITIGATED_BY control:multifactor-authentication"
+      - "MITIGATED_BY control:identity-lifecycle"
+      - "MITIGATED_BY control:privileged-access-management"
+      - "MITIGATED_BY control:access-reviews"
+    last_verified: 2026-12-20
+
+  - slug: third-party-compromise
+    name: Third-party compromise and concentration risk
+    category: Supply chain and partners
+    summary: Healthcare organizations depend on vendors, business associates, clearinghouses and cloud providers. A compromise or outage at a widely used third party can disrupt many providers, payers and pharmacies at once, as the 2024 Change Healthcare incident showed for claims, eligibility and pharmacy transactions nationwide.
+    details:
+      care_delivery_consequences:
+        - Interruption of claims submission, eligibility checks, prior authorization and pharmacy claims processing
+        - Cash-flow strain on providers, especially small practices and rural hospitals, when payments stop
+        - Exposure of protected health information held by a business associate
+        - Loss of hosted clinical or administrative services the organization does not operate itself
+      defensive_principles:
+        - Know which third parties are critical to care delivery and revenue and what happens if each is lost
+        - Avoid single points of failure for essential transactions where alternatives are practical
+        - Treat vendor connections as untrusted until verified and limit them to what is needed
+        - Write security and incident notification expectations into contracts
+      prevention:
+        - Inventory vendors and business associates and tier them by clinical and financial criticality
+        - Assess security practices of critical vendors before contracting and periodically afterwards
+        - Require multifactor authentication and least privilege for vendor remote access
+        - Include security, breach notification and incident reporting terms in contracts and business associate agreements
+      detection:
+        - Monitor vendor access sessions and connections for unusual activity
+        - Subscribe to vendor security notifications and sector threat sharing such as Health-ISAC
+        - Track health of critical third-party services so outages are noticed quickly
+      incident_response:
+        - Disconnect or restrict connections to an affected vendor when risk warrants, with clinical and finance input
+        - Activate alternative workflows, clearinghouses or manual processes prepared in advance
+        - Coordinate breach assessment and notification responsibilities with the business associate
+      recovery:
+        - Reconnect only after receiving credible assurance about the vendor's remediation
+        - Reconcile transactions, claims and records processed manually during the outage
+        - Revisit concentration and contingency arrangements in light of the event
+      workforce_education:
+        - Procurement and contracting staff understanding security requirements for vendors
+        - Revenue cycle and pharmacy staff knowing the fallback procedures for clearinghouse outages
+      guidance:
+        - HHS HPH Cybersecurity Performance Goals (vendor/supplier cybersecurity requirements, third-party incident reporting)
+        - Health Industry Cybersecurity Practices (HICP)
+        - HIPAA business associate requirements
+    sources: [hhs-cpg, hhs-405d, hhs-hipaa, health-isac]
+    related:
+      - incident:change-healthcare-2024
+      - technology:healthcare-clearinghouses
+      - threat:software-supply-chain
+      - "MITIGATED_BY control:vendor-risk-management"
+      - "MITIGATED_BY control:business-associate-agreements"
+      - "MITIGATED_BY control:contingency-planning"
+      - guidance:third-party-concentration-risk
+    last_verified: 2026-12-20
+
+  - slug: medical-device-vulnerabilities
+    name: Medical device vulnerabilities
+    category: Medical devices and IoMT
+    summary: Networked medical devices such as infusion pumps, monitors and imaging equipment run software that can contain vulnerabilities. Devices often stay in service for many years, may run outdated operating systems, and usually cannot be changed without the manufacturer's involvement.
+    details:
+      care_delivery_consequences:
+        - Devices taken out of service as a precaution, reducing available beds, imaging capacity or monitoring
+        - Potential for incorrect device behavior or loss of device data in a worst case, which is why manufacturers and FDA treat cybersecurity as a safety issue
+        - Disruption of device data flowing into the EHR, forcing manual charting
+      defensive_principles:
+        - Patient safety governs every decision about a clinical device
+        - Know every connected device, its software and its manufacturer support status
+        - Protect devices that cannot be patched by limiting what can reach them
+        - Work with manufacturers, not around them
+      prevention:
+        - Maintain a medical device inventory including software versions, network connections and support status
+        - Request Software Bills of Materials and Manufacturer Disclosure Statements for Medical Device Security (MDS2) during procurement
+        - Place devices on segmented networks with only the connections they need
+        - Apply manufacturer-validated patches and mitigations through change control with clinical engineering
+      detection:
+        - Use monitoring suited to medical device networks that observes traffic without disrupting devices
+        - Track manufacturer and FDA safety communications and CISA advisories for devices in the inventory
+        - Investigate unexpected device behavior jointly with clinical engineering
+      incident_response:
+        - Involve clinical engineering, clinicians and the manufacturer before isolating or altering a device in use
+        - Ensure patients on affected devices are safely transitioned before devices are removed
+        - Report device problems through the manufacturer and FDA reporting channels where appropriate
+      recovery:
+        - Restore devices only to manufacturer-validated configurations
+        - Verify correct clinical function before returning devices to patient use
+        - Update the device risk register and procurement requirements
+      workforce_education:
+        - Clinicians reporting unusual device behavior promptly
+        - IT staff understanding that standard scanning and patching tools may not be safe for clinical devices
+      guidance:
+        - FDA Postmarket Management of Cybersecurity in Medical Devices
+        - FDA medical device cybersecurity resources
+        - HICP Technical Volumes, Practice 9 (Network Connected Medical Devices)
+        - IEC 80001-1 risk management for networks incorporating medical devices
+    sources: [fda-device-cybersecurity, fda-postmarket-guidance-doc, hhs-405d]
+    related:
+      - technology:iomt-devices
+      - technology:infusion-pumps
+      - threat:legacy-systems
+      - "MITIGATED_BY control:medical-device-inventory"
+      - "MITIGATED_BY control:network-segmentation"
+      - "MITIGATED_BY control:clinical-engineering-it-collaboration"
+      - "MITIGATED_BY control:sbom-management"
+    last_verified: 2026-12-20
+
+  - slug: ehr-outage
+    name: EHR and clinical system outage
+    category: Availability
+    summary: An EHR outage is any loss of access to the electronic health record or connected clinical systems, whether caused by a cyberattack, a faulty software update, an infrastructure failure or a vendor problem. Because so much of modern care depends on the EHR, outages are patient safety events.
+    details:
+      care_delivery_consequences:
+        - Clinicians lose access to allergies, medication lists, histories and results at the point of care
+        - Order entry, barcode medication administration and clinical decision support become unavailable
+        - Communication between departments slows and handoffs become more error-prone
+        - Backlogs of documentation and charges must be reconciled once systems return
+      defensive_principles:
+        - Design for graceful degradation, so essential information is still available when the primary system is not
+        - Practice downtime procedures so they are familiar before they are needed
+        - Treat outages from any cause, malicious or accidental, with the same continuity plans
+      prevention:
+        - Maintain resilient infrastructure with tested failover for the EHR and its dependencies
+        - Apply change control and staged rollout to EHR and infrastructure updates
+        - Keep read-only downtime viewers or regularly refreshed downtime reports available on protected devices
+      detection:
+        - Monitor availability and performance of the EHR and key interfaces
+        - Provide a clear route for clinical staff to report slowness or errors to the service desk
+      incident_response:
+        - Declare downtime promptly using defined criteria and notify all units
+        - Switch to paper or alternate workflows and use downtime kits
+        - Coordinate through incident command, with clinical leaders deciding on diversion or postponement
+      recovery:
+        - Bring systems back in a planned order and validate data integrity
+        - Back-enter critical information recorded on paper, prioritizing medication and results data
+        - Hold a debrief that includes frontline clinicians
+      workforce_education:
+        - Location and use of downtime forms and kits
+        - How to place orders, document medication administration and communicate results on paper
+      guidance:
+        - SAFER Guides (Contingency Planning)
+        - ASPR TRACIE resources on health care system cybersecurity and downtime
+        - HIPAA Security Rule contingency plan standard
+    sources: [onc-safer-guides, aspr-tracie, hhs-hipaa]
+    related:
+      - technology:ehr-systems
+      - threat:ransomware
+      - incident:crowdstrike-outage-2024
+      - "MITIGATED_BY control:downtime-procedures"
+      - "MITIGATED_BY control:contingency-planning"
+      - "MITIGATED_BY control:restoration-testing"
+      - guidance:ehr-downtime-planning
+    last_verified: 2026-12-20
+
+  - slug: data-exfiltration
+    name: Data exfiltration and PHI exposure
+    category: Confidentiality
+    summary: Data exfiltration is the unauthorized copying or transfer of data out of an organization. In healthcare it usually means protected health information, which can be used for fraud or extortion and triggers breach notification duties.
+    details:
+      care_delivery_consequences:
+        - Loss of patient trust and possible harm to patients whose information is exposed
+        - Breach notification to individuals, HHS and sometimes the media, with regulatory investigation
+        - Extortion demands even when systems remain available
+      defensive_principles:
+        - Collect and retain only the information that is needed
+        - Protect data wherever it is stored or moves, including backups and exports
+        - Know where sensitive data is so its exposure can be assessed quickly
+      prevention:
+        - Encrypt data at rest and in transit, including on laptops and removable media
+        - Apply least privilege to databases, file shares and reporting tools
+        - Use data loss prevention controls for email, web uploads and removable media where suitable
+        - Secure cloud storage configurations and review public sharing settings
+      detection:
+        - Alert on unusual volumes of outbound data or access to large numbers of records
+        - Monitor use of file transfer tools and cloud storage services
+      incident_response:
+        - Contain the transfer path and preserve evidence
+        - Determine what data was involved and whose, to support the HIPAA breach risk assessment
+        - Engage counsel early on notification obligations and law enforcement reporting
+      recovery:
+        - Close the gap that allowed the transfer and review similar exposures
+        - Offer support to affected individuals where appropriate
+      workforce_education:
+        - Handling, sending and storing patient information securely
+        - Recognizing and reporting accidental disclosures promptly
+      guidance:
+        - HIPAA Breach Notification Rule
+        - HICP Technical Volumes, Practice 4 (Data Protection and Loss Prevention)
+        - NIST SP 800-66 Rev. 2
+    sources: [hhs-hipaa, hhs-405d, nist-sp-800-66r2-pub]
+    related:
+      - threat:ransomware
+      - threat:insider-misuse
+      - threat:cloud-misconfiguration
+      - "MITIGATED_BY control:encryption"
+      - "MITIGATED_BY control:data-loss-prevention"
+      - "MITIGATED_BY control:logging-monitoring"
+    last_verified: 2026-12-20
+
+  - slug: insider-misuse
+    name: Insider misuse
+    category: Insider
+    summary: Insider misuse covers inappropriate actions by people with legitimate access, such as looking up records of family, neighbors or celebrities without a care reason, taking data when leaving, or careless handling of information. Most cases involve curiosity or error rather than malice.
+    details:
+      care_delivery_consequences:
+        - Privacy violations that harm patients and erode trust
+        - HIPAA investigations, sanctions and civil penalties
+        - Workforce disciplinary action and cultural strain
+      defensive_principles:
+        - Grant access according to role and review it regularly
+        - Make clear that access is monitored and that snooping has consequences
+        - Support a culture where mistakes are reported rather than hidden
+      prevention:
+        - Role-based access to clinical systems with break-the-glass procedures for emergencies
+        - Prompt removal of access when roles change or employment ends
+        - Confidentiality agreements and regular privacy training
+      detection:
+        - Review EHR access logs, including automated detection of same-surname, VIP and coworker lookups
+        - Investigate unusual downloads, printing or exports
+      incident_response:
+        - Follow a consistent sanctions policy with human resources and privacy officers
+        - Assess whether the event is a reportable breach
+      recovery:
+        - Adjust role definitions and monitoring rules based on what was learned
+      workforce_education:
+        - Minimum necessary access and why curiosity is not a care reason
+        - Consequences of privacy violations
+      guidance:
+        - HIPAA Privacy and Security Rules
+        - NIST SP 800-66 Rev. 2
+    sources: [hhs-hipaa, nist-sp-800-66r2-pub]
+    related:
+      - threat:data-exfiltration
+      - "MITIGATED_BY control:access-reviews"
+      - "MITIGATED_BY control:identity-lifecycle"
+      - "MITIGATED_BY control:logging-monitoring"
+      - "MITIGATED_BY control:data-loss-prevention"
+    last_verified: 2026-12-20
+
+  - slug: ddos
+    name: Distributed denial of service
+    category: Availability
+    summary: A distributed denial-of-service (DDoS) attack floods websites or network services with traffic so that legitimate users cannot reach them. Patient portals, public websites and telehealth services are typical targets.
+    details:
+      care_delivery_consequences:
+        - Patients unable to reach portals, scheduling or telehealth visits
+        - Disruption of internet-dependent clinical and administrative services if connectivity is saturated
+        - Distraction of security staff that may coincide with other activity
+      defensive_principles:
+        - Know which internet-facing services matter most to patients and care delivery
+        - Arrange protection with internet and hosting providers before it is needed
+      prevention:
+        - Use DDoS protection services from internet service, hosting or content delivery providers
+        - Keep critical clinical services from depending unnecessarily on public internet paths
+        - Maintain redundant connectivity for essential sites
+      detection:
+        - Monitor traffic levels and service availability with alert thresholds
+      incident_response:
+        - Engage providers' mitigation services and communicate with patients through alternate channels
+      recovery:
+        - Review provider performance and adjust protection and capacity
+      workforce_education:
+        - Front-desk and call-center staff knowing how to assist patients when online services are down
+      guidance:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - Health-ISAC threat information sharing
+    sources: [cisa-cpg-source, health-isac]
+    related:
+      - technology:patient-portals
+      - technology:telehealth-platforms
+      - "MITIGATED_BY control:contingency-planning"
+      - "MITIGATED_BY control:information-sharing"
+      - "MITIGATED_BY control:incident-response-plans"
+    last_verified: 2026-12-20
+
+  - slug: business-email-compromise
+    name: Business email compromise
+    category: Fraud
+    summary: Business email compromise (BEC) is fraud in which criminals use a compromised or impersonated email account to persuade staff to send money, change payroll deposits or reveal sensitive information. Healthcare finance, payroll and supply chain teams are frequent targets.
+    details:
+      care_delivery_consequences:
+        - Diverted payments to suppliers or payroll, with financial loss and supplier disruption
+        - Disclosure of patient or workforce data sent in response to fraudulent requests
+      defensive_principles:
+        - Never rely on email alone to authorize payments or bank detail changes
+        - Make verification steps routine so staff do not feel awkward using them
+      prevention:
+        - Out-of-band verification of payment and banking changes using known contact details
+        - Dual approval for payments above defined thresholds
+        - Email authentication, external-sender warnings and multifactor authentication on mailboxes
+      detection:
+        - Alert on new forwarding rules, unusual sign-ins and look-alike domains
+        - Finance controls that flag first-time payees or changed banking details
+      incident_response:
+        - Contact the bank immediately to attempt recall and report to the FBI Internet Crime Complaint Center
+        - Secure the compromised mailbox and check for patient data exposure
+      recovery:
+        - Strengthen approval workflows and notify affected partners
+      workforce_education:
+        - Finance, payroll and procurement staff recognizing urgency and secrecy as warning signs
+      guidance:
+        - FBI Internet Crime Complaint Center resources
+        - HICP Technical Volumes, Practice 1 (Email Protection Systems)
+    sources: [fbi-ic3, hhs-405d]
+    related:
+      - threat:phishing
+      - threat:credential-compromise
+      - "MITIGATED_BY control:email-security"
+      - "MITIGATED_BY control:security-awareness-training"
+      - "MITIGATED_BY control:multifactor-authentication"
+    last_verified: 2026-12-20
+
+  - slug: cloud-misconfiguration
+    name: Cloud misconfiguration
+    category: Configuration
+    summary: Cloud misconfiguration means settings in cloud services that unintentionally expose data or systems, such as publicly accessible storage, overly broad permissions or disabled logging. As hospitals and payers move workloads to the cloud, configuration becomes a shared responsibility with the provider.
+    details:
+      care_delivery_consequences:
+        - Exposure of patient data stored in cloud services
+        - Disruption of cloud-hosted clinical, analytics or patient engagement applications
+      defensive_principles:
+        - Understand the shared responsibility model for each service
+        - Define secure baselines and check configurations continuously rather than once
+      prevention:
+        - Apply secure configuration baselines and infrastructure-as-code reviews
+        - Enforce multifactor authentication and least privilege for cloud administration
+        - Ensure business associate agreements are in place for cloud services handling PHI
+      detection:
+        - Use cloud security posture tools to flag public exposure and risky settings
+        - Enable and centralize cloud audit logs
+      incident_response:
+        - Remove exposure immediately and determine whether data was accessed
+      recovery:
+        - Correct the baseline or deployment process that allowed the error
+      workforce_education:
+        - Cloud and application teams trained in secure configuration of the services they use
+      guidance:
+        - NIST Cybersecurity Framework 2.0
+        - HHS HPH Cybersecurity Performance Goals (configuration management)
+    sources: [nist-csf, hhs-cpg, hhs-hipaa]
+    related:
+      - technology:cloud-hosting
+      - threat:data-exfiltration
+      - "MITIGATED_BY control:cloud-security-posture"
+      - "MITIGATED_BY control:secure-configuration"
+      - "MITIGATED_BY control:logging-monitoring"
+    last_verified: 2026-12-20
+
+  - slug: software-supply-chain
+    name: Software supply chain compromise
+    category: Supply chain and partners
+    summary: A software supply chain compromise occurs when trusted software, updates or components are altered or flawed before they reach the healthcare organization. Faulty updates can also cause widespread outages without any malicious intent, as the 2024 CrowdStrike update showed.
+    details:
+      care_delivery_consequences:
+        - Many systems affected at once because the same software is widely deployed
+        - Outages of clinical workstations, kiosks or servers simultaneously across sites
+        - Hidden vulnerabilities in components embedded in clinical applications and devices
+      defensive_principles:
+        - Know what software and components you run, including inside medical devices
+        - Do not let a single update reach every critical system at the same moment where staging is possible
+      prevention:
+        - Request and use Software Bills of Materials from suppliers
+        - Assess the secure development practices of critical software suppliers
+        - Stage updates to pilot groups before broad deployment where the product allows
+      detection:
+        - Track supplier advisories and match vulnerable components against SBOM data
+        - Monitor for unexpected behavior after updates
+      incident_response:
+        - Pause further deployment, roll back where possible and activate downtime procedures
+      recovery:
+        - Restore systems using documented recovery steps and validate clinical function
+      workforce_education:
+        - IT staff understanding staged deployment and rollback procedures
+      guidance:
+        - FDA medical device cybersecurity resources (SBOM expectations)
+        - HHS HPH Cybersecurity Performance Goals
+    sources: [fda-device-cybersecurity, hhs-cpg]
+    related:
+      - incident:crowdstrike-outage-2024
+      - threat:third-party-compromise
+      - "MITIGATED_BY control:sbom-management"
+      - "MITIGATED_BY control:vendor-risk-management"
+      - "MITIGATED_BY control:secure-configuration"
+      - "MITIGATED_BY control:restoration-testing"
+    last_verified: 2026-12-20
+
+  - slug: legacy-systems
+    name: Legacy and unsupported systems
+    category: Technical debt
+    summary: Legacy systems are hardware and software that are outdated or no longer supported with security updates. Hospitals often keep them because they are embedded in medical devices, run specialized clinical applications or would be costly to replace.
+    details:
+      care_delivery_consequences:
+        - Known weaknesses that cannot be patched, raising the impact of any intrusion
+        - Compatibility constraints that slow adoption of stronger security controls elsewhere
+      defensive_principles:
+        - Identify every unsupported system and assign a risk owner
+        - Compensate with isolation and monitoring where replacement is not yet possible
+        - Plan and fund replacement through capital planning
+      prevention:
+        - Isolate legacy systems on restricted network segments with only required connections
+        - Remove unnecessary services and accounts
+        - Include support lifecycle commitments in procurement
+      detection:
+        - Monitor traffic to and from legacy segments closely
+      incident_response:
+        - Have clinical workarounds ready if a legacy system must be disconnected
+      recovery:
+        - Keep validated images or configurations for rebuilding legacy systems
+      workforce_education:
+        - Leaders understanding the risk of deferred replacement
+      guidance:
+        - HICP Technical Volumes, Practice 5 (Asset Management) and Practice 9 (Network Connected Medical Devices)
+        - FDA Postmarket Management of Cybersecurity in Medical Devices
+    sources: [hhs-405d, fda-postmarket-guidance-doc]
+    related:
+      - threat:medical-device-vulnerabilities
+      - "MITIGATED_BY control:asset-inventory"
+      - "MITIGATED_BY control:network-segmentation"
+      - "MITIGATED_BY control:vulnerability-management"
+      - "MITIGATED_BY control:risk-analysis"
+    last_verified: 2026-12-20
+
+  - slug: help-desk-social-engineering
+    name: Help-desk social engineering
+    category: Social engineering
+    summary: In help-desk social engineering a caller impersonates an employee to persuade the IT service desk to reset a password or enroll a new multifactor device. HHS and sector partners have warned healthcare organizations about this tactic.
+    details:
+      care_delivery_consequences:
+        - Account takeover that bypasses otherwise strong authentication
+        - Access to payroll, email or clinical systems under a real employee's identity
+      defensive_principles:
+        - Identity verification at the help desk is part of authentication
+        - Verification must be robust but workable for clinicians who genuinely need urgent help
+      prevention:
+        - Require strong identity verification before password resets or multifactor enrollment, such as callbacks to a number on file or in-person verification
+        - Notify the account owner and their manager of resets and new device enrollments
+        - Give service desk staff authority to pause suspicious requests without penalty
+      detection:
+        - Review reset and enrollment logs for patterns such as repeated requests or out-of-hours calls
+      incident_response:
+        - Revoke sessions and new factors on suspected compromised accounts
+      recovery:
+        - Refine verification scripts and train staff on lessons learned
+      workforce_education:
+        - Service desk scenario training on pressure tactics and verification
+      guidance:
+        - HHS HPH Cybersecurity Performance Goals
+        - Health-ISAC threat information sharing
+    sources: [hhs-cpg, health-isac]
+    related:
+      - threat:credential-compromise
+      - threat:phishing
+      - "MITIGATED_BY control:help-desk-verification"
+      - "MITIGATED_BY control:security-awareness-training"
+      - "MITIGATED_BY control:identity-lifecycle"
+    last_verified: 2026-12-20

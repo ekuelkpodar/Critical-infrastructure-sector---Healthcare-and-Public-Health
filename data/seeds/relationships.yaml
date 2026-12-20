@@ -1,0 +1,377 @@
+# Sector-level and industry-level relationships only. No companies, facilities, locations,
+# quantities or operational dependency chains. Link widths in diagrams are NOT quantitative.
+# Flow direction (relative to Healthcare and Public Health, the primary sector of this Atlas):
+#   to_sector   = the other sector supplies Healthcare and Public Health
+#   from_sector = Healthcare and Public Health supplies the other sector
+# evidence_status: documented = described in the cited public source;
+#                  widely_accepted = general industry knowledge, not tied to one citation;
+#                  illustrative = simplified teaching example.
+# Source slugs come from ../sources.yaml or from the `sources:` lists of files in ./content.
+cross_sector:
+  - sector: chemical
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "active pharmaceutical ingredients, intermediates and solvents", description: "Pharmaceutical manufacturing depends on basic and specialty chemicals, synthesis intermediates and solvents produced by the chemical industry."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "medical gases, disinfectants and sterilants", description: "Oxygen and other medical gases, hospital disinfectants and sterilants such as ethylene oxide come from industrial gas and chemical producers."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "polymers, resins and laboratory reagents", description: "Medical plastics for tubing, bags, syringes and packaging, and reagents for clinical laboratories, are chemical-sector products."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "exposure treatment, poison control and toxicological surveillance", description: "Hospitals treat chemical exposures, poison centers advise the public and clinicians, and public health agencies investigate chemical incidents."}
+    direct_dependencies: [Drug manufacturing depends on chemical inputs, Hospitals depend on medical oxygen and disinfectants, Device sterilisation depends on sterilant gases]
+    indirect_dependencies: [Clinical laboratory testing depends on chemical reagents, Medical packaging depends on polymer supply]
+    economic_significance: The chemical sector is a foundational supplier to pharmaceutical and medical device manufacturing; healthcare is a significant and steady market for high-purity chemicals, gases and medical-grade polymers.
+    shared_infrastructure: [Freight rail and trucking for hazardous materials, Industrial gas distribution networks, Electric power and natural gas]
+    resilience_considerations: [Concentrated production of some active ingredients and sterilants creates shortage risk, Environmental regulation of sterilants can change sterilisation capacity and must be planned for, Hospitals near chemical facilities need plans for mass exposure events]
+    cooperation_opportunities: [Shared planning for medical oxygen supply during surges, Joint exercises for chemical mass casualty incidents, Information sharing on sterilant capacity and alternatives]
+    public_research: [fda-drug-shortages, fda-device-sterilization, epa-ethylene-oxide]
+    confidence: high
+    evidence_status: documented
+    sources: [fda-device-sterilization, epa-ethylene-oxide, fda-drug-shortages, cisa-sectors]
+
+  - sector: commercial-facilities
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "medical office, retail clinic and pharmacy space", description: "Outpatient clinics, retail health clinics and pharmacies often operate in commercial office buildings, shopping centres and retail stores."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "event medical support and mass-gathering care", description: "Healthcare and emergency medical services provide medical coverage for stadiums, arenas, conventions and other public venues, and receive patients from mass-gathering incidents."}
+    direct_dependencies: [Ambulatory care delivered in leased commercial space, Community pharmacies located in retail facilities]
+    indirect_dependencies: [Public venues as sites for mass vaccination or testing during emergencies]
+    economic_significance: Medical office buildings and retail health are a meaningful use of commercial real estate, and public venues rely on healthcare capacity for event safety.
+    shared_infrastructure: [Local utilities, Building security and access control, Local emergency services]
+    resilience_considerations: [Building system failures in leased space can close clinics, Mass-gathering incidents can create sudden hospital surge, Large venues have served as alternate care or vaccination sites]
+    cooperation_opportunities: [Joint planning for mass-gathering medical coverage, Pre-identified venues for points of dispensing, Shared workplace violence prevention practices]
+    public_research: [aspr-tracie]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, aspr-tracie, applied-insight-editorial]
+
+  - sector: communications
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "voice, data, wireless and broadband connectivity", description: "Telehealth, health information exchange, remote patient monitoring, paging, clinical mobile devices and 911 depend on communications networks."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "emergency alerting and public messaging channels", description: "Public health and hospitals use broadcast, wireless alerting and social channels to reach the public during emergencies."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "health guidance for the public and the communications workforce", description: "Public health agencies supply risk communication content carried by communications providers and protect the health of the workforce."}
+    direct_dependencies: [Telehealth and remote monitoring need reliable broadband, Clinical communication systems rely on wireless networks, Health information exchange relies on data connectivity]
+    indirect_dependencies: [Cloud-hosted EHRs depend on carrier connectivity to data centres]
+    economic_significance: Communications services are a universal input to modern care delivery; telehealth and connected devices increase healthcare's reliance on them.
+    shared_infrastructure: [Electric power, Data centres and cloud platforms, Radio spectrum for public safety and medical telemetry]
+    resilience_considerations: [Plan diverse carrier paths for critical sites, Maintain backup communications such as satellite or radio for disasters, Rural telehealth is sensitive to limited broadband options]
+    cooperation_opportunities: [Priority service and restoration programmes for healthcare, Inclusion of communications loss in hospital exercises, Coordinated emergency public messaging]
+    public_research: [aspr-tracie]
+    confidence: high
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, aspr-tracie, applied-insight-editorial]
+
+  - sector: critical-manufacturing
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "generators, electrical equipment, HVAC and building machinery", description: "Hospitals depend on emergency generators, switchgear, chillers, air handling and elevators made by critical manufacturing industries."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "ambulances and specialty vehicles, metals and components", description: "Vehicle manufacturing supplies ambulance chassis, and primary metals and machinery supply inputs to medical device makers."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "occupational health services", description: "Healthcare provides occupational medicine, injury care and workforce health programmes to manufacturing employers."}
+    direct_dependencies: [Emergency power equipment, Building mechanical systems, Ambulance vehicles]
+    indirect_dependencies: [Spare parts with long lead times for facility equipment, Components for imaging and other medical equipment]
+    economic_significance: Healthcare facilities are major buyers of electrical and mechanical equipment, and medical device manufacturing draws on metals, machinery and components from critical manufacturing.
+    shared_infrastructure: [Freight transportation, Industrial automation and control technologies, Electric power]
+    resilience_considerations: [Identify facility equipment with long replacement lead times, Maintain service contracts and spare parts for generators and chillers, Device makers share component shortages with other manufacturers]
+    cooperation_opportunities: [Lessons on operational technology security that apply to building automation, Supplier continuity planning for critical facility equipment]
+    public_research: [fda-device-supply-chain]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, fda-device-supply-chain, applied-insight-editorial]
+
+  - sector: dams
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "water supply, hydropower and flood protection", description: "Reservoirs, levees and hydropower contribute to the water, electricity and flood protection that communities and their healthcare facilities rely on."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "emergency medical response and evacuation planning", description: "Healthcare and public health plan for evacuation of facilities and medical care for communities in the event of dam or levee failure."}
+    direct_dependencies: [Facilities in inundation zones depend on flood protection]
+    indirect_dependencies: [Regional water supply and hydropower]
+    economic_significance: The relationship is mainly a safety and continuity relationship rather than a direct market relationship.
+    shared_infrastructure: [Regional water resources, Regional power grids, Emergency alert systems]
+    resilience_considerations: [Hospitals and nursing homes in inundation zones need evacuation and shelter-in-place plans, Flooding can cut access routes for staff and supplies]
+    cooperation_opportunities: [Include healthcare facilities in dam emergency action plan notifications, Joint evacuation exercises]
+    public_research: [aspr-tracie]
+    confidence: low
+    evidence_status: illustrative
+    sources: [cisa-sectors, aspr-tracie, applied-insight-editorial]
+
+  - sector: defense-industrial-base
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "medical countermeasure development and production support", description: "Defense research and industrial programmes support development and manufacture of some medical countermeasures against chemical, biological, radiological and nuclear threats."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "medical materiel, care and research collaboration", description: "Civilian healthcare and medical manufacturing supply medical products used by the military, and civilian and military medicine share research and trauma care advances."}
+    direct_dependencies: [Some countermeasures developed through defense programmes]
+    indirect_dependencies: [Shared suppliers for electronics and specialised materials]
+    economic_significance: The two sectors share suppliers and research, and the defense health enterprise is a purchaser of civilian medical products.
+    shared_infrastructure: [Advanced manufacturing suppliers, Secure logistics, Research laboratories]
+    resilience_considerations: [Competing demand for the same medical supplies during national emergencies, Supply chain security practices are relevant to both sectors]
+    cooperation_opportunities: [Exchange of supply chain risk management practices, Coordination of countermeasure production planning]
+    public_research: [aspr-cip]
+    confidence: low
+    evidence_status: illustrative
+    sources: [cisa-sectors, aspr-cip, applied-insight-editorial]
+
+  - sector: emergency-services
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "emergency medical transport, 911 dispatch and field care", description: "Emergency medical services, fire services and emergency communications centres bring patients to hospitals and provide care before arrival."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "law enforcement and fire protection for facilities", description: "Police and fire services protect hospitals and respond to violence, fires and hazardous materials incidents."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "emergency department, trauma and definitive care", description: "Hospitals, trauma centres and specialty centres receive patients from emergency services and provide medical direction to EMS."}
+    direct_dependencies: [Patient arrivals by ambulance, Medical direction of EMS by physicians, Security response to hospital incidents]
+    indirect_dependencies: [Regional trauma and stroke systems, Mutual aid agreements]
+    economic_significance: Emergency services and acute care operate as one system for emergencies; EMS is closely tied to healthcare financing and staffing.
+    shared_infrastructure: [Public safety radio and 911 networks, Roads and air medical routes, Regional coordination centres]
+    resilience_considerations: [Hospital diversion shifts load across a region, Cyber incidents at hospitals affect EMS destination decisions, Mass casualty incidents need shared triage and tracking]
+    cooperation_opportunities: [Joint mass casualty exercises, Regional patient tracking, Coordinated diversion policies through healthcare coalitions]
+    public_research: [aspr-tracie]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-sectors, aspr-tracie, cms-emergency-preparedness]
+
+  - sector: energy
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "electricity, natural gas and fuels", description: "Hospitals need continuous electricity for life support, imaging and IT; natural gas or steam for heating and sterilisation; and diesel or other fuel for emergency generators and vehicles."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "information on electricity-dependent populations for emergency planning", description: "Public health and HHS programmes help emergency managers identify people who depend on electricity-powered medical equipment at home so that outages can be planned for."}
+    direct_dependencies: [Grid power for all clinical operations, Fuel deliveries for generators, Natural gas for heating and steam]
+    indirect_dependencies: [Home oxygen concentrators and dialysis at home depend on residential power, Pharmaceutical cold chain depends on power]
+    economic_significance: Healthcare facilities are energy-intensive, operating continuously with strict air handling and temperature requirements.
+    shared_infrastructure: [Electric transmission and distribution, Fuel supply chains, Communications for grid operations]
+    resilience_considerations: [The CMS Emergency Preparedness Rule requires inpatient providers to plan emergency and standby power, Extended outages exhaust generator fuel, Patients at home on powered medical equipment surge into hospitals during outages]
+    cooperation_opportunities: [Priority restoration planning for hospitals, Fuel resupply agreements, Sharing of electricity-dependent population information with appropriate privacy protection]
+    public_research: [cms-emergency-preparedness, aspr-tracie]
+    confidence: high
+    evidence_status: documented
+    sources: [cms-emergency-preparedness, aspr-tracie, cisa-sectors]
+
+  - sector: financial-services
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "payments, claims settlement, credit and capital", description: "Claim payments travel through banking networks, providers depend on credit lines and capital markets, and patients pay through card and bank systems."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "insurance and risk transfer", description: "Insurers provide liability, property and cyber insurance to healthcare organisations, and some health plans are part of broader insurance groups."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "large volumes of payments and health spending accounts", description: "Healthcare generates a large share of payment volume and is linked to health savings and flexible spending accounts administered by financial institutions."}
+    direct_dependencies: [Electronic funds transfer for claim payments, Payroll and supplier payments, Credit facilities for cash flow]
+    indirect_dependencies: [Capital markets for facility construction, Cyber insurance requirements shaping security programmes]
+    economic_significance: Health spending is a large part of the economy, so payment flows between payers, providers and patients are substantial; see the Economics module for the latest CMS figures.
+    shared_infrastructure: [Payment networks, Clearing and settlement systems, Shared fraud intelligence]
+    resilience_considerations: [Disruption of claims intermediaries can halt cash flow, Business email compromise targets payment redirection, Advance payment and credit arrangements bridge prolonged disruption]
+    cooperation_opportunities: [Shared fraud and payment-redirection intelligence, Emergency liquidity planning for providers, Joint exercises on payment system outages]
+    public_research: [cms-nhe]
+    confidence: high
+    evidence_status: widely_accepted
+    sources: [cms-nhe, cisa-sectors, applied-insight-editorial]
+
+  - sector: food-and-agriculture
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "food service, clinical nutrition and infant formula", description: "Hospitals and long-term care facilities depend on food supply for patient meals and therapeutic diets, and infants depend on formula supply."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "animal- and plant-derived pharmaceutical inputs", description: "Some medicines and medical products use agricultural inputs, such as heparin derived from animal tissue and plant-derived ingredients."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "foodborne illness surveillance and One Health collaboration", description: "Public health agencies detect and investigate foodborne outbreaks and work with animal health agencies on zoonotic diseases and antimicrobial resistance."}
+    direct_dependencies: [Food supply for inpatient and residential care, Infant formula supply]
+    indirect_dependencies: [Agricultural inputs to some pharmaceuticals, Zoonotic disease emergence]
+    economic_significance: Healthcare is a steady institutional buyer of food, and public health surveillance protects confidence in the food supply.
+    shared_infrastructure: [Cold chain logistics, Laboratory networks for food and clinical testing, Transportation]
+    resilience_considerations: [Formula and food shortages affect vulnerable patients, Zoonotic outbreaks can trigger public health emergencies, Cold chain failures affect both food and vaccines]
+    cooperation_opportunities: [One Health surveillance, Coordinated recall communications, Shared laboratory capacity]
+    public_research: [cdc-nndss]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, cdc-home, applied-insight-editorial]
+
+  - sector: government-services-and-facilities
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "public financing, regulation, public health agencies and stockpiles", description: "Governments finance much of healthcare through Medicare, Medicaid and other programmes, regulate providers and products, operate public health agencies and maintain stockpiles of medical countermeasures."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "government-operated care facilities", description: "Federal, state, local and tribal governments operate hospitals and clinics, including veterans, military, Indian Health Service and public hospitals."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "population health data and health services for public employees", description: "Healthcare reports data that inform public policy and provides care to the government workforce."}
+    direct_dependencies: [Public programme payments, Licensure and regulation, Public health laboratory and surveillance services]
+    indirect_dependencies: [Government continuity of operations affects payments and approvals, Public facilities used as alternate care sites]
+    economic_significance: Government programmes are among the largest payers for health care; see the Economics module for the latest CMS figures by source of funds.
+    shared_infrastructure: [Government networks and data systems, Public buildings used in emergencies, Emergency management structures]
+    resilience_considerations: [Delays in government operations can affect payments and regulatory approvals, Public health agencies need surge staff and resilient systems, Stockpiles must be maintained and rotated]
+    cooperation_opportunities: [Joint preparedness planning through healthcare coalitions, Data modernisation partnerships, Cybersecurity support from HHS and CISA]
+    public_research: [cms-nhe, aspr-cip]
+    confidence: high
+    evidence_status: documented
+    sources: [cms-nhe, cisa-hph-sector, aspr-cip, cms-home]
+
+  - sector: information-technology
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "software, cloud hosting, identity and security services", description: "EHRs, revenue cycle systems, clearinghouses, cloud platforms, identity services and security tools are supplied by information technology companies."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "hardware and managed services", description: "Endpoints, servers, network equipment and managed IT services underpin nearly every clinical and administrative workflow."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "requirements, standards development and threat information", description: "Healthcare contributes clinical requirements and standards work, and shares threat information through Health-ISAC with technology providers."}
+    direct_dependencies: [EHR and clinical system availability, Cloud and data centre services, Identity and authentication platforms]
+    indirect_dependencies: [Software supply chain components, Security tool updates that can affect many endpoints at once]
+    economic_significance: Health information technology is both a subsector of HPH and a major market for the IT sector, with significant concentration among large platform providers.
+    shared_infrastructure: [Cloud platforms, Internet backbone and DNS, Software update channels]
+    resilience_considerations: ["Faulty updates can disable large numbers of endpoints, as the 2024 global IT outage showed", Concentration on a few platforms creates systemic risk, Vendor incident notification and recovery support should be contractual]
+    cooperation_opportunities: [Secure-by-design commitments from technology suppliers, Coordinated vulnerability disclosure, Joint incident exercises with key vendors]
+    public_research: [hhs-cpg, hhs-405d]
+    confidence: high
+    evidence_status: documented
+    sources: [hhs-cpg, hhs-405d, cisa-sectors, health-isac]
+
+  - sector: nuclear
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "medical radioisotopes and gamma sterilisation sources", description: "Research and power reactors produce isotopes used in nuclear medicine imaging and therapy, and cobalt-60 used for gamma sterilisation of medical devices."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "radiation emergency medical care and radiological public health", description: "Healthcare and public health provide treatment for radiation injuries, population monitoring and guidance after radiological incidents."}
+    direct_dependencies: [Short-lived isotopes for diagnostic imaging, Radioactive sources for radiation therapy and sterilisation]
+    indirect_dependencies: [Limited global production capacity for some isotopes]
+    economic_significance: Nuclear medicine and radiation sterilisation are specialised but important uses of nuclear materials; supply is concentrated among few producers.
+    shared_infrastructure: [Specialised transport for radioactive materials, Security programmes for radioactive sources]
+    resilience_considerations: [Isotopes with short half-lives cannot be stockpiled, Reactor outages can cause isotope shortages, Radioactive sources in hospitals require physical security]
+    cooperation_opportunities: [Coordinated planning for isotope supply disruptions, Joint radiological emergency exercises, Source security practices]
+    public_research: [fda-device-sterilization]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, fda-device-sterilization, applied-insight-editorial]
+
+  - sector: transportation-systems
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "freight, cold chain and parcel logistics", description: "Drugs, devices, blood products, laboratory specimens and supplies move by truck, air, rail and sea, often with temperature control."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "patient and workforce mobility", description: "Patients, staff and emergency vehicles rely on roads, transit and air routes."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "medical certification and care for transport workers", description: "Healthcare provides medical examinations required for some transport occupations and care for injuries in transport incidents."}
+    direct_dependencies: [Daily deliveries to hospitals and pharmacies, Specimen transport to laboratories, Staff commuting]
+    indirect_dependencies: [International shipping of ingredients and components, Air cargo for time-sensitive products]
+    economic_significance: Healthcare supply chains rely on just-in-time logistics, so transport performance directly affects availability of products at the bedside.
+    shared_infrastructure: ["Roads, ports and airports", Fuel supply, Logistics information systems]
+    resilience_considerations: [Weather and disasters can cut deliveries and staff access, Cold chain failures can destroy vaccines and biologics, Port congestion delays imported inputs]
+    cooperation_opportunities: [Priority routing for critical medical shipments during emergencies, Shared visibility of in-transit critical products]
+    public_research: [fda-drug-shortages]
+    confidence: high
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, fda-drug-shortages, applied-insight-editorial]
+
+  - sector: water-and-wastewater
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "potable water and wastewater service", description: "Hospitals use water for drinking, hand hygiene, dialysis, sterile processing, laboratory work, cooling, fire suppression and sanitation, and discharge wastewater to public systems."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "waterborne disease surveillance and wastewater-based public health data", description: "Public health agencies investigate waterborne illness and use wastewater surveillance to track pathogens in communities."}
+    direct_dependencies: [Water for dialysis and sterilisation, Water pressure for fire suppression, Wastewater removal]
+    indirect_dependencies: [Water for cooling towers and HVAC, Water quality for pharmaceutical manufacturing]
+    economic_significance: Healthcare facilities are critical water customers that cannot easily reduce use without curtailing services.
+    shared_infrastructure: [Municipal water and sewer systems, Electric power for pumping, Laboratory testing capacity]
+    resilience_considerations: [Loss of water can force surgical cancellations and patient evacuation, Building water systems need management programmes to prevent Legionella growth, Boil-water advisories require alternate supplies]
+    cooperation_opportunities: [Priority notification of hospitals in water emergencies, Joint planning for emergency water supply, Shared wastewater surveillance data]
+    public_research: [aspr-tracie, cdc-home]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-sectors, aspr-tracie, cdc-home]
+
+supply_chain:
+  nodes:
+    # upstream
+    - {key: chemical-inputs, label: Chemical inputs and solvents, layer: upstream, description: "Basic and specialty chemicals, solvents and intermediates used to make active ingredients, disinfectants and reagents."}
+    - {key: active-pharmaceutical-ingredients, label: Active pharmaceutical ingredients, layer: upstream, description: "The substances that give medicines their effect, produced by chemical synthesis or biological processes."}
+    - {key: polymers-resins, label: Polymers and resins, layer: upstream, description: "Medical-grade plastics and elastomers for tubing, bags, syringes, device housings and packaging."}
+    - {key: metals-electronics, label: Metals and electronic components, layer: upstream, description: "Metals, semiconductors and electronic parts used in devices, implants and equipment."}
+    - {key: biological-inputs, label: Biological and agricultural inputs, layer: upstream, description: "Cell lines, culture media and animal- or plant-derived materials used in biologics and some drugs."}
+    - {key: blood-plasma-donors, label: Blood and plasma donors, layer: upstream, description: "Volunteer and compensated donors whose donations are the source of blood components and plasma-derived therapies."}
+    - {key: sterilant-sources, label: Sterilant gases and radiation sources, layer: upstream, description: "Ethylene oxide and radioactive or machine sources used for sterilisation."}
+    # midstream
+    - {key: pharmaceutical-manufacturing, label: Pharmaceutical manufacturing, layer: midstream, description: "Production of finished dosage forms, including tablets, sterile injectables and other formulations."}
+    - {key: biologics-vaccine-manufacturing, label: Biologics and vaccine manufacturing, layer: midstream, description: "Production of vaccines, antibodies and other biological products."}
+    - {key: medical-device-manufacturing, label: Medical device manufacturing, layer: midstream, description: "Design and production of devices from single-use supplies to imaging systems and implants."}
+    - {key: medical-supplies-manufacturing, label: Medical supplies and PPE manufacturing, layer: midstream, description: "Production of gloves, gowns, masks, syringes, catheters and other consumables."}
+    - {key: sterilization-services, label: Sterilisation services, layer: midstream, description: "Contract and in-house sterilisation of devices using ethylene oxide, gamma, electron beam and other methods."}
+    - {key: blood-plasma-processing, label: Blood and plasma collection and processing, layer: midstream, description: "Collection, testing and processing of blood components and fractionation of plasma into therapies."}
+    - {key: wholesale-distribution, label: Wholesale distribution, layer: midstream, description: "Purchase, storage and delivery of drugs, devices and supplies to providers and pharmacies."}
+    - {key: group-purchasing, label: Group purchasing organisations, layer: midstream, description: "Contracting entities that negotiate supply agreements on behalf of member providers."}
+    # downstream
+    - {key: hospital-central-supply, label: Hospital supply chain and central supply, layer: downstream, description: "Hospital materials management, central supply, sterile processing and pharmacy inventory."}
+    - {key: hospitals, label: Hospitals, layer: downstream, description: "Acute care facilities that use drugs, devices, blood and supplies around the clock."}
+    - {key: ambulatory-care, label: Ambulatory care, layer: downstream, description: "Physician offices, clinics, ambulatory surgery centres and dialysis facilities."}
+    - {key: post-acute-long-term-care, label: Post-acute and long-term care, layer: downstream, description: "Skilled nursing, rehabilitation and long-term care facilities."}
+    - {key: home-care, label: Home care, layer: downstream, description: "Home health, home infusion, home dialysis and durable medical equipment used at home."}
+    - {key: pharmacies, label: Retail and specialty pharmacies, layer: downstream, description: "Community, mail-order and specialty pharmacies that dispense to patients."}
+    - {key: clinical-laboratories, label: Clinical laboratories, layer: downstream, description: "Laboratories that consume reagents, test kits and collection supplies."}
+    - {key: public-health-stockpiles, label: Public health stockpiles, layer: downstream, description: "Federal, state and local stockpiles of medical countermeasures and supplies for emergencies."}
+    # supporting
+    - {key: transportation-logistics, label: Transportation and logistics, layer: supporting, description: "Freight, parcel, air cargo and cold chain services."}
+    - {key: regulatory-oversight, label: Regulatory oversight, layer: supporting, description: "Product approval, manufacturing quality oversight, shortage monitoring and environmental regulation."}
+    - {key: supply-chain-information-systems, label: Supply chain information systems, layer: supporting, description: "Ordering, inventory, electronic data interchange and product tracing systems."}
+    - {key: utilities, label: Energy and water utilities, layer: supporting, description: "Power and water for manufacturing, sterilisation, cold storage and care delivery."}
+
+  links:
+    # upstream -> midstream
+    - {from: chemical-inputs, to: active-pharmaceutical-ingredients, exchanged: "reagents, intermediates and solvents", description: "Chemical synthesis of active ingredients relies on basic and specialty chemicals.", confidence: high, evidence_status: widely_accepted, sources: [fda-drug-shortages, applied-insight-editorial]}
+    - {from: active-pharmaceutical-ingredients, to: pharmaceutical-manufacturing, exchanged: "active ingredients", description: "Finished dosage manufacturers formulate active ingredients into medicines; disruptions at ingredient suppliers can cause shortages.", confidence: high, evidence_status: documented, sources: [fda-drug-shortages]}
+    - {from: biological-inputs, to: biologics-vaccine-manufacturing, exchanged: "cell lines, media and biological materials", description: "Biologics and vaccines are produced from living systems and biological materials.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: biological-inputs, to: active-pharmaceutical-ingredients, exchanged: "animal- and plant-derived materials", description: "Some active ingredients, such as heparin, are derived from animal tissue.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: polymers-resins, to: medical-device-manufacturing, exchanged: "medical-grade plastics", description: "Device housings, tubing and components use medical-grade polymers.", confidence: high, evidence_status: widely_accepted, sources: [fda-device-supply-chain, applied-insight-editorial]}
+    - {from: polymers-resins, to: medical-supplies-manufacturing, exchanged: "plastics and elastomers", description: "Gloves, syringes, IV bags and packaging rely on polymers and elastomers.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: polymers-resins, to: pharmaceutical-manufacturing, exchanged: "containers and closures", description: "Bags, vials, stoppers and packaging for medicines use polymers.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: metals-electronics, to: medical-device-manufacturing, exchanged: "metals, semiconductors and components", description: "Electronic and imaging devices and implants depend on metals and electronic components shared with other industries.", confidence: high, evidence_status: documented, sources: [fda-device-supply-chain]}
+    - {from: sterilant-sources, to: sterilization-services, exchanged: "ethylene oxide and radiation sources", description: "Sterilisation facilities depend on sterilant gas supply and radiation sources such as cobalt-60.", confidence: high, evidence_status: documented, sources: [fda-device-sterilization, epa-ethylene-oxide]}
+    - {from: blood-plasma-donors, to: blood-plasma-processing, exchanged: "donations", description: "Blood establishments collect, test and process donations under FDA regulation.", confidence: high, evidence_status: documented, sources: [fda-blood-products]}
+    # midstream -> midstream
+    - {from: medical-device-manufacturing, to: sterilization-services, exchanged: "devices for sterilisation", description: "Many single-use devices are sterilised after manufacture, often by contract sterilisers using ethylene oxide or radiation.", confidence: high, evidence_status: documented, sources: [fda-device-sterilization]}
+    - {from: medical-supplies-manufacturing, to: sterilization-services, exchanged: "kits and consumables for sterilisation", description: "Surgical kits and many sterile consumables are sterilised before distribution.", confidence: high, evidence_status: documented, sources: [fda-device-sterilization]}
+    - {from: sterilization-services, to: wholesale-distribution, exchanged: "sterile devices and supplies", description: "Sterilised products are released for distribution; limited sterilisation capacity can delay supply.", confidence: high, evidence_status: documented, sources: [fda-device-sterilization, fda-device-supply-chain]}
+    - {from: pharmaceutical-manufacturing, to: wholesale-distribution, exchanged: "finished medicines with product tracing data", description: "Manufacturers ship medicines to wholesale distributors, with transaction information exchanged under the Drug Supply Chain Security Act.", confidence: high, evidence_status: documented, sources: [fda-dscsa]}
+    - {from: biologics-vaccine-manufacturing, to: wholesale-distribution, exchanged: "biologics under cold chain", description: "Biologics move through temperature-controlled distribution.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: biologics-vaccine-manufacturing, to: public-health-stockpiles, exchanged: "vaccines and countermeasures", description: "Some vaccines and countermeasures are purchased for public health programmes and stockpiles.", confidence: high, evidence_status: widely_accepted, sources: [aspr-tracie]}
+    - {from: group-purchasing, to: hospital-central-supply, exchanged: "negotiated contracts and pricing", description: "Group purchasing organisations negotiate contracts that members use to buy products through distributors or directly.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: group-purchasing, to: wholesale-distribution, exchanged: "contract terms", description: "Distributors fulfil orders under contract terms negotiated by group purchasing organisations.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    # midstream -> downstream
+    - {from: wholesale-distribution, to: hospital-central-supply, exchanged: "drugs, devices and supplies", description: "Distributors deliver products to hospital receiving, central supply and pharmacy, often daily.", confidence: high, evidence_status: widely_accepted, sources: [fda-dscsa, applied-insight-editorial]}
+    - {from: wholesale-distribution, to: pharmacies, exchanged: "medicines", description: "Pharmacies are replenished by wholesale distributors with traceable product.", confidence: high, evidence_status: documented, sources: [fda-dscsa]}
+    - {from: wholesale-distribution, to: ambulatory-care, exchanged: "drugs and supplies", description: "Clinics and ambulatory surgery centres buy through distributors.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: wholesale-distribution, to: post-acute-long-term-care, exchanged: "supplies and medicines", description: "Long-term care facilities receive supplies and pharmacy services through distribution channels.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: wholesale-distribution, to: clinical-laboratories, exchanged: "reagents and test kits", description: "Laboratories depend on regular supply of reagents and collection supplies.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: blood-plasma-processing, to: hospitals, exchanged: "blood components and plasma-derived therapies", description: "Hospitals receive blood components from blood establishments for transfusion and plasma-derived therapies through distribution.", confidence: high, evidence_status: documented, sources: [fda-blood-products]}
+    - {from: medical-device-manufacturing, to: hospitals, exchanged: "capital equipment, implants and service", description: "Capital equipment and many implants are supplied and serviced directly by manufacturers.", confidence: medium, evidence_status: widely_accepted, sources: [fda-device-supply-chain]}
+    - {from: pharmaceutical-manufacturing, to: public-health-stockpiles, exchanged: "medical countermeasures", description: "Stockpiles hold medicines for emergencies, purchased from manufacturers.", confidence: medium, evidence_status: widely_accepted, sources: [aspr-tracie]}
+    # downstream -> downstream
+    - {from: hospital-central-supply, to: hospitals, exchanged: "par-level replenishment and sterile instruments", description: "Central supply and sterile processing restock units and operating rooms.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: hospitals, to: post-acute-long-term-care, exchanged: "patients and transition orders", description: "Discharged patients carry medication and equipment needs into post-acute settings.", confidence: medium, evidence_status: illustrative, sources: [applied-insight-editorial]}
+    - {from: pharmacies, to: home-care, exchanged: "dispensed medicines and infusion therapies", description: "Retail, mail-order and specialty pharmacies supply patients cared for at home.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: public-health-stockpiles, to: hospitals, exchanged: "countermeasures and supplies during emergencies", description: "Stockpiled products are deployed to states and healthcare facilities during public health emergencies.", confidence: high, evidence_status: documented, sources: [aspr-tracie]}
+    - {from: public-health-stockpiles, to: pharmacies, exchanged: "countermeasures for dispensing", description: "Pharmacies can serve as dispensing points for emergency countermeasures.", confidence: medium, evidence_status: widely_accepted, sources: [aspr-tracie]}
+    - {from: medical-supplies-manufacturing, to: wholesale-distribution, exchanged: "non-sterile consumables and PPE", description: "Gloves, masks and other non-sterile supplies flow directly to distribution.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    # supporting
+    - {from: transportation-logistics, to: wholesale-distribution, exchanged: "freight and cold chain", description: "Inbound and outbound freight, including temperature-controlled transport.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: transportation-logistics, to: active-pharmaceutical-ingredients, exchanged: "international shipping", description: "Many ingredients and components are shipped internationally, so port and air cargo disruption affects supply.", confidence: medium, evidence_status: widely_accepted, sources: [fda-drug-shortages]}
+    - {from: regulatory-oversight, to: pharmaceutical-manufacturing, exchanged: "approvals, inspections and shortage coordination", description: "FDA approves products, inspects manufacturing quality and works with manufacturers to prevent and mitigate shortages.", confidence: high, evidence_status: documented, sources: [fda-drug-shortages]}
+    - {from: regulatory-oversight, to: sterilization-services, exchanged: "device sterilisation and emissions requirements", description: "FDA oversees device sterilisation methods and EPA regulates ethylene oxide emissions, which together shape sterilisation capacity.", confidence: high, evidence_status: documented, sources: [fda-device-sterilization, epa-ethylene-oxide]}
+    - {from: regulatory-oversight, to: blood-plasma-processing, exchanged: "blood safety regulation", description: "FDA regulates the collection, testing and processing of blood and blood products.", confidence: high, evidence_status: documented, sources: [fda-blood-products]}
+    - {from: supply-chain-information-systems, to: hospital-central-supply, exchanged: "orders, inventory and product data", description: "Ordering, inventory and EDI systems connect hospitals to distributors; cyber incidents affecting them can disrupt replenishment.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: supply-chain-information-systems, to: wholesale-distribution, exchanged: "product tracing data", description: "Interoperable electronic tracing of prescription drugs is required under the Drug Supply Chain Security Act.", confidence: high, evidence_status: documented, sources: [fda-dscsa]}
+    - {from: utilities, to: pharmaceutical-manufacturing, exchanged: "power and process water", description: "Manufacturing and cold storage need reliable power and high-purity water.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: utilities, to: hospitals, exchanged: "power and water", description: "Hospitals need continuous power and water for care, sterilisation and dialysis.", confidence: high, evidence_status: documented, sources: [cms-emergency-preparedness, aspr-tracie]}
+
+  strategies:
+    - slug: hph-supplier-diversification
+      name: Supplier and site diversification
+      summary: Qualifying more than one manufacturer, site or region for critical drugs, devices and supplies so that one disruption does not remove all supply.
+      details:
+        principles: [Identify single-source and single-site products among critical items, Prefer sources in different regions with different upstream inputs, Recognise that different brands may share one ingredient or sterilisation source]
+        checklist: [List critical items and their known sources, Ask suppliers about manufacturing and sterilisation locations, Qualify clinical alternatives in advance with pharmacy and value analysis teams, Review diversification annually]
+      sources: [fda-drug-shortages, fda-device-supply-chain, applied-insight-editorial]
+    - slug: hph-buffer-inventory
+      name: Buffer inventory for critical items
+      summary: Holding additional stock of products whose loss would immediately harm patients, balanced against cost, space and shelf life.
+      details:
+        principles: [Prioritise items with no substitute and high clinical impact, Rotate stock to avoid expiry, Coordinate with distributors so buffers do not trigger hoarding]
+        checklist: [Define critical item list with clinical input, Set target days of supply for each tier, Track expiry and rotation, Test access to buffer stock during downtime]
+      sources: [aspr-tracie, applied-insight-editorial]
+    - slug: hph-supply-visibility
+      name: Supply chain visibility and early warning
+      summary: Knowing where products and their inputs come from and receiving early signals of disruption from suppliers, distributors and regulators.
+      details:
+        principles: [Visibility should extend beyond the first tier where possible, Use official shortage notices as early warning, Protect shared supply data as sensitive commercial information]
+        checklist: [Subscribe to FDA drug and device shortage notices, Request disruption notification clauses in contracts, Map critical items to manufacturing and sterilisation sites where disclosed, Review signals in a regular supply risk meeting]
+      sources: [fda-drug-shortages, fda-device-supply-chain]
+    - slug: hph-conservation-substitution
+      name: Conservation and clinical substitution
+      summary: Pre-agreed clinical protocols to conserve scarce products and switch to alternatives safely when supply is constrained.
+      details:
+        principles: [Clinicians and pharmacists should own substitution decisions, Communicate changes clearly to prevent medication errors, Document decisions and return to normal practice when supply recovers]
+        checklist: [Maintain a shortage response team, Pre-write conservation protocols for high-risk categories such as IV fluids, Update EHR order sets and alerts when substituting, Monitor for adverse events after changes]
+      sources: [fda-drug-shortages, aspr-tracie, applied-insight-editorial]
+    - slug: hph-regional-sharing
+      name: Regional sharing and coalition coordination
+      summary: Using healthcare coalitions and mutual aid agreements to balance scarce supplies across facilities in a region.
+      details:
+        principles: [Sharing works best when agreed before a crisis, Shared situational awareness avoids competing orders, Equity considerations should guide allocation]
+        checklist: [Join or engage with the regional healthcare coalition, Agree mutual aid and loan procedures for supplies, Exercise supply sharing scenarios, Know how to request support from state and federal stockpiles]
+      sources: [aspr-tracie, cms-emergency-preparedness]
+    - slug: hph-sterilization-continuity
+      name: Sterilisation continuity
+      summary: Planning for disruption of device sterilisation capacity, both at contract sterilisers and in hospital sterile processing departments.
+      details:
+        principles: [Sterilisation is a single point of failure for many sterile products, Alternative methods require validation and regulatory consideration, "In-house sterile processing depends on water, steam and power"]
+        checklist: [Identify critical sterile products and their sterilisation methods where known, Monitor FDA communications on sterilisation capacity, Plan for loss of water or steam in sterile processing, Coordinate with suppliers on contingency sterilisation]
+      sources: [fda-device-sterilization, epa-ethylene-oxide]
+    - slug: hph-cyber-resilient-supply
+      name: Cyber-resilient supply operations
+      summary: Protecting ordering, inventory and tracing systems, and keeping supply moving when they or a supplier's systems are disrupted.
+      details:
+        principles: [Supply chain systems are part of clinical continuity, Supplier cyber incidents can interrupt deliveries, Manual ordering processes are a necessary fallback]
+        checklist: [Include supply chain systems in business impact analysis and backups, Keep printed critical item lists and supplier contacts, Agree manual ordering procedures with key distributors, Require incident notification from critical suppliers]
+      sources: [hhs-cpg, hhs-405d, applied-insight-editorial]

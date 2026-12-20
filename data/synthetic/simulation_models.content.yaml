@@ -1,0 +1,77 @@
+table: simulation_models
+items:
+  - slug: hospital-surge
+    name: Hospital surge capacity (Monte Carlo)
+    category: Monte Carlo simulation
+    summary: A fictional hospital faces a surge in admissions of uncertain length. Compare how surge beds, deferring elective admissions, discharge planning and transfer agreements change the number of days patients wait for a bed.
+    details:
+      method: "Monte Carlo simulation of a daily inpatient census. Each run draws the surge length and daily admissions (Poisson) and discharges (each patient leaves with probability 1 / length of stay), then counts patients who cannot be placed in a staffed bed."
+      assumptions:
+        - One fictional hospital with a single pool of staffed beds; no units, acuity levels or staffing ratios.
+        - Admissions are Poisson around a rate that reproduces the chosen normal occupancy.
+        - Patients who cannot be placed are counted as waiting for that day and are not carried forward (a deliberately simple boarding measure).
+        - Levers apply only during the surge. Quantities are abstract and describe no real hospital.
+      outputs: [Occupancy as a share of normally staffed beds (5th-95th percentile band), Patients waiting for a bed per day, Days with any patient waiting, Peak occupancy]
+      limitations: "A teaching model of surge planning concepts (see ASPR TRACIE surge guidance). It is not a capacity forecast and must not be used for operational or clinical decisions."
+    related: [guidance:surge-capacity-planning, program:hospital-preparedness-program, guidance:crisis-standards-of-care]
+    sources: [applied-insight-synthetic]
+    last_verified: 2026-12-20
+  - slug: supply-disruption
+    name: Medical supply shortage and recovery (Monte Carlo)
+    category: Monte Carlo simulation
+    summary: A fictional sterile injectable loses part of its manufacturing for an uncertain time. Compare how reserve inventory, a second manufacturer, spare capacity and recovery planning change how much demand hospitals can meet.
+    details:
+      method: "Monte Carlo simulation over a daily inventory balance. Each run draws the disruption start, depth and duration and daily demand from probability distributions, then tracks inventory and unmet demand."
+      assumptions:
+        - One fictional product and one aggregate group of hospitals; demand is normally distributed around a constant mean.
+        - A disruption removes a share of primary manufacturing; the second manufacturer is unaffected.
+        - Recovery is linear over the recovery period; recovery planning shortens the drawn duration.
+        - No prices, no real products, manufacturers or facilities - quantities are abstract units.
+      outputs: [Service level (share of demand met), "Inventory trajectory with 5th-95th percentile band", Days with unmet demand, Time to recover inventory]
+      limitations: "Illustrative only. Real drug supply chains involve contracts, FDA shortage mitigation, allocation, therapeutic substitution and market responses that are not modelled."
+    related: [guidance:drug-device-supply-resilience, incident:oncology-drug-shortage-2023]
+    sources: [applied-insight-synthetic]
+    last_verified: 2026-12-20
+  - slug: inventory-dynamics
+    name: Hospital supply inventory dynamics (system dynamics)
+    category: System dynamics
+    summary: A stock-and-flow model of a fictional hospital supply room shows how ordering delays and a demand shock (for example a respiratory season) create inventory swings, and how ordering policy damps them.
+    details:
+      method: "System dynamics: two stocks (inventory and supply line) integrated with a fixed time step; orders follow an anchor-and-adjust rule."
+      assumptions:
+        - Deterministic; a single step change in demand.
+        - Orders arrive after a fixed delivery delay.
+        - The buyer corrects a fraction of the inventory gap each day and may or may not account for orders already placed.
+      outputs: [Inventory over time, Orders placed versus demand, Peak-to-trough inventory swing, Unmet demand]
+      limitations: "A teaching model of the bullwhip effect, not a forecast of any real supply."
+    sources: [applied-insight-synthetic]
+    last_verified: 2026-12-20
+  - slug: network-redundancy
+    name: Care-supply network redundancy (network science)
+    category: Network science
+    summary: A randomly generated fictional network of manufacturers, distributors, hospital pharmacies and care sites. See how added redundancy changes the share of care sites that stay supplied when random links are interrupted.
+    details:
+      method: "Graph analysis with random link failures (percolation). Reachability from any manufacturer to each care site is evaluated across many random trials."
+      assumptions:
+        - The network is generated from the random seed; it resembles no real network.
+        - Failures are random and independent. The model does not rank, search for or optimise which links to remove.
+        - A care site is supplied if any path from any manufacturer remains.
+      outputs: [Share of care sites supplied versus share of links interrupted, Comparison of baseline and added-redundancy networks, Network diagram]
+      limitations: "Connectivity only; capacities, lead times and flows are not modelled."
+    sources: [applied-insight-synthetic]
+    last_verified: 2026-12-20
+  - slug: recovery-queue
+    name: EHR downtime documentation backlog (discrete-event simulation)
+    category: Discrete-event simulation
+    summary: After an electronic health record outage, staff at a fictional clinic back-enter encounters documented on paper. Explore how staffing, staff availability and downtime length affect how quickly the backlog clears.
+    details:
+      method: "Discrete-event simulation (SimPy): encounters arrive at random, wait for a limited number of staff, and are back-entered; downtime halts back-entry for a period."
+      assumptions:
+        - Exponential inter-arrival and processing times.
+        - Staff availability scales the number of people working the backlog.
+        - First-in, first-out processing; no prioritisation of clinically urgent results.
+      outputs: [Backlog over time, Average and 95th percentile waiting time, Time until the backlog returns to normal]
+      limitations: "A queueing illustration of downtime recovery planning (see HHS 405d and SAFER Guides on contingency planning). It does not represent any real organisation's workflow."
+    related: [guidance:ehr-downtime-planning, control:downtime-procedures, threat:ehr-outage]
+    sources: [applied-insight-synthetic]
+    last_verified: 2026-12-20

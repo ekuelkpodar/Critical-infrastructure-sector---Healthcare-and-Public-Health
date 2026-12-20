@@ -1,0 +1,948 @@
+# Organizations that shape the Healthcare and Public Health Sector: federal agencies, standards
+# development organizations, associations, information sharing bodies and international bodies.
+# Profiles describe public roles, programmes and published standards only. No statistics, budgets,
+# rankings or commentary on any organization's security posture. `parent` is set only where certain.
+table: organizations
+sources:
+  - {slug: organization-public-websites, name: "Organizations' own public websites", publisher: Respective organizations, url: "", license: Facts summarised; no content reproduced, access_method: manual, notes: "Name, website, headquarters country and roles as publicly described by each organization."}
+  - {slug: fda-home, name: U.S. Food and Drug Administration, publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nlm-home, name: National Library of Medicine, publisher: National Institutes of Health, url: "https://www.nlm.nih.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nih-home, name: National Institutes of Health, publisher: National Institutes of Health, url: "https://www.nih.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ahrq-home, name: Agency for Healthcare Research and Quality, publisher: Agency for Healthcare Research and Quality, url: "https://www.ahrq.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: samhsa-home, name: Substance Abuse and Mental Health Services Administration, publisher: Substance Abuse and Mental Health Services Administration, url: "https://www.samhsa.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: va-health, name: VA Health Care, publisher: U.S. Department of Veterans Affairs, url: "https://www.va.gov/health/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: health-mil, name: Military Health System and Defense Health Agency, publisher: Defense Health Agency, url: "https://www.health.mil/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: hl7-home, name: Health Level Seven International, publisher: Health Level Seven International, url: "https://www.hl7.org/", license: Public web pages, access_method: manual}
+  - {slug: x12-home, name: X12, publisher: X12, url: "https://x12.org/", license: Public web pages, access_method: manual}
+  - {slug: ncpdp-home, name: National Council for Prescription Drug Programs, publisher: NCPDP, url: "https://www.ncpdp.org/", license: Public web pages, access_method: manual}
+  - {slug: ihe-home, name: IHE International, publisher: IHE International, url: "https://www.ihe.net/", license: Public web pages, access_method: manual}
+  - {slug: regenstrief-home, name: Regenstrief Institute, publisher: Regenstrief Institute, url: "https://www.regenstrief.org/", license: Public web pages, access_method: manual}
+  - {slug: snomed-home, name: SNOMED International, publisher: SNOMED International, url: "https://www.snomed.org/", license: Public web pages, access_method: manual}
+  - {slug: ama-home, name: American Medical Association, publisher: American Medical Association, url: "https://www.ama-assn.org/", license: Public web pages, access_method: manual}
+  - {slug: aami-home, name: Association for the Advancement of Medical Instrumentation, publisher: AAMI, url: "https://www.aami.org/", license: Public web pages, access_method: manual}
+  - {slug: ieee-sa-home, name: IEEE Standards Association, publisher: IEEE, url: "https://standards.ieee.org/", license: Public web pages, access_method: manual}
+  - {slug: aha-home, name: American Hospital Association, publisher: American Hospital Association, url: "https://www.aha.org/", license: Public web pages, access_method: manual}
+  - {slug: astho-home, name: Association of State and Territorial Health Officials, publisher: ASTHO, url: "https://www.astho.org/", license: Public web pages, access_method: manual}
+  - {slug: aphl-home, name: Association of Public Health Laboratories, publisher: APHL, url: "https://www.aphl.org/", license: Public web pages, access_method: manual}
+  - {slug: sequoia-home, name: The Sequoia Project, publisher: The Sequoia Project, url: "https://sequoiaproject.org/", license: Public web pages, access_method: manual}
+  - {slug: who-home, name: World Health Organization, publisher: World Health Organization, url: "https://www.who.int/", license: WHO terms of use, access_method: manual}
+items:
+  # ---------------------------------------------------------------- federal agencies
+  - slug: hhs
+    name: U.S. Department of Health and Human Services (HHS)
+    category: Federal agency
+    summary: The cabinet department responsible for federal health programmes. HHS is the Sector Risk Management Agency for the Healthcare and Public Health Sector and the parent of CMS, CDC, FDA, NIH and ASPR.
+    website: https://www.hhs.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: null
+    details:
+      role_in_sector:
+        - Sector Risk Management Agency for the Healthcare and Public Health Sector
+        - Administers federal health coverage, public health, research and regulatory programmes through its operating divisions
+        - Issues and enforces the HIPAA Privacy, Security and Breach Notification Rules (through the Office for Civil Rights)
+      programs_and_products:
+        - Healthcare and Public Health Sector Cybersecurity Performance Goals
+        - "405(d) Program and Health Industry Cybersecurity Practices (HICP)"
+        - HIPAA administrative simplification
+      data_and_standards:
+        - HIPAA transaction and code set standards (adopted by regulation)
+        - Health IT certification criteria (through ASTP/ONC)
+      educational_resources:
+        - HIPAA for Professionals
+        - 405(d) awareness materials
+    sources: [hhs-hipaa, hhs-cpg, hhs-405d, cisa-hph-sector]
+    related: ["sector:healthcare-and-public-health", "regulation:hipaa-security-rule", "regulation:hhs-cpgs", "regulation:hicp-405d", "org:cisa", "category:public-health"]
+    last_verified: 2026-12-20
+  - slug: cms
+    name: Centers for Medicare & Medicaid Services (CMS)
+    category: Federal agency
+    summary: The HHS agency that runs Medicare, partners with states on Medicaid and CHIP, oversees the federal Marketplace, and sets the Conditions of Participation that hospitals and other providers must meet to bill Medicare and Medicaid.
+    website: https://www.cms.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: hhs
+    details:
+      role_in_sector:
+        - Administers Medicare and federal oversight of Medicaid and the Children's Health Insurance Program
+        - Sets Conditions of Participation, including the emergency preparedness requirements, for participating providers
+        - Enforces HIPAA administrative simplification standards for electronic transactions
+        - Issues interoperability and prior authorization rules for impacted payers
+      programs_and_products:
+        - Medicare Parts A, B, C and D
+        - Medicaid and CHIP (with states)
+        - Health Insurance Marketplace (HealthCare.gov)
+        - Provider enrollment (PECOS) and the National Plan and Provider Enumeration System
+      data_and_standards:
+        - National Health Expenditure Accounts (Office of the Actuary)
+        - Provider Data Catalog (Care Compare)
+        - HCPCS Level II code set
+        - ICD-10-PCS maintenance
+      educational_resources:
+        - Medicare Learning Network
+    sources: [cms-home, cms-nhe, cms-provider-data]
+    related: ["org:hhs", "payer:medicare", "payer:medicaid", "regulation:cms-conditions-of-participation", "regulation:cms-emergency-preparedness-rule", "standard:hcpcs", "journey:medicare-enrollment"]
+    last_verified: 2026-12-20
+  - slug: cdc
+    name: Centers for Disease Control and Prevention (CDC)
+    category: Federal agency
+    summary: The HHS agency that leads national public health surveillance, prevention and laboratory science, and supports state, tribal, local and territorial health departments.
+    website: https://www.cdc.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: hhs
+    details:
+      role_in_sector:
+        - Leads national disease surveillance and outbreak response in partnership with jurisdictions
+        - Funds and provides technical assistance to state, tribal, local and territorial health departments
+        - Operates national health statistics programmes through the National Center for Health Statistics
+      programs_and_products:
+        - National Notifiable Diseases Surveillance System
+        - Behavioral Risk Factor Surveillance System
+        - National Syndromic Surveillance Program
+        - National Wastewater Surveillance System
+        - Laboratory Response Network
+        - National Vital Statistics System
+        - National Healthcare Safety Network
+        - Public Health Data Modernization Initiative
+      data_and_standards:
+        - ICD-10-CM (maintained by NCHS)
+        - data.cdc.gov open data portal
+        - CDC WONDER
+      educational_resources:
+        - CDC TRAIN
+        - Principles of Epidemiology in Public Health Practice
+    sources: [cdc-home, cdc-brfss]
+    related: ["org:hhs", "program:nndss", "program:brfss", "program:syndromic-surveillance", "program:laboratory-response-network", "standard:icd-10-cm", "category:public-health"]
+    last_verified: 2026-12-20
+  - slug: fda
+    name: U.S. Food and Drug Administration (FDA)
+    category: Federal agency
+    summary: The HHS agency that regulates drugs, biologics, medical devices and other products, including premarket cybersecurity expectations for connected medical devices.
+    website: https://www.fda.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: hhs
+    details:
+      role_in_sector:
+        - Reviews and authorizes drugs, biologics and medical devices for the U.S. market
+        - Sets premarket and postmarket cybersecurity expectations for medical devices, including requirements for cyber devices under section 524B of the FD&C Act
+        - Monitors drug and device shortages and product safety
+      programs_and_products:
+        - Digital Health Center of Excellence
+        - Drug shortage and device shortage lists
+        - MedWatch safety reporting
+        - Unique Device Identification system
+      data_and_standards:
+        - Recognized consensus standards database
+        - Global Unique Device Identification Database (GUDID)
+        - National Drug Code Directory
+      educational_resources:
+        - Cybersecurity in medical devices guidance documents
+        - CDRH Learn
+    sources: [fda-home, fda-device-cybersecurity]
+    related: ["org:hhs", "regulation:fdca-524b-cyber-devices", "regulation:fda-premarket-cybersecurity-guidance", "regulation:fda-postmarket-cybersecurity-guidance", "segment:medical-technology", "threat:medical-device-vulnerabilities"]
+    last_verified: 2026-12-20
+  - slug: aspr
+    name: Administration for Strategic Preparedness and Response (ASPR)
+    category: Federal agency
+    summary: The HHS component that leads medical and public health preparedness for, response to and recovery from disasters and public health emergencies, and coordinates HHS sector risk management activities for the HPH Sector.
+    website: https://aspr.hhs.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: hhs
+    details:
+      role_in_sector:
+        - Coordinates critical infrastructure protection activities for the HPH Sector on behalf of HHS
+        - Supports healthcare system readiness through funding and technical assistance
+        - Manages federal medical countermeasure stockpiling and development
+      programs_and_products:
+        - Hospital Preparedness Program
+        - Strategic National Stockpile
+        - Biomedical Advanced Research and Development Authority (BARDA)
+        - National Disaster Medical System
+        - ASPR TRACIE
+      data_and_standards:
+        - HHS emPOWER programme data
+      educational_resources:
+        - ASPR TRACIE topic collections
+        - Healthcare and Public Health Sector critical infrastructure resources
+    sources: [aspr-cip, aspr-tracie]
+    related: ["org:hhs", "program:hospital-preparedness-program", "program:strategic-national-stockpile", "regulation:pahpa", "guidance:healthcare-coalitions", "category:public-health"]
+    last_verified: 2026-12-20
+  - slug: hrsa
+    name: Health Resources and Services Administration (HRSA)
+    category: Federal agency
+    summary: The HHS agency that supports care for underserved and geographically isolated populations, including the Health Center Program, rural health, maternal and child health and health workforce programmes.
+    website: https://www.hrsa.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: hhs
+    details:
+      role_in_sector:
+        - Funds and oversees community health centers, including Federally Qualified Health Centers
+        - Supports rural health and health workforce development
+        - Administers maternal and child health programmes
+      programs_and_products:
+        - Health Center Program
+        - Maternal and Child Health Bureau programmes
+        - Ryan White HIV/AIDS Program
+        - Federal Office of Rural Health Policy
+        - National Health Service Corps
+        - Organ Procurement and Transplantation Network oversight
+      data_and_standards:
+        - Uniform Data System (health center reporting)
+        - Health Professional Shortage Area designations
+        - Area Health Resources Files
+      educational_resources:
+        - HRSA Data Warehouse
+    sources: [applied-insight-editorial]
+    related: ["org:hhs", "facility:federally-qualified-health-center", "program:maternal-child-health", "condition:hiv-infection", "facility:critical-access-hospital"]
+    last_verified: 2026-12-20
+  - slug: ahrq
+    name: Agency for Healthcare Research and Quality (AHRQ)
+    category: Federal agency
+    summary: The HHS agency that produces evidence and tools to make health care safer, higher quality and more accessible, including patient safety resources and national healthcare data sets.
+    website: https://www.ahrq.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: hhs
+    details:
+      role_in_sector:
+        - Funds health services research on quality, safety and value
+        - Publishes patient safety tools and evidence reviews
+        - Maintains national healthcare utilization and expenditure data sets
+      programs_and_products:
+        - Patient Safety Network (PSNet)
+        - TeamSTEPPS
+        - Surveys on Patient Safety Culture
+        - Patient Safety Organization Program
+        - U.S. Preventive Services Task Force support
+      data_and_standards:
+        - Healthcare Cost and Utilization Project (HCUP)
+        - Medical Expenditure Panel Survey (MEPS)
+        - AHRQ Common Formats for patient safety event reporting
+      educational_resources:
+        - PSNet primers
+        - TeamSTEPPS curriculum
+    sources: [ahrq-home, ahrq-psnet]
+    related: ["org:hhs", "safety:safety-reporting-systems", "safety:high-reliability-organizations", "safety:diagnostic-safety", "course:patient-safety-foundations"]
+    last_verified: 2026-12-20
+  - slug: nih
+    name: National Institutes of Health (NIH)
+    category: Federal agency
+    summary: The HHS agency that conducts and funds biomedical and behavioral research through its institutes and centers, including the National Library of Medicine.
+    website: https://www.nih.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: hhs
+    details:
+      role_in_sector:
+        - Funds extramural research at universities, medical centers and research institutes
+        - Conducts intramural research and clinical studies
+        - Publishes health information for patients and clinicians through its institutes
+      programs_and_products:
+        - Institutes and centers such as NHLBI, NIDDK, NIMH, NIA, NIAID and NIDA
+        - ClinicalTrials.gov (operated by NLM)
+        - All of Us Research Program
+      data_and_standards:
+        - NIH data management and sharing policy
+        - Common Data Elements repository
+      educational_resources:
+        - MedlinePlus (NLM)
+        - Institute health topic pages
+    sources: [nih-home]
+    related: ["org:hhs", "org:nlm", "category:research-academic-medicine", "condition:alzheimer-disease", "technology:precision-medicine"]
+    last_verified: 2026-12-20
+  - slug: nlm
+    name: National Library of Medicine (NLM)
+    category: Federal agency
+    summary: The NIH institute that is the world's largest biomedical library and the U.S. central coordinating body for clinical terminology, producing PubMed, MedlinePlus, RxNorm and the UMLS.
+    website: https://www.nlm.nih.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: nih
+    details:
+      role_in_sector:
+        - U.S. member and national release centre for SNOMED CT
+        - Produces and distributes clinical terminologies used in electronic health records
+        - Operates biomedical literature and clinical trial registries
+      programs_and_products:
+        - PubMed and PubMed Central
+        - MedlinePlus
+        - ClinicalTrials.gov
+        - Value Set Authority Center (VSAC)
+      data_and_standards:
+        - RxNorm
+        - Unified Medical Language System (UMLS)
+        - SNOMED CT United States Edition
+        - Medical Subject Headings (MeSH)
+      educational_resources:
+        - NLM training materials for PubMed and UMLS
+    sources: [nlm-home]
+    related: ["org:nih", "standard:rxnorm", "standard:snomed-ct", "standard:loinc", "org:snomed-international", "course:disease-ontologies-mondo"]
+    last_verified: 2026-12-20
+  - slug: astp-onc
+    name: Assistant Secretary for Technology Policy / Office of the National Coordinator for Health IT (ASTP/ONC)
+    category: Federal agency
+    summary: The HHS office that coordinates national health IT policy, runs the ONC Health IT Certification Program and implements the 21st Century Cures Act information blocking and TEFCA provisions. It was reorganised in 2024 from the Office of the National Coordinator (ONC) into ASTP/ONC.
+    website: https://www.healthit.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: hhs
+    details:
+      role_in_sector:
+        - Coordinates federal health IT strategy and interoperability policy
+        - Administers the ONC Health IT Certification Program
+        - Implements information blocking regulations and oversees the Trusted Exchange Framework and Common Agreement
+        - Leads HHS technology, data and AI policy coordination following the 2024 reorganisation
+      programs_and_products:
+        - ONC Health IT Certification Program
+        - Trusted Exchange Framework and Common Agreement (TEFCA)
+        - Interoperability Standards Advisory
+        - Safety Assurance Factors for EHR Resilience (SAFER) Guides
+        - Security Risk Assessment Tool (with OCR)
+      data_and_standards:
+        - United States Core Data for Interoperability (USCDI)
+        - Certified Health IT Product List
+      educational_resources:
+        - HealthIT.gov topic pages
+        - SAFER Guides
+    sources: [healthit-gov]
+    related: ["org:hhs", "standard:uscdi", "regulation:onc-hti-1", "regulation:cures-act-information-blocking", "regulation:tefca", "org:sequoia-project", "course:health-it-regulation"]
+    last_verified: 2026-12-20
+  - slug: hhs-ocr
+    name: HHS Office for Civil Rights (OCR)
+    category: Federal agency
+    summary: The HHS office that enforces the HIPAA Privacy, Security and Breach Notification Rules and federal civil rights laws in health care.
+    website: https://www.hhs.gov/ocr/index.html
+    hq_country: United States
+    org_type: Federal agency
+    parent: hhs
+    details:
+      role_in_sector:
+        - Enforces the HIPAA Privacy, Security and Breach Notification Rules
+        - Receives breach reports affecting 500 or more individuals and posts them publicly
+        - Investigates complaints and conducts compliance reviews and audits
+        - Enforces federal civil rights and conscience laws in health and human services
+      programs_and_products:
+        - Breach Portal (notice to the Secretary)
+        - HIPAA audit programme
+        - Security Risk Assessment Tool (with ASTP/ONC)
+      data_and_standards:
+        - HIPAA guidance on risk analysis, the right of access and cloud computing
+      educational_resources:
+        - HIPAA for Professionals
+        - Cybersecurity newsletters
+    sources: [hhs-hipaa, hhs-ocr-breach-portal]
+    related: ["org:hhs", "regulation:hipaa-privacy-rule", "regulation:hipaa-security-rule", "regulation:hipaa-breach-notification-rule", "journey:breach-response", "control:risk-analysis"]
+    last_verified: 2026-12-20
+  - slug: samhsa
+    name: Substance Abuse and Mental Health Services Administration (SAMHSA)
+    category: Federal agency
+    summary: The HHS agency that leads public health efforts on mental health and substance use, including treatment access, crisis services and the confidentiality rules for substance use disorder records.
+    website: https://www.samhsa.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: hhs
+    details:
+      role_in_sector:
+        - Funds state and community mental health and substance use services
+        - Administers the confidentiality of substance use disorder patient records regulation (42 CFR Part 2) with HHS
+        - Oversees certification of opioid treatment programmes
+      programs_and_products:
+        - 988 Suicide & Crisis Lifeline
+        - Substance Use Prevention, Treatment, and Recovery Services Block Grant
+        - Community Mental Health Services Block Grant
+        - FindTreatment.gov
+      data_and_standards:
+        - National Survey on Drug Use and Health (NSDUH)
+        - Treatment Episode Data Set (TEDS)
+      educational_resources:
+        - Evidence-Based Practices Resource Center
+    sources: [samhsa-home]
+    related: ["org:hhs", "regulation:42-cfr-part-2", "condition:opioid-use-disorder", "condition:depression", "program:overdose-prevention", "facility:psychiatric-hospital"]
+    last_verified: 2026-12-20
+  - slug: ihs
+    name: Indian Health Service (IHS)
+    category: Federal agency
+    summary: The HHS agency that provides federal health services to members of federally recognized American Indian and Alaska Native Tribes, directly and through Tribal and urban Indian health programmes.
+    website: https://www.ihs.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: hhs
+    details:
+      role_in_sector:
+        - Operates federal hospitals and clinics serving American Indian and Alaska Native people
+        - Funds Tribally operated health programmes under self-determination and self-governance agreements
+        - Supports urban Indian health organizations
+      programs_and_products:
+        - IHS direct service facilities
+        - Purchased/Referred Care
+        - Health IT modernization programme (successor to the Resource and Patient Management System)
+      data_and_standards:
+        - Resource and Patient Management System (RPMS)
+      educational_resources:
+        - IHS health topic pages
+    sources: [applied-insight-editorial]
+    related: ["org:hhs", "payer:indian-health-service", "facility:critical-access-hospital", "technology:ehr-systems", "category:direct-patient-care"]
+    last_verified: 2026-12-20
+  - slug: va-vha
+    name: Veterans Health Administration (VHA)
+    category: Federal agency
+    summary: The health care component of the U.S. Department of Veterans Affairs, operating one of the largest integrated health care systems in the United States for eligible veterans.
+    website: https://www.va.gov/health/
+    hq_country: United States
+    org_type: Federal agency
+    parent: null
+    details:
+      role_in_sector:
+        - Delivers integrated hospital, outpatient, mental health and long-term care to eligible veterans
+        - Purchases community care for veterans from non-VA providers
+        - Serves as a backup to the Department of Defense health system in national emergencies (the "Fourth Mission")
+        - Conducts health services and clinical research and trains a large share of U.S. health professionals
+      programs_and_products:
+        - VA medical centers and community-based outpatient clinics
+        - Veterans Community Care Program
+        - Federal EHR modernization programme (shared with the Department of Defense)
+      data_and_standards:
+        - VistA (legacy EHR)
+        - Corporate Data Warehouse
+      educational_resources:
+        - VA health topic pages
+    sources: [va-health]
+    related: ["payer:va-health-care", "org:dha", "technology:ehr-systems", "category:direct-patient-care", "segment:hospitals-health-systems"]
+    last_verified: 2026-12-20
+  - slug: dha
+    name: Defense Health Agency (DHA)
+    category: Federal agency
+    summary: The Department of Defense combat support agency that manages military hospitals and clinics and administers the TRICARE health plan for service members, retirees and their families.
+    website: https://www.health.mil/
+    hq_country: United States
+    org_type: Federal agency
+    parent: null
+    details:
+      role_in_sector:
+        - Administers military medical treatment facilities across the Military Health System
+        - Manages the TRICARE health plan and its contracted civilian networks
+        - Operates the federal electronic health record deployed across military facilities
+      programs_and_products:
+        - TRICARE
+        - MHS GENESIS (federal electronic health record)
+        - Military medical treatment facilities
+      data_and_standards:
+        - Military Health System data repositories
+      educational_resources:
+        - Health.mil topic pages
+    sources: [health-mil]
+    related: ["payer:tricare", "org:va-vha", "technology:ehr-systems", "category:direct-patient-care", "sector:defense-industrial-base"]
+    last_verified: 2026-12-20
+  - slug: cisa
+    name: Cybersecurity and Infrastructure Security Agency (CISA)
+    category: Federal agency
+    summary: The Department of Homeland Security agency that leads national efforts to reduce risk to cyber and physical infrastructure. It coordinates the 16 critical infrastructure sectors and partners with HHS on HPH Sector cybersecurity.
+    website: https://www.cisa.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: null
+    details:
+      role_in_sector:
+        - National coordinator for critical infrastructure security and resilience across the 16 sectors
+        - Partners with HHS, the HPH Sector Risk Management Agency, on cybersecurity guidance and incident coordination
+        - Publishes cybersecurity advisories, including joint advisories with the FBI and HHS
+        - Implements the Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA)
+      programs_and_products:
+        - Cross-Sector Cybersecurity Performance Goals
+        - "#StopRansomware"
+        - Known Exploited Vulnerabilities catalog
+        - Cyber Hygiene vulnerability scanning services
+        - ICS medical advisories
+      data_and_standards:
+        - Known Exploited Vulnerabilities catalog
+        - Secure by Design principles
+      educational_resources:
+        - Healthcare and Public Health Sector page
+        - Tabletop exercise packages
+    sources: [cisa-sectors, cisa-hph-sector, cisa-cpg-source, cisa-stopransomware]
+    related: ["sector:healthcare-and-public-health", "org:hhs", "org:fbi", "regulation:cisa-cpg", "regulation:circia", "threat:ransomware", "control:information-sharing"]
+    last_verified: 2026-12-20
+  - slug: fbi
+    name: Federal Bureau of Investigation (FBI)
+    category: Federal agency
+    summary: The Department of Justice's principal federal investigative agency. It investigates cybercrime affecting health care organizations, receives incident reports and co-authors joint cybersecurity advisories.
+    website: https://www.fbi.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: null
+    details:
+      role_in_sector:
+        - Investigates ransomware, business email compromise and other cybercrime targeting health care
+        - Receives complaints and incident reports through the Internet Crime Complaint Center (IC3)
+        - Co-authors joint cybersecurity advisories with CISA and HHS
+        - Maintains liaison with health care organizations through field offices
+      programs_and_products:
+        - Internet Crime Complaint Center (IC3)
+        - InfraGard partnership
+        - Private Industry Notifications
+      data_and_standards:
+        - IC3 annual reports
+      educational_resources:
+        - Ransomware and business email compromise awareness pages
+    sources: [cisa-stopransomware]
+    related: ["org:cisa", "threat:ransomware", "threat:business-email-compromise", "journey:breach-response", "control:information-sharing"]
+    last_verified: 2026-12-20
+  # ---------------------------------------------------------------- standards development organizations
+  - slug: hl7-international
+    name: Health Level Seven International (HL7)
+    category: Standards development organization
+    summary: A not-for-profit, ANSI-accredited standards development organization that produces the most widely used standards for exchanging clinical and administrative health data, including FHIR, Version 2 and CDA.
+    website: https://www.hl7.org/
+    hq_country: United States
+    org_type: Standards development organization
+    parent: null
+    details:
+      role_in_sector:
+        - Develops and maintains clinical and administrative data exchange standards
+        - Hosts accelerator programmes that build FHIR implementation guides for specific use cases
+      programs_and_products:
+        - HL7 FHIR
+        - HL7 Version 2 messaging
+        - Clinical Document Architecture (CDA) and C-CDA
+        - FHIR accelerators such as Argonaut, Da Vinci, CARIN and Helios
+        - CDS Hooks
+      data_and_standards:
+        - FHIR US Core implementation guide
+        - SMART App Launch
+        - Bulk Data Access (Flat FHIR)
+      educational_resources:
+        - HL7 FHIR specification
+        - HL7 education and certification programmes
+    sources: [hl7-home, hl7-fhir-spec]
+    related: ["standard:hl7-fhir", "standard:hl7-v2", "standard:hl7-cda", "standard:smart-on-fhir", "standard:cds-hooks", "standard:bulk-fhir", "course:interoperability-fhir"]
+    last_verified: 2026-12-20
+  - slug: x12
+    name: X12
+    category: Standards development organization
+    summary: An ANSI-accredited standards development organization whose electronic data interchange transaction sets carry U.S. health care claims, eligibility, remittance and other administrative transactions adopted under HIPAA.
+    website: https://x12.org/
+    hq_country: United States
+    org_type: Standards development organization
+    parent: null
+    details:
+      role_in_sector:
+        - Develops the X12 transaction sets adopted as HIPAA administrative transaction standards
+        - Maintains code lists used in claims and remittance, such as claim adjustment reason codes
+      programs_and_products:
+        - X12 837 health care claim
+        - X12 835 payment and remittance advice
+        - X12 270/271 eligibility inquiry and response
+        - X12 276/277 claim status
+        - X12 278 services review (prior authorization)
+        - X12 834 benefit enrollment
+      data_and_standards:
+        - Technical Reports Type 3 (implementation guides)
+        - Claim Adjustment Reason Codes and Remittance Advice Remark Codes
+      educational_resources:
+        - X12 Glass (online standard viewer)
+    sources: [x12-home]
+    related: ["standard:x12-transactions", "regulation:hipaa-transactions-code-sets", "technology:healthcare-clearinghouses", "journey:claims-adjudication-appeals", "journey:prior-authorization"]
+    last_verified: 2026-12-20
+  - slug: ncpdp
+    name: National Council for Prescription Drug Programs (NCPDP)
+    category: Standards development organization
+    summary: An ANSI-accredited standards development organization that develops standards for electronic prescribing and pharmacy claims, including the SCRIPT standard and the Telecommunication Standard.
+    website: https://www.ncpdp.org/
+    hq_country: United States
+    org_type: Standards development organization
+    parent: null
+    details:
+      role_in_sector:
+        - Develops standards for the exchange of prescription and pharmacy benefit information
+        - Maintains pharmacy identifiers and reference data used across the pharmacy industry
+      programs_and_products:
+        - SCRIPT standard (electronic prescribing)
+        - Telecommunication Standard (pharmacy claims)
+        - Formulary and Benefit standard
+        - Real-Time Prescription Benefit standard
+      data_and_standards:
+        - NCPDP Provider Identification Number
+        - dataQ pharmacy database
+      educational_resources:
+        - NCPDP standards overviews and white papers
+    sources: [ncpdp-home]
+    related: ["standard:ncpdp-script", "journey:e-prescribing", "facility:retail-pharmacy", "technology:pharmacy-information-systems", "payer:medicare-part-d"]
+    last_verified: 2026-12-20
+  - slug: ihe-international
+    name: IHE International (Integrating the Healthcare Enterprise)
+    category: Standards development organization
+    summary: An international initiative of health care professionals and industry that writes integration profiles describing how to use existing standards such as HL7 and DICOM together, and tests products at Connectathons.
+    website: https://www.ihe.net/
+    hq_country: United States
+    org_type: Standards development organization
+    parent: null
+    details:
+      role_in_sector:
+        - Develops integration profiles that constrain base standards for specific workflows
+        - Runs Connectathon interoperability testing events
+      programs_and_products:
+        - IT Infrastructure profiles such as XDS, PIX/PDQ and ATNA
+        - Radiology profiles such as Scheduled Workflow
+        - Patient Care Device profiles
+        - Connectathons
+      data_and_standards:
+        - IHE Technical Frameworks
+      educational_resources:
+        - IHE profile wiki and technical framework documentation
+    sources: [ihe-home]
+    related: ["standard:ihe-profiles", "standard:dicom", "standard:hl7-v2", "technology:health-information-exchange", "technology:radiology-pacs"]
+    last_verified: 2026-12-20
+  - slug: regenstrief-institute
+    name: Regenstrief Institute
+    category: Standards development organization
+    summary: An Indianapolis-based research institute affiliated with Indiana University that develops and maintains LOINC, the universal code system for laboratory tests and clinical observations.
+    website: https://www.regenstrief.org/
+    hq_country: United States
+    org_type: Standards development organization
+    parent: null
+    details:
+      role_in_sector:
+        - Steward of LOINC (Logical Observation Identifiers Names and Codes)
+        - Conducts health services and informatics research
+      programs_and_products:
+        - LOINC
+        - RELMA mapping assistant
+        - SearchLOINC
+      data_and_standards:
+        - LOINC releases and document ontology
+      educational_resources:
+        - LOINC user guide and learning resources
+    sources: [regenstrief-home]
+    related: ["standard:loinc", "technology:laboratory-information-systems", "facility:clinical-laboratory", "org:nlm", "category:research-academic-medicine"]
+    last_verified: 2026-12-20
+  - slug: snomed-international
+    name: SNOMED International
+    category: Standards development organization
+    summary: The not-for-profit organization, owned by its member countries, that maintains SNOMED CT, a comprehensive clinical terminology used in electronic health records worldwide.
+    website: https://www.snomed.org/
+    hq_country: United Kingdom
+    org_type: Standards development organization
+    parent: null
+    details:
+      role_in_sector:
+        - Maintains and releases the SNOMED CT International Edition
+        - Works with member national release centres, such as NLM in the United States
+      programs_and_products:
+        - SNOMED CT International Edition
+        - SNOMED CT browser
+        - Collaborative work with other terminology developers on maps (for example to ICD-10)
+      data_and_standards:
+        - SNOMED CT concept model and editorial guide
+      educational_resources:
+        - SNOMED International e-learning
+    sources: [snomed-home]
+    related: ["standard:snomed-ct", "org:nlm", "standard:icd-10-cm", "technology:ehr-systems", "course:disease-ontologies-mondo"]
+    last_verified: 2026-12-20
+  - slug: aami
+    name: Association for the Advancement of Medical Instrumentation (AAMI)
+    category: Standards development organization
+    summary: A not-for-profit organization that develops consensus standards and education for medical device safety, healthcare technology management and medical device cybersecurity.
+    website: https://www.aami.org/
+    hq_country: United States
+    org_type: Standards development organization
+    parent: null
+    details:
+      role_in_sector:
+        - Develops medical device and healthcare technology standards, many recognized by FDA
+        - Supports the healthcare technology management (clinical engineering) profession
+      programs_and_products:
+        - AAMI TIR57 (medical device security risk management)
+        - ANSI/AAMI SW96 (device security risk management for manufacturers)
+        - AAMI TIR97 (postmarket device security)
+        - Certification programmes for biomedical equipment technicians
+      data_and_standards:
+        - Sterilization, device and alarm-related consensus standards
+      educational_resources:
+        - AAMI training courses and journal
+    sources: [aami-home]
+    related: ["threat:medical-device-vulnerabilities", "control:clinical-engineering-it-collaboration", "control:medical-device-inventory", "regulation:iec-80001-1", "safety:alarm-safety", "course:medical-device-security"]
+    last_verified: 2026-12-20
+  - slug: ieee-sa
+    name: IEEE Standards Association (IEEE SA)
+    category: Standards development organization
+    summary: The standards body of the IEEE, which publishes the ISO/IEEE 11073 family of standards for personal health and point-of-care medical device communication, among many other technology standards.
+    website: https://standards.ieee.org/
+    hq_country: United States
+    org_type: Standards development organization
+    parent: null
+    details:
+      role_in_sector:
+        - Develops device communication standards used by medical and personal health devices
+        - Publishes networking standards (such as IEEE 802 wireless and wired networking) used throughout health care facilities
+      programs_and_products:
+        - ISO/IEEE 11073 health informatics device communication standards
+        - IEEE 802.11 wireless networking standards
+      data_and_standards:
+        - ISO/IEEE 11073 nomenclature
+      educational_resources:
+        - IEEE SA standards education resources
+    sources: [ieee-sa-home]
+    related: ["standard:ieee-11073", "technology:patient-monitoring", "technology:iomt-devices", "technology:remote-patient-monitoring", "segment:medical-technology"]
+    last_verified: 2026-12-20
+  # ---------------------------------------------------------------- associations and accreditation
+  - slug: ama
+    name: American Medical Association (AMA)
+    category: Professional or trade association
+    summary: The largest U.S. association of physicians and medical students. It maintains the Current Procedural Terminology (CPT) code set used to report medical services and procedures.
+    website: https://www.ama-assn.org/
+    hq_country: United States
+    org_type: Professional or trade association
+    parent: null
+    details:
+      role_in_sector:
+        - Maintains CPT through the CPT Editorial Panel
+        - Represents physicians in policy and practice matters
+        - Publishes clinical and professional ethics guidance
+      programs_and_products:
+        - Current Procedural Terminology (CPT)
+        - AMA Code of Medical Ethics
+        - JAMA Network journals
+        - AMA/Specialty Society RVS Update Committee (RUC)
+      data_and_standards:
+        - CPT code set and descriptors
+      educational_resources:
+        - AMA Ed Hub
+        - Practice management and cybersecurity resources for physician practices
+    sources: [ama-home]
+    related: ["standard:cpt", "facility:physician-office", "journey:outpatient-revenue-cycle", "regulation:hipaa-transactions-code-sets", "category:direct-patient-care"]
+    last_verified: 2026-12-20
+  - slug: joint-commission
+    name: The Joint Commission
+    category: Accrediting body
+    summary: An independent not-for-profit organization that accredits and certifies hospitals and other health care organizations in the United States, publishing National Patient Safety Goals and accreditation standards.
+    website: https://www.jointcommission.org/
+    hq_country: United States
+    org_type: Accrediting body
+    parent: null
+    details:
+      role_in_sector:
+        - Accredits hospitals, ambulatory, behavioral health, home care and other organizations
+        - Holds CMS-approved deeming authority for accreditation programmes that verify Medicare Conditions of Participation
+        - Publishes patient safety alerts and sentinel event policy
+      programs_and_products:
+        - Hospital accreditation programme
+        - National Patient Safety Goals
+        - Sentinel Event Policy
+        - Emergency Management standards
+      data_and_standards:
+        - Accreditation standards manuals
+        - Core quality performance measures
+      educational_resources:
+        - Sentinel Event Alerts
+        - Quick Safety advisories
+    sources: [applied-insight-editorial]
+    related: ["regulation:joint-commission-accreditation", "regulation:cms-conditions-of-participation", "safety:root-cause-analysis", "safety:surgical-safety-checklist", "facility:general-acute-care-hospital"]
+    last_verified: 2026-12-20
+  - slug: aha
+    name: American Hospital Association (AHA)
+    category: Professional or trade association
+    summary: A national membership organization representing hospitals, health systems and other care organizations. It provides advocacy, data, cybersecurity and preparedness resources for its members.
+    website: https://www.aha.org/
+    hq_country: United States
+    org_type: Professional or trade association
+    parent: null
+    details:
+      role_in_sector:
+        - Represents hospitals and health systems in federal policy
+        - Shares cybersecurity and risk advisories with member hospitals
+        - Publishes guidance on hospital operations, workforce and emergency readiness
+      programs_and_products:
+        - AHA Cybersecurity and Risk Advisory Services
+        - AHA Annual Survey of Hospitals
+        - Health Research & Educational Trust (HRET)
+      data_and_standards:
+        - AHA Annual Survey Database
+        - Central Office on ICD-10-CM/PCS and HCPCS (Coding Clinic)
+      educational_resources:
+        - AHA cybersecurity resources for hospital leaders
+        - Coding Clinic publications
+    sources: [aha-home]
+    related: ["segment:hospitals-health-systems", "facility:general-acute-care-hospital", "threat:ransomware", "control:information-sharing", "standard:icd-10-cm"]
+    last_verified: 2026-12-20
+  - slug: naccho
+    name: National Association of County and City Health Officials (NACCHO)
+    category: Public health association
+    summary: The national association representing local health departments in the United States. It supports local public health practice, workforce development and emergency preparedness.
+    website: https://www.naccho.org/
+    hq_country: United States
+    org_type: Public health association
+    parent: null
+    details:
+      role_in_sector:
+        - Represents local health departments in national policy
+        - Provides technical assistance and tools for local public health practice
+        - Supports local public health emergency preparedness
+      programs_and_products:
+        - Project Public Health Ready
+        - Medical Reserve Corps support (with ASPR)
+        - Mobilizing for Action through Planning and Partnerships (MAPP)
+        - National Profile of Local Health Departments
+      data_and_standards:
+        - National Profile of Local Health Departments study
+      educational_resources:
+        - NACCHO toolbox
+    sources: [applied-insight-editorial]
+    related: ["facility:public-health-department", "org:astho", "category:public-health", "segment:public-health-system", "guidance:community-resilience"]
+    last_verified: 2026-12-20
+  - slug: astho
+    name: Association of State and Territorial Health Officials (ASTHO)
+    category: Public health association
+    summary: The national association representing the public health agencies of the U.S. states, territories and freely associated states, and their health officials.
+    website: https://www.astho.org/
+    hq_country: United States
+    org_type: Public health association
+    parent: null
+    details:
+      role_in_sector:
+        - Represents state and territorial health agencies and officials
+        - Supports public health policy, leadership development and preparedness
+        - Convenes peer networks of state public health leaders
+      programs_and_products:
+        - ASTHO Profile of State and Territorial Public Health
+        - Leadership institutes for health officials
+        - Policy and legislative tracking resources
+      data_and_standards:
+        - ASTHO Profile survey of state and territorial health agencies
+      educational_resources:
+        - ASTHO topic pages and briefs
+    sources: [astho-home]
+    related: ["facility:public-health-department", "org:naccho", "org:cste", "category:public-health", "segment:public-health-system"]
+    last_verified: 2026-12-20
+  - slug: aphl
+    name: Association of Public Health Laboratories (APHL)
+    category: Public health association
+    summary: The membership organization of state, local and territorial public health laboratories. It supports laboratory practice and operates shared informatics infrastructure for electronic laboratory and case reporting.
+    website: https://www.aphl.org/
+    hq_country: United States
+    org_type: Public health association
+    parent: null
+    details:
+      role_in_sector:
+        - Represents governmental public health laboratories
+        - Supports the Laboratory Response Network and newborn screening laboratories
+        - Operates the APHL Informatics Messaging Services (AIMS) platform used for public health data exchange
+      programs_and_products:
+        - APHL Informatics Messaging Services (AIMS) platform
+        - Newborn Screening Technical assistance and Evaluation Program (NewSTEPs)
+        - Laboratory workforce fellowships
+      data_and_standards:
+        - Electronic laboratory reporting implementation support
+        - Electronic case reporting infrastructure (with CDC and CSTE)
+      educational_resources:
+        - APHL training and webinars
+    sources: [aphl-home]
+    related: ["program:laboratory-response-network", "program:nndss", "facility:clinical-laboratory", "journey:public-health-case-reporting", "standard:loinc"]
+    last_verified: 2026-12-20
+  - slug: cste
+    name: Council of State and Territorial Epidemiologists (CSTE)
+    category: Public health association
+    summary: The professional organization of applied epidemiologists in state, territorial, tribal and local health departments. With CDC it decides which conditions are nationally notifiable and sets surveillance case definitions.
+    website: https://www.cste.org/
+    hq_country: United States
+    org_type: Public health association
+    parent: null
+    details:
+      role_in_sector:
+        - Develops position statements that establish national surveillance case definitions
+        - Recommends the list of nationally notifiable conditions in partnership with CDC
+        - Supports the applied epidemiology workforce
+      programs_and_products:
+        - Position statements and surveillance case definitions
+        - Reportable Conditions Knowledge Management System (RCKMS, with partners)
+        - Applied Epidemiology Fellowship
+        - Epidemiology Capacity Assessment
+      data_and_standards:
+        - Standardized surveillance case definitions
+        - Reportable condition trigger logic for electronic case reporting
+      educational_resources:
+        - CSTE annual conference and training
+    sources: [applied-insight-editorial]
+    related: ["program:nndss", "org:cdc", "journey:public-health-case-reporting", "facility:public-health-department", "category:public-health"]
+    last_verified: 2026-12-20
+  # ---------------------------------------------------------------- information sharing and interoperability bodies
+  - slug: health-isac
+    name: Health Information Sharing and Analysis Center (Health-ISAC)
+    category: Information sharing organization
+    summary: A global, member-driven non-profit that enables health care organizations to share cyber and physical threat intelligence, best practices and incident information with trusted peers.
+    website: https://health-isac.org/
+    hq_country: United States
+    org_type: Information sharing organization
+    parent: null
+    details:
+      role_in_sector:
+        - Information sharing and analysis center for the Healthcare and Public Health Sector
+        - Distributes threat intelligence and alerts to members
+        - Convenes working groups on medical device security, identity and other topics
+        - Collaborates with government partners on sector-wide cyber incidents
+      programs_and_products:
+        - Threat Operations Center alerts
+        - Member working groups and councils
+        - Joint guidance papers with sector partners
+      data_and_standards:
+        - Indicator sharing using machine-readable formats
+      educational_resources:
+        - Health-ISAC white papers and summits
+    sources: [health-isac]
+    related: ["control:information-sharing", "threat:ransomware", "threat:third-party-compromise", "org:cisa", "org:hhs", "sector:healthcare-and-public-health"]
+    last_verified: 2026-12-20
+  - slug: sequoia-project
+    name: The Sequoia Project
+    category: Nonprofit
+    summary: A non-profit that advances nationwide health information exchange. It has served as the Recognized Coordinating Entity for TEFCA under a cooperative agreement with ASTP/ONC.
+    website: https://sequoiaproject.org/
+    hq_country: United States
+    org_type: Nonprofit
+    parent: null
+    details:
+      role_in_sector:
+        - Recognized Coordinating Entity (RCE) for the Trusted Exchange Framework and Common Agreement
+        - Convenes stakeholders on interoperability and information blocking implementation
+      programs_and_products:
+        - TEFCA Recognized Coordinating Entity
+        - Interoperability Matters forum
+        - Data Usability work group
+      data_and_standards:
+        - Common Agreement and Standard Operating Procedures (as RCE)
+        - Qualified Health Information Network (QHIN) Technical Framework
+      educational_resources:
+        - TEFCA educational materials
+    sources: [sequoia-home]
+    related: ["regulation:tefca", "org:astp-onc", "technology:health-information-exchange", "journey:referral-information-exchange", "regulation:cures-act-information-blocking"]
+    last_verified: 2026-12-20
+  # ---------------------------------------------------------------- international
+  - slug: who
+    name: World Health Organization (WHO)
+    category: International organization
+    summary: The United Nations specialized agency for health. It maintains the International Classification of Diseases (ICD) and coordinates international health regulations and global disease surveillance.
+    website: https://www.who.int/
+    hq_country: Switzerland
+    org_type: International organization
+    parent: null
+    details:
+      role_in_sector:
+        - Maintains the International Classification of Diseases (ICD-10 and ICD-11)
+        - Coordinates implementation of the International Health Regulations (2005)
+        - Issues global guidance on disease prevention, vaccination and health system strengthening
+      programs_and_products:
+        - International Classification of Diseases
+        - International Health Regulations (2005)
+        - Global Influenza Surveillance and Response System
+        - WHO Surgical Safety Checklist
+      data_and_standards:
+        - ICD-10 and ICD-11
+        - WHO Family of International Classifications
+        - Global Health Observatory
+      educational_resources:
+        - OpenWHO learning platform
+    sources: [who-home, who-icd]
+    related: ["standard:icd-10-cm", "condition:influenza", "condition:measles", "condition:tuberculosis", "safety:surgical-safety-checklist", "safety:hand-hygiene"]
+    last_verified: 2026-12-20

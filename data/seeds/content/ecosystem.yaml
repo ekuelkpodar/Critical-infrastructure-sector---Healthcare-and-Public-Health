@@ -1,0 +1,173 @@
+# Ecosystem categories for the Healthcare and Public Health Sector (Sector 12).
+# The first seven are the HPH sector's subsectors as described in the HPH Sector-Specific Plan; the rest are
+# broader ecosystem groupings used by this atlas.
+# Crosswalk codes and titles checked on 2026-12-20 against the official "2-6 digit 2022 Codes" file published at
+# https://www.census.gov/naics/ . A crosswalk entry means "organisations doing this activity are usually
+# classified here"; several of the listed industries also serve customers outside health care, so their
+# statistics must never be added to NAICS 62 totals without care.
+table: industry_categories
+items:
+  - slug: direct-patient-care
+    name: Direct patient care
+    category: HPH subsector
+    summary: The hospitals, clinics, practices, long-term care facilities and other providers that deliver health care services to patients.
+    details:
+      role: Direct patient care is the largest and most visible HPH subsector. It covers every setting where clinicians examine, diagnose and treat people, from emergency departments to home visits, and it depends on all the other subsectors for supplies, data, payment and public health support.
+      examples: [General and specialty hospitals, Physician and dental offices, Community health centres, Ambulatory surgical centres, Skilled nursing facilities, Home health agencies and hospices, Dialysis facilities, Outpatient mental health centres]
+      relationship_to_naics_62: Most of this subsector maps directly onto NAICS 62 - ambulatory health care services (621), hospitals (622) and nursing and residential care facilities (623). Social assistance (624), which is also in sector 62, is generally outside the HPH sector's direct patient care subsector.
+    crosswalk:
+      - {system: NAICS2022, code: "621", title: Ambulatory Health Care Services, note: "Physician, dental and other practitioner offices, outpatient centres, home health and other ambulatory care."}
+      - {system: NAICS2022, code: "622", title: Hospitals, note: "General, psychiatric and specialty hospitals."}
+      - {system: NAICS2022, code: "623", title: Nursing and Residential Care Facilities, note: Skilled nursing and residential care.}
+    sources: [cisa-hph-sector, aspr-cip, census-naics, applied-insight-editorial]
+    related: ["segment:hospitals-health-systems", "segment:outpatient-ambulatory", "segment:post-acute-long-term-care", "facility:general-acute-care-hospital", "industry:62", "sector:healthcare-and-public-health"]
+    last_verified: 2026-12-20
+
+  - slug: health-information-technology-subsector
+    name: Health information technology
+    category: HPH subsector
+    summary: The systems, networks and service providers that create, store and exchange health information, from EHRs and health information exchanges to clearinghouses and cloud services.
+    details:
+      role: Health IT links patients, providers, payers, laboratories and public health. It enables clinical documentation, ordering, decision support, billing and reporting. Because care has become dependent on digital systems, the security and availability of health IT is a patient safety issue.
+      examples: [Electronic health record developers, Health information exchanges and networks, Healthcare clearinghouses, Telehealth platforms, Health data analytics providers, Cloud and managed service providers serving health care]
+      relationship_to_naics_62: Health IT companies are generally not classified in NAICS 62; they fall under information and professional services industries such as software publishing and computer systems design. In-house IT departments of hospitals and practices are counted with their parent organisations in NAICS 62.
+    crosswalk:
+      - {system: NAICS2022, code: "62", title: Health Care and Social Assistance, note: In-house health IT staff and systems are counted with the provider organisations they serve; independent health IT vendors are classified outside sector 62.}
+    sources: [cisa-hph-sector, aspr-cip, healthit-gov, applied-insight-editorial]
+    related: ["segment:health-information-technology", "technology:ehr-systems", "technology:health-information-exchange", "technology:healthcare-clearinghouses", "org:astp-onc", "guidance:third-party-concentration-risk", "sector:information-technology"]
+    last_verified: 2026-12-20
+
+  - slug: health-plans-payers
+    name: Health plans and payers
+    category: HPH subsector
+    summary: Organisations that finance health care, including commercial insurers, managed care plans, government programmes and the administrators who process their claims.
+    details:
+      role: Health plans and payers collect premiums or public funds, contract with provider networks, decide coverage, and pay claims. Their eligibility, authorisation and claims systems are tightly connected to providers' revenue cycles.
+      examples: [Commercial health insurers, Medicare Advantage and Part D plan sponsors, Medicaid managed care organisations, Third-party administrators, Pharmacy benefit managers, Government programmes such as Medicare and Medicaid]
+      relationship_to_naics_62: Payers are not part of NAICS 62. Private carriers are classified in finance and insurance (NAICS 524114), and government programme administration is in public administration.
+    crosswalk:
+      - {system: NAICS2022, code: "524114", title: Direct Health and Medical Insurance Carriers, note: Primary classification for private health insurers and HMOs operating as carriers.}
+    sources: [cisa-hph-sector, aspr-cip, cms-home, census-naics, applied-insight-editorial]
+    related: ["segment:health-insurance", "payer:medicare", "payer:medicaid", "payer:employer-sponsored-insurance", "journey:claims-adjudication-appeals", "industry:524114", "sector:financial-services"]
+    last_verified: 2026-12-20
+
+  - slug: mass-fatality-management
+    name: Mass fatality management services
+    category: HPH subsector
+    summary: The services that recover, identify, store and dispose of human remains and support families, both routinely and when a disaster causes many deaths.
+    details:
+      role: Medical examiners, coroners, funeral homes, cemeteries and crematories manage the dead with dignity and protect public health. In a mass fatality incident they work with emergency management and public health to expand morgue capacity, identify victims, issue death certificates and support families.
+      examples: [Medical examiner and coroner offices, Funeral homes, Cemeteries and crematories, Disaster mortuary response teams, Family assistance centres, Vital records offices that register deaths]
+      relationship_to_naics_62: Mass fatality services are outside NAICS 62. Funeral and cemetery businesses are classified in personal services (NAICS 8122), and medical examiner and coroner offices are government functions.
+    crosswalk:
+      - {system: NAICS2022, code: "812210", title: Funeral Homes and Funeral Services, note: Funeral homes and related services.}
+      - {system: NAICS2022, code: "812220", title: Cemeteries and Crematories, note: Cemeteries and crematories.}
+    sources: [cisa-hph-sector, aspr-cip, census-naics, applied-insight-editorial]
+    related: ["program:vital-statistics", "guidance:mass-casualty-triage", "guidance:pandemic-preparedness", "category:public-health", "sector:emergency-services"]
+    last_verified: 2026-12-20
+
+  - slug: medical-materials
+    name: Medical materials
+    category: HPH subsector
+    summary: The manufacturers and suppliers of medical devices, equipment and consumable supplies used to deliver care.
+    details:
+      role: Medical materials suppliers produce everything from gloves, gowns and syringes to imaging systems, infusion pumps and implants. Their products must be available, safe and, increasingly, cyber-secure. Shortages during recent emergencies showed how dependent care delivery is on these supply chains.
+      examples: [Surgical and medical instrument makers, Surgical appliance and supply makers, Electromedical and imaging equipment makers, Personal protective equipment makers, Sterilisation service providers, Medical equipment wholesalers]
+      relationship_to_naics_62: Medical materials manufacturers are in the manufacturing sector, mainly NAICS 3391 and 334510, and distributors are in wholesale trade (423450). They supply NAICS 62 organisations but are not part of that sector.
+    crosswalk:
+      - {system: NAICS2022, code: "3391", title: Medical Equipment and Supplies Manufacturing, note: Instruments, appliances, supplies and dental and ophthalmic goods.}
+      - {system: NAICS2022, code: "339112", title: Surgical and Medical Instrument Manufacturing, note: Surgical and medical instruments.}
+      - {system: NAICS2022, code: "339113", title: Surgical Appliance and Supplies Manufacturing, note: Surgical appliances and supplies including protective equipment.}
+      - {system: NAICS2022, code: "334510", title: Electromedical and Electrotherapeutic Apparatus Manufacturing, note: Imaging, monitoring and electromedical equipment.}
+    sources: [cisa-hph-sector, aspr-cip, fda-device-cybersecurity, census-naics, applied-insight-editorial]
+    related: ["segment:medical-technology", "technology:iomt-devices", "threat:medical-device-vulnerabilities", "guidance:drug-device-supply-resilience", "industry:3391", "sector:critical-manufacturing"]
+    last_verified: 2026-12-20
+
+  - slug: laboratories-blood-pharmaceuticals
+    name: Laboratories, blood and pharmaceuticals
+    category: HPH subsector
+    summary: Clinical and public health laboratories, blood and organ establishments, and the manufacturers and distributors of medicines and vaccines.
+    details:
+      role: This subsector supplies the diagnostic results, blood products and medicines that clinicians rely on. It includes highly regulated activities such as drug manufacturing under current good manufacturing practice, blood collection under FDA rules and laboratory testing under CLIA.
+      examples: [Hospital and independent clinical laboratories, Public health laboratories, Blood centres and organ procurement organisations, Pharmaceutical and vaccine manufacturers, Drug wholesalers, Community and hospital pharmacies]
+      relationship_to_naics_62: Medical laboratories (621511) and blood and organ banks (621991) are in NAICS 62. Drug manufacturing (3254), drug wholesaling (424210) and pharmacies (456110) are classified in manufacturing, wholesale and retail trade.
+    crosswalk:
+      - {system: NAICS2022, code: "621511", title: Medical Laboratories, note: Independent clinical laboratories.}
+      - {system: NAICS2022, code: "3254", title: Pharmaceutical and Medicine Manufacturing, note: Drugs, biologics and vaccines.}
+      - {system: NAICS2022, code: "424210", title: "Drugs and Druggists' Sundries Merchant Wholesalers", note: Drug distribution.}
+      - {system: NAICS2022, code: "456110", title: Pharmacies and Drug Retailers, note: Community pharmacies.}
+    sources: [cisa-hph-sector, aspr-cip, cdc-home, census-naics, applied-insight-editorial]
+    related: ["segment:clinical-laboratories", "segment:pharmaceutical-supply", "facility:clinical-laboratory", "facility:blood-establishment", "program:laboratory-response-network", "industry:621511", "sector:chemical"]
+    last_verified: 2026-12-20
+
+  - slug: public-health
+    name: Public health
+    category: HPH subsector
+    summary: Governmental public health agencies at federal, state, local, tribal and territorial levels that monitor and protect population health.
+    details:
+      role: Public health agencies conduct surveillance, investigate outbreaks, run immunisation and prevention programmes, operate public health laboratories, register births and deaths, and lead the health response to emergencies.
+      examples: [CDC and other federal health agencies, State and territorial health departments, Local and tribal health departments, Public health laboratories, Vital records offices, Poison centres and other partners]
+      relationship_to_naics_62: Governmental public health is classified in public administration (NAICS 923120, Administration of Public Health Programs), not NAICS 62, although clinics run by health departments deliver care similar to NAICS 621 providers.
+    crosswalk:
+      - {system: NAICS2022, code: "923120", title: Administration of Public Health Programs, note: Government public health agencies.}
+    sources: [cisa-hph-sector, aspr-cip, cdc-home, census-naics, applied-insight-editorial]
+    related: ["segment:public-health-system", "facility:public-health-department", "program:nndss", "program:syndromic-surveillance", "org:cdc", "industry:923120"]
+    last_verified: 2026-12-20
+
+  - slug: research-academic-medicine
+    name: Research and academic medicine
+    category: Ecosystem
+    summary: Academic medical centres, medical schools and research organisations that train clinicians, conduct biomedical research and translate discoveries into care.
+    details:
+      role: Academic medicine combines patient care, education and research. Academic medical centres often provide the most complex specialty care in a region, and research organisations develop new diagnostics, treatments and vaccines.
+      examples: [Academic medical centres and teaching hospitals, Medical and nursing schools, Biomedical research institutes, Clinical trial sites, Biotechnology research and development firms]
+      relationship_to_naics_62: Teaching hospitals are classified in NAICS 622, but universities are in educational services and research and development firms are in professional, scientific and technical services, such as NAICS 541714 for biotechnology research.
+    crosswalk:
+      - {system: NAICS2022, code: "541714", title: Research and Development in Biotechnology (except Nanobiotechnology), note: Biotechnology research and development firms.}
+      - {system: NAICS2022, code: "6221", title: General Medical and Surgical Hospitals, note: Teaching hospitals are counted with other general hospitals.}
+    sources: [census-naics, aspr-cip, applied-insight-editorial]
+    related: ["category:workforce-education", "segment:hospitals-health-systems", "org:nih", "technology:precision-medicine", "industry:541714"]
+    last_verified: 2026-12-20
+
+  - slug: workforce-education
+    name: Workforce and education
+    category: Ecosystem
+    summary: The education, training, licensure and staffing systems that supply the physicians, nurses, technicians and other workers the sector needs.
+    details:
+      role: Health care is labour intensive. Schools, residency programmes, licensing boards, continuing education and staffing agencies determine whether facilities can keep services open, especially during surges and in rural areas.
+      examples: [Medical, nursing and allied health schools, Graduate medical education programmes, State licensing boards, Continuing education providers, Healthcare staffing agencies, Workforce development programmes]
+      relationship_to_naics_62: The health care workforce is employed mainly in NAICS 62, but training institutions are classified in educational services and staffing agencies in administrative and support services.
+    crosswalk:
+      - {system: NAICS2022, code: "62", title: Health Care and Social Assistance, note: Employer of most of the health care workforce; training and staffing organisations are classified elsewhere.}
+    sources: [census-naics, aspr-cip, applied-insight-editorial]
+    related: ["category:research-academic-medicine", "guidance:workforce-resilience", "org:hrsa", "course:hph-sector-foundations", "industry:62"]
+    last_verified: 2026-12-20
+
+  - slug: medical-supply-distribution
+    name: Medical supply distribution
+    category: Ecosystem
+    summary: Wholesalers, distributors and logistics providers that move medicines, devices and supplies from manufacturers to hospitals, pharmacies and clinics.
+    details:
+      role: Distributors aggregate products from many manufacturers, hold inventory and deliver frequently to care sites that keep limited stock on hand. Distribution is concentrated among a small number of large firms, so their continuity is important to the whole sector.
+      examples: [Drug wholesalers, Medical-surgical supply distributors, Specialty distributors for biologics and oncology drugs, Third-party logistics and cold chain providers, Group purchasing organisations]
+      relationship_to_naics_62: Distributors are in wholesale trade (NAICS 423450 and 424210), not NAICS 62.
+    crosswalk:
+      - {system: NAICS2022, code: "423450", title: "Medical, Dental, and Hospital Equipment and Supplies Merchant Wholesalers", note: Medical-surgical distribution.}
+      - {system: NAICS2022, code: "424210", title: "Drugs and Druggists' Sundries Merchant Wholesalers", note: Pharmaceutical distribution.}
+    sources: [census-naics, aspr-cip, applied-insight-editorial]
+    related: ["category:medical-materials", "segment:pharmaceutical-supply", "guidance:drug-device-supply-resilience", "program:strategic-national-stockpile", "industry:423450", "sector:transportation-systems"]
+    last_verified: 2026-12-20
+
+  - slug: emergency-medical-services
+    name: Emergency medical services
+    category: Ecosystem
+    summary: Ambulance and prehospital care services that respond to emergencies, treat patients on scene and transport them to hospitals.
+    details:
+      role: EMS links the public to the hospital system. Crews provide prehospital care and decide where to take patients, so hospital diversion, communications failures and dispatch outages directly affect EMS operations.
+      examples: [Fire-based EMS, Private ambulance services, Hospital-based EMS, Air medical transport, Interfacility transport services, Emergency communications and dispatch centres]
+      relationship_to_naics_62: Private ambulance services are classified in NAICS 621910, Ambulance Services. Fire-based and municipal EMS are government services, and EMS is also part of the Emergency Services Sector.
+    crosswalk:
+      - {system: NAICS2022, code: "621910", title: Ambulance Services, note: Private and hospital-affiliated ambulance services; government-operated EMS is classified in public administration.}
+    sources: [census-naics, aspr-cip, cisa-hph-sector, applied-insight-editorial]
+    related: ["facility:freestanding-emergency-department", "facility:general-acute-care-hospital", "guidance:mass-casualty-triage", "guidance:emergency-communications", "industry:621910", "sector:emergency-services"]
+    last_verified: 2026-12-20

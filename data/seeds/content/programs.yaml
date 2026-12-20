@@ -1,0 +1,365 @@
+# Public health programmes: national surveillance, preparedness, prevention and data systems.
+# Descriptions are educational and qualitative. Data flows are described at aggregate level only.
+# legal_basis lists only authorities the authors are confident apply; it is not exhaustive.
+table: public_health_programs
+sources:
+  - {slug: cdc-nndss, name: About the National Notifiable Diseases Surveillance System (NNDSS), publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/nndss/about/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-iis, name: Immunization Information Systems (IIS), publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/iis/about/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-vaccines, name: Vaccines and Immunizations, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/vaccines/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-vfc, name: Vaccines for Children Program, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/vaccines-for-children/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-lrn, name: About the Laboratory Response Network, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/laboratory-response-network/php/about/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-nssp, name: National Syndromic Surveillance Program (NSSP), publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/nssp/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-nvss, name: National Vital Statistics System, publisher: "Centers for Disease Control and Prevention, National Center for Health Statistics", url: "https://www.cdc.gov/nchs/nvss/index.htm", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-nwss, name: National Wastewater Surveillance System (NWSS), publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/nwss/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-nccdphp, name: National Center for Chronic Disease Prevention and Health Promotion, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/nccdphp/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-maternal-infant-health, name: Maternal and Infant Health, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/maternal-infant-health/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-nceh, name: National Center for Environmental Health, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/nceh/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-injury, name: Injury Prevention and Control, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/injury/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-tobacco, name: Smoking and Tobacco Use, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/tobacco/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-overdose-prevention, name: Overdose Prevention, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/overdose-prevention/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: samhsa-home-programs, name: Substance Abuse and Mental Health Services Administration, publisher: Substance Abuse and Mental Health Services Administration, url: "https://www.samhsa.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-dmi, name: Public Health Data Modernization, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/surveillance/data-modernization/index.html", license: U.S. Government work (public domain), access_method: manual}
+items:
+  - slug: nndss
+    name: National Notifiable Diseases Surveillance System (NNDSS)
+    category: Surveillance
+    summary: The multi-level system through which health care providers and laboratories report notifiable diseases to health departments, and health departments voluntarily share de-identified case data with CDC.
+    details:
+      purpose: To detect, monitor and respond to diseases and conditions designated as notifiable, so that outbreaks are found quickly and national trends can be tracked.
+      how_it_works:
+        - States, territories and some localities define by law or regulation which conditions providers and laboratories must report to them
+        - Providers and laboratories report cases to the state or local health department, increasingly through electronic laboratory reporting and electronic case reporting
+        - Health department epidemiologists investigate, apply standard case definitions and classify cases
+        - Jurisdictions voluntarily send case notifications for nationally notifiable conditions to CDC
+        - CDC and CSTE maintain the list of nationally notifiable conditions and the case definitions used to classify them
+        - CDC aggregates notifications and publishes national tables and summaries
+      data_flows:
+        - Laboratories and clinicians to state, tribal, local and territorial health departments (identifiable case reports under jurisdictional authority)
+        - Health departments to CDC (case notifications without direct identifiers)
+        - CDC to the public (aggregate weekly and annual tables)
+      partners: [cdc, cste, aphl, astho, naccho]
+      legal_basis:
+        - State and territorial disease reporting laws and regulations
+        - HIPAA Privacy Rule public health disclosure provision (45 CFR 164.512(b))
+      resilience_considerations: Reporting depends on laboratory, EHR and health department information systems, messaging intermediaries and trained epidemiologists. Outages at any link delay detection, so jurisdictions maintain manual fallback reporting (telephone and fax) and backlog reconciliation procedures.
+    sources: [cdc-nndss, cdc-dmi]
+    related: ["org:cdc", "org:cste", "journey:public-health-case-reporting", "facility:public-health-department", "condition:measles", "condition:tuberculosis", "standard:loinc", "REGULATED_BY regulation:hipaa-privacy-rule"]
+    last_verified: 2026-12-20
+  - slug: immunization-programs
+    name: Immunization programs and Immunization Information Systems
+    category: Prevention
+    summary: Federal, state and local programmes that purchase and distribute vaccines, promote vaccination, and run Immunization Information Systems (IIS) — confidential, population-based registries of vaccine doses administered.
+    details:
+      purpose: To prevent vaccine-preventable diseases by ensuring access to recommended vaccines and by keeping consolidated immunization records available to providers and public health.
+      how_it_works:
+        - CDC's Advisory Committee on Immunization Practices develops recommendations that inform immunization schedules
+        - The Vaccines for Children program supplies vaccines at no cost to eligible children through enrolled providers
+        - State and local immunization programmes manage vaccine ordering, provider enrollment and outreach
+        - Providers record administered doses and submit them to the jurisdiction's IIS, typically as HL7 Version 2 messages
+        - Providers query the IIS for a patient's history and forecast of doses due
+      data_flows:
+        - Providers and pharmacies to jurisdictional IIS (dose-level immunization records)
+        - IIS to providers (immunization histories and forecasts on query)
+        - Jurisdictions to CDC (vaccine ordering, inventory and aggregate coverage data)
+      partners: [cdc, cms, fda, astho, naccho]
+      legal_basis:
+        - Vaccines for Children program authorized under Title XIX of the Social Security Act (section 1928)
+        - Section 317 of the Public Health Service Act (immunization grants)
+        - State immunization registry and school-entry vaccination laws
+      resilience_considerations: Vaccines depend on cold-chain storage that is vulnerable to power loss, so programmes require temperature monitoring and emergency storage plans. IIS outages interrupt record lookups and reporting; providers keep local records and resubmit doses when service is restored.
+    sources: [cdc-vaccines, cdc-iis, cdc-vfc]
+    related: ["org:cdc", "condition:measles", "condition:influenza", "condition:covid-19", "standard:hl7-v2", "facility:retail-pharmacy", "facility:physician-office"]
+    last_verified: 2026-12-20
+  - slug: hospital-preparedness-program
+    name: Hospital Preparedness Program (HPP)
+    category: Preparedness
+    summary: The ASPR programme that funds states, localities and territories to build health care readiness, mainly through regional health care coalitions of hospitals, public health, emergency management and emergency medical services.
+    details:
+      purpose: To prepare the health care delivery system to save lives during emergencies and disasters that exceed day-to-day capacity.
+      how_it_works:
+        - ASPR awards cooperative agreements to state, local and territorial health departments
+        - Recipients fund and support health care coalitions that plan and exercise together across a region
+        - Coalitions coordinate surge planning, information sharing, resource sharing and patient movement
+        - Performance is guided by health care preparedness and response capabilities and exercise requirements
+      data_flows:
+        - Recipients to ASPR (programme performance and capability reports)
+        - Coalition members to coalition and emergency operations centres (bed availability and situational awareness during incidents)
+      partners: [aspr, hhs, cdc, astho, naccho, aha]
+      legal_basis:
+        - Public Health Service Act section 319C-2, as amended by the Pandemic and All-Hazards Preparedness Act and its reauthorizations
+      resilience_considerations: Coalitions depend on shared communications and bed-tracking tools; plans should include redundant communications and procedures for regional coordination when hospital IT systems or networks are disrupted, including by cyber incidents.
+    sources: [aspr-tracie, aspr-cip]
+    related: ["org:aspr", "guidance:healthcare-coalitions", "guidance:surge-capacity-planning", "regulation:pahpa", "regulation:cms-emergency-preparedness-rule", "facility:general-acute-care-hospital", "course:emergency-preparedness-hospitals"]
+    last_verified: 2026-12-20
+  - slug: strategic-national-stockpile
+    name: Strategic National Stockpile (SNS)
+    category: Preparedness
+    summary: The national repository of medicines, vaccines, medical supplies and equipment, managed by ASPR, that supplements state and local supplies during public health emergencies.
+    details:
+      purpose: To provide medical countermeasures and supplies when an emergency is large enough that state and local supplies may run out.
+      how_it_works:
+        - ASPR maintains inventories of countermeasures and supplies in strategic locations
+        - States and jurisdictions request assets through established channels during an emergency
+        - Jurisdictions receive, stage, store and distribute assets according to their medical countermeasure plans
+        - Inventory composition is reviewed against identified threats and product shelf life
+      data_flows:
+        - Jurisdictions to ASPR (requests for assets and distribution status)
+        - ASPR to jurisdictions (shipment and inventory information)
+      partners: [aspr, hhs, cdc, fda]
+      legal_basis:
+        - Public Health Service Act section 319F-2
+        - Pandemic and All-Hazards Preparedness Act and its reauthorizations
+      resilience_considerations: The stockpile relies on commercial manufacturing and distribution supply chains; jurisdictions must maintain receiving and distribution capacity, and logistics systems used for tracking shipments need continuity plans.
+    sources: [aspr-tracie, aspr-cip]
+    related: ["org:aspr", "guidance:medical-countermeasure-dispensing", "guidance:drug-device-supply-resilience", "guidance:pandemic-preparedness", "regulation:prep-act", "category:medical-materials"]
+    last_verified: 2026-12-20
+  - slug: laboratory-response-network
+    name: Laboratory Response Network (LRN)
+    category: Surveillance
+    summary: A network of public health, military, veterinary, food and environmental laboratories, coordinated by CDC with partners, that can respond to biological and chemical threats and other public health emergencies.
+    details:
+      purpose: To ensure a coordinated laboratory capacity that can rapidly detect and confirm biological and chemical threat agents.
+      how_it_works:
+        - Sentinel clinical laboratories recognize, rule out and refer suspicious specimens
+        - Reference laboratories, largely state and local public health laboratories, perform confirmatory testing with standard protocols
+        - National laboratories, including CDC, perform definitive characterization
+        - Member laboratories use shared protocols, reagents and proficiency testing
+      data_flows:
+        - Sentinel laboratories to reference laboratories (specimens and referral information)
+        - Reference laboratories to CDC and jurisdictional health departments (results)
+      partners: [cdc, aphl, fbi]
+      legal_basis:
+        - Public Health Service Act authorities for CDC preparedness programmes
+        - Federal Select Agent Program regulations for laboratories that handle select agents
+      resilience_considerations: The network depends on trained laboratory staff, specimen transport, reagents and laboratory information systems. Surge testing can quickly exceed capacity, so mutual support among member laboratories is planned in advance.
+    sources: [cdc-lrn]
+    related: ["org:cdc", "org:aphl", "facility:clinical-laboratory", "technology:laboratory-information-systems", "category:laboratories-blood-pharmaceuticals", "incident:dallas-ebola-2014"]
+    last_verified: 2026-12-20
+  - slug: syndromic-surveillance
+    name: National Syndromic Surveillance Program (NSSP)
+    category: Surveillance
+    summary: A collaboration in which emergency department and other health care visit data are shared with public health in near real time so that unusual patterns of illness or injury can be detected early.
+    details:
+      purpose: To give public health early situational awareness of health threats using data that arrive before diagnoses are confirmed.
+      how_it_works:
+        - Emergency departments and other facilities send electronic visit messages, often HL7 Version 2, to health departments or directly to the NSSP platform
+        - Messages contain chief complaints, triage notes, diagnosis codes and demographic fields
+        - Health departments use the BioSense Platform and its analytic tools to query and monitor syndromes
+        - Analysts follow up on alerts and share findings with partners
+      data_flows:
+        - Facilities to jurisdictional health departments and the NSSP BioSense Platform (visit-level records)
+        - Jurisdictions to CDC (data shared under data use agreements)
+        - Public health to partners and the public (aggregate trends)
+      partners: [cdc, cste, astho, naccho]
+      legal_basis:
+        - State public health surveillance laws
+        - HIPAA Privacy Rule public health disclosure provision (45 CFR 164.512(b))
+      resilience_considerations: Feeds can silently stop when facility interfaces or EHR systems change, so data quality and feed monitoring are essential. Syndromic data can also help public health see the community impact when a hospital or health system is disrupted.
+    sources: [cdc-nssp]
+    related: ["org:cdc", "facility:general-acute-care-hospital", "facility:freestanding-emergency-department", "standard:hl7-v2", "condition:influenza", "condition:covid-19", "program:overdose-prevention"]
+    last_verified: 2026-12-20
+  - slug: vital-statistics
+    name: National Vital Statistics System (NVSS)
+    category: Data systems
+    summary: The intergovernmental system through which states and territories register births and deaths and share the data with CDC's National Center for Health Statistics for national statistics.
+    details:
+      purpose: To produce official national vital statistics on births, deaths, fetal deaths and causes of death.
+      how_it_works:
+        - Jurisdictions register births and deaths in electronic registration systems
+        - Physicians, medical examiners and coroners certify causes of death; funeral directors supply demographic information
+        - Causes of death are coded using ICD-10
+        - NCHS contracts with jurisdictions to receive the data and produces national files and statistics
+      data_flows:
+        - Hospitals, certifiers and funeral directors to jurisdictional vital records offices (individual records)
+        - Jurisdictions to NCHS (vital records data under agreements)
+        - NCHS to the public (aggregate statistics and restricted-access research files)
+      partners: [cdc]
+      legal_basis:
+        - State and territorial vital registration laws
+        - Public Health Service Act section 306 (National Center for Health Statistics)
+      resilience_considerations: Registration systems are state-operated information systems; disruptions delay death certification and burial permits and slow mortality surveillance during emergencies, so jurisdictions keep paper fallback procedures.
+    sources: [cdc-nvss]
+    related: ["org:cdc", "org:who", "standard:icd-10-cm", "category:mass-fatality-management", "course:healthcare-data-statistics", "program:overdose-prevention"]
+    last_verified: 2026-12-20
+  - slug: brfss
+    name: Behavioral Risk Factor Surveillance System (BRFSS)
+    category: Surveillance
+    summary: A state-based system of telephone surveys of U.S. adults about health-related risk behaviours, chronic conditions and use of preventive services, conducted by states with CDC support.
+    details:
+      purpose: To provide state-level data on health risks, chronic conditions and preventive practices that guide public health programmes and policy.
+      how_it_works:
+        - States collect survey data by landline and cellular telephone using a core questionnaire plus optional modules and state-added questions
+        - CDC supports questionnaire design, weighting and data processing
+        - Responses are weighted to represent each state's adult population
+        - CDC and states publish prevalence estimates and public-use data files
+      data_flows:
+        - Survey respondents to state BRFSS coordinators (anonymous survey responses)
+        - States to CDC (survey data for processing and weighting)
+        - CDC to the public (weighted prevalence estimates and public-use files, including through data.cdc.gov)
+      partners: [cdc, astho]
+      legal_basis:
+        - Public Health Service Act authorities for CDC surveillance cooperative agreements
+      resilience_considerations: BRFSS estimates are self-reported and depend on survey response rates and telephone coverage; methodological changes (such as the 2011 move to include cellphones and new weighting) mean estimates across those changes should not be compared directly.
+    sources: [cdc-brfss]
+    related: ["org:cdc", "condition:diabetes-mellitus", "condition:hypertension", "condition:obesity", "condition:asthma", "program:chronic-disease-prevention", "course:healthcare-data-statistics"]
+    last_verified: 2026-12-20
+  - slug: wastewater-surveillance
+    name: National Wastewater Surveillance System (NWSS)
+    category: Surveillance
+    summary: A CDC-supported programme in which health departments test community wastewater for pathogens such as SARS-CoV-2 to track infection trends independent of clinical testing.
+    details:
+      purpose: To provide early, community-level warning of infection trends that does not depend on people seeking care or being tested.
+      how_it_works:
+        - Wastewater treatment plants collect samples of untreated sewage
+        - Public health or contracted laboratories test samples for genetic material of target pathogens
+        - Results are normalized and analysed for trends by sewershed
+        - Health departments and CDC publish trend data and use it to inform response
+      data_flows:
+        - Utilities to laboratories (samples)
+        - Laboratories and health departments to CDC (sewershed-level results)
+        - CDC and jurisdictions to the public (community-level trends, not individual data)
+      partners: [cdc, aphl, astho, naccho]
+      legal_basis:
+        - CDC public health surveillance and cooperative agreement authorities
+      resilience_considerations: Depends on cooperation from water utilities and on laboratory capacity; it reflects sewered populations only. It links the Healthcare and Public Health Sector to the Water and Wastewater Systems Sector.
+    sources: [cdc-nwss]
+    related: ["org:cdc", "condition:covid-19", "condition:influenza", "sector:water-and-wastewater", "program:environmental-health", "condition:measles"]
+    last_verified: 2026-12-20
+  - slug: chronic-disease-prevention
+    name: Chronic disease prevention and health promotion
+    category: Prevention
+    summary: CDC, state and local programmes that work to prevent and control chronic conditions such as heart disease, diabetes, cancer and obesity through surveillance, evidence-based interventions and community policies.
+    details:
+      purpose: To reduce the burden of chronic disease by addressing common risk factors and improving early detection and management.
+      how_it_works:
+        - CDC's National Center for Chronic Disease Prevention and Health Promotion funds state, tribal, local and territorial programmes
+        - Programmes promote evidence-based interventions such as the National Diabetes Prevention Program lifestyle change programme
+        - Health systems are supported to improve blood pressure control and other quality measures
+        - Surveillance systems such as BRFSS track risk factors and conditions
+      data_flows:
+        - Funded programmes to CDC (performance measures and programme evaluation data)
+        - Surveys and registries to public health (aggregate prevalence and outcomes)
+      partners: [cdc, cms, hrsa, nih, astho, naccho]
+      legal_basis:
+        - Public Health Service Act authorities for CDC chronic disease programmes
+      resilience_considerations: People with chronic conditions are particularly harmed when care is disrupted by disasters, power outages or health system cyber incidents (for example, loss of dialysis or medication access), which links chronic disease programmes to preparedness planning.
+    sources: [cdc-nccdphp]
+    related: ["org:cdc", "condition:diabetes-mellitus", "condition:coronary-heart-disease", "condition:hypertension", "condition:obesity", "program:brfss", "program:tobacco-control"]
+    last_verified: 2026-12-20
+  - slug: maternal-child-health
+    name: Maternal and child health programmes
+    category: Prevention
+    summary: Federal, state and local programmes that support the health of mothers, infants, children and adolescents, including the Title V Maternal and Child Health Services Block Grant administered by HRSA and CDC maternal and infant health surveillance.
+    details:
+      purpose: To improve health outcomes before, during and after pregnancy and throughout childhood, including for children with special health care needs.
+      how_it_works:
+        - HRSA's Maternal and Child Health Bureau awards Title V block grants to states and jurisdictions
+        - States use funds for services, care coordination and systems for mothers, children and children with special health care needs
+        - CDC supports maternal mortality review committees and pregnancy-related surveillance such as PRAMS
+        - Newborn screening programmes, run by states, test infants for specified conditions
+      data_flows:
+        - States to HRSA (Title V performance and needs assessment reports)
+        - Hospitals and laboratories to state newborn screening programmes (screening specimens and results)
+        - Maternal mortality review committees to state health departments and CDC (de-identified review findings)
+      partners: [hrsa, cdc, cms, aphl, astho]
+      legal_basis:
+        - Title V of the Social Security Act (Maternal and Child Health Services Block Grant)
+        - State newborn screening laws
+      resilience_considerations: Newborn screening depends on timely specimen transport and laboratory operations; disruption delays detection of time-critical conditions, so laboratories plan backup testing arrangements with other states.
+    sources: [cdc-maternal-infant-health]
+    related: ["org:hrsa", "org:cdc", "facility:childrens-hospital", "facility:federally-qualified-health-center", "payer:medicaid", "payer:chip", "program:immunization-programs"]
+    last_verified: 2026-12-20
+  - slug: environmental-health
+    name: Environmental health programmes
+    category: Prevention
+    summary: Programmes that protect people from hazards in air, water, food, housing and the built environment, including CDC's National Center for Environmental Health and state and local environmental health services.
+    details:
+      purpose: To prevent illness and injury caused by environmental exposures and to support response to environmental emergencies.
+      how_it_works:
+        - Local environmental health staff inspect food service, pools and other settings and investigate complaints
+        - CDC's Environmental Public Health Tracking Network brings together environmental and health data
+        - Programmes address lead poisoning prevention, extreme heat, air quality and emergency environmental hazards
+        - Biomonitoring laboratories measure environmental chemicals in people
+      data_flows:
+        - Laboratories and providers to health departments (blood lead test results and other reportable exposures)
+        - Health departments to CDC (aggregate tracking network data)
+        - Public health to the public (environmental health indicators)
+      partners: [cdc, aphl, naccho, astho]
+      legal_basis:
+        - State and local environmental health codes
+        - Public Health Service Act authorities for CDC environmental health programmes
+      resilience_considerations: Environmental emergencies such as chemical releases, floods and extreme heat create sudden demand on health facilities, connecting this programme to the Chemical and Water and Wastewater Systems Sectors.
+    sources: [cdc-nceh]
+    related: ["org:cdc", "facility:public-health-department", "guidance:extreme-weather-utility-loss", "sector:chemical", "sector:water-and-wastewater", "program:wastewater-surveillance"]
+    last_verified: 2026-12-20
+  - slug: injury-prevention
+    name: Injury and violence prevention
+    category: Prevention
+    summary: Programmes led by CDC's Injury Center and state and local partners that work to prevent injuries and violence, including falls, motor vehicle crashes, drowning, suicide and adverse childhood experiences.
+    details:
+      purpose: To reduce injuries and violence through data, research and evidence-based prevention strategies.
+      how_it_works:
+        - CDC funds state injury and violence prevention programmes
+        - The National Violent Death Reporting System links death certificates, coroner and medical examiner reports and law enforcement data
+        - Programmes promote tools such as older adult fall prevention resources for clinicians
+        - Emergency department and hospital data are used to monitor injury trends
+      data_flows:
+        - Vital records, medical examiners and law enforcement to state violent death reporting programmes (case data)
+        - States to CDC (de-identified case data)
+        - CDC to the public (aggregate data through query tools)
+      partners: [cdc, naccho, astho]
+      legal_basis:
+        - Public Health Service Act authorities for CDC injury prevention programmes
+      resilience_considerations: Injury surge from mass casualty events places sudden demand on trauma systems, linking injury prevention to emergency preparedness and mass casualty planning.
+    sources: [cdc-injury]
+    related: ["org:cdc", "safety:falls-prevention", "guidance:mass-casualty-triage", "program:vital-statistics", "program:overdose-prevention", "facility:general-acute-care-hospital"]
+    last_verified: 2026-12-20
+  - slug: tobacco-control
+    name: Tobacco control programmes
+    category: Prevention
+    summary: National, state and local programmes that prevent tobacco use initiation, help people quit, eliminate exposure to secondhand smoke and address disparities, coordinated by CDC's Office on Smoking and Health with FDA regulating tobacco products.
+    details:
+      purpose: To reduce disease and death caused by commercial tobacco use and secondhand smoke exposure.
+      how_it_works:
+        - CDC funds state and territorial tobacco control programmes and national quitline networks
+        - Programmes run public education campaigns such as Tips From Former Smokers
+        - FDA regulates the manufacture, marketing and distribution of tobacco products
+        - Surveys such as BRFSS and the National Youth Tobacco Survey track use
+      data_flows:
+        - Survey respondents to states and federal agencies (anonymous responses)
+        - Quitlines to state programmes (aggregate service data)
+        - Federal agencies to the public (aggregate prevalence estimates)
+      partners: [cdc, fda, nih, astho, naccho]
+      legal_basis:
+        - Family Smoking Prevention and Tobacco Control Act (FDA authority over tobacco products)
+        - State and local smoke-free laws
+      resilience_considerations: Tobacco use is a shared risk factor for heart disease, stroke, COPD and cancer, so tobacco control is a core lever for long-term reduction of chronic disease demand on health systems.
+    sources: [cdc-tobacco]
+    related: ["org:cdc", "org:fda", "condition:copd", "condition:coronary-heart-disease", "condition:stroke", "program:brfss", "program:chronic-disease-prevention"]
+    last_verified: 2026-12-20
+  - slug: overdose-prevention
+    name: Overdose prevention and surveillance
+    category: Prevention
+    summary: Programmes that track and prevent drug overdoses, including CDC's Overdose Data to Action cooperative agreements, prescription drug monitoring programmes and naloxone distribution, alongside SAMHSA treatment programmes.
+    details:
+      purpose: To reduce overdose deaths and harms through timely data, prevention, linkage to treatment and harm reduction.
+      how_it_works:
+        - CDC funds health departments to collect timely overdose data and implement prevention strategies
+        - Syndromic surveillance and emergency medical services data provide early signals of nonfatal overdose spikes
+        - Death certificates and medical examiner reports provide fatal overdose data
+        - State prescription drug monitoring programmes give prescribers and pharmacists access to controlled substance dispensing histories
+        - SAMHSA supports treatment, including medications for opioid use disorder, and recovery services
+      data_flows:
+        - Emergency departments and EMS to health departments (nonfatal overdose data)
+        - Medical examiners and vital records to health departments and CDC (fatal overdose data)
+        - Pharmacies to state prescription drug monitoring programmes (controlled substance dispensing records)
+        - Public health to the public (aggregate dashboards)
+      partners: [cdc, samhsa, fda, cms, naccho, astho]
+      legal_basis:
+        - Controlled Substances Act
+        - State prescription drug monitoring programme laws
+        - SUPPORT for Patients and Communities Act
+      resilience_considerations: Overdose spikes can overwhelm emergency departments and EMS; data timeliness depends on medical examiner and toxicology laboratory capacity. Disruption of treatment programmes or pharmacies can interrupt medications for opioid use disorder.
+    sources: [cdc-overdose-prevention, samhsa-home-programs]
+    related: ["org:cdc", "org:samhsa", "condition:opioid-use-disorder", "program:syndromic-surveillance", "program:vital-statistics", "regulation:42-cfr-part-2", "facility:retail-pharmacy"]
+    last_verified: 2026-12-20

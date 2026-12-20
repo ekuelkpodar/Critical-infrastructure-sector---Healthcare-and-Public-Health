@@ -1,0 +1,113 @@
+# Source registry, dataset registry and metric definitions.
+# Every statistical observation and every content record must reference a slug defined here
+# (content files may define additional sources in their own top-level `sources:` list).
+# `scripts/verify_sources.py` checks that every URL below still resolves.
+sources:
+  # --- sector and federal programme pages
+  - {slug: cisa-sectors, name: Critical Infrastructure Sectors, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-hph-sector, name: Healthcare and Public Health Sector, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/healthcare-and-public-health-sector", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: aspr-cip, name: Critical Infrastructure Protection for the Healthcare and Public Health Sector, publisher: Administration for Strategic Preparedness and Response (HHS), url: "https://aspr.hhs.gov/cip/Pages/default.aspx", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: aspr-tracie, name: ASPR Technical Resources, Assistance Center, and Information Exchange (TRACIE), publisher: Administration for Strategic Preparedness and Response (HHS), url: "https://asprtracie.hhs.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: hhs-405d, name: "Health Industry Cybersecurity Practices (HICP) and the 405(d) Program", publisher: U.S. Department of Health and Human Services, url: "https://405d.hhs.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: hhs-cpg, name: Healthcare and Public Health Sector Cybersecurity Performance Goals, publisher: U.S. Department of Health and Human Services, url: "https://hhscyber.hhs.gov/performance-goals.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: hhs-hipaa, name: HIPAA for Professionals, publisher: HHS Office for Civil Rights, url: "https://www.hhs.gov/hipaa/for-professionals/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: hhs-ocr-breach-portal, name: Breach Portal - Notice to the Secretary of HHS of Breaches of Unsecured Protected Health Information, publisher: HHS Office for Civil Rights, url: "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: healthit-gov, name: HealthIT.gov, publisher: Assistant Secretary for Technology Policy / Office of the National Coordinator for Health IT, url: "https://www.healthit.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-home, name: Centers for Medicare & Medicaid Services, publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-home, name: Centers for Disease Control and Prevention, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-device-cybersecurity, name: Cybersecurity (medical devices), publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/medical-devices/digital-health-center-excellence/cybersecurity", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-csf, name: NIST Cybersecurity Framework, publisher: National Institute of Standards and Technology, url: "https://www.nist.gov/cyberframework", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-stopransomware, name: "#StopRansomware", publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/stopransomware", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-cpg-source, name: Cross-Sector Cybersecurity Performance Goals, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ahrq-psnet, name: Patient Safety Network (PSNet), publisher: Agency for Healthcare Research and Quality, url: "https://psnet.ahrq.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: federal-register, name: Federal Register, publisher: Office of the Federal Register (NARA), url: "https://www.federalregister.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ecfr, name: Electronic Code of Federal Regulations, publisher: Office of the Federal Register (NARA), url: "https://www.ecfr.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: hl7-fhir-spec, name: HL7 FHIR specification, publisher: Health Level Seven International, url: "https://hl7.org/fhir/", license: "HL7 licence (specification free to use)", access_method: manual}
+  - {slug: who-icd, name: International Classification of Diseases, publisher: World Health Organization, url: "https://www.who.int/standards/classifications/classification-of-diseases", license: WHO terms of use, access_method: manual}
+  - {slug: health-isac, name: Health-ISAC, publisher: Health Information Sharing and Analysis Center, url: "https://health-isac.org/", license: Public web pages, access_method: manual}
+  # --- statistical and research sources with ingestion adapters
+  - {slug: census-naics, name: North American Industry Classification System, publisher: U.S. Census Bureau, url: "https://www.census.gov/naics/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: census-cbp, name: County Business Patterns, publisher: U.S. Census Bureau, url: "https://www.census.gov/programs-surveys/cbp.html", license: U.S. Government work (public domain), access_method: bulk_download, notes: "Keyless bulk 'complete' files; the Census Data API now requires a key."}
+  - {slug: bls-api, name: BLS Public Data API, publisher: U.S. Bureau of Labor Statistics, url: "https://www.bls.gov/developers/", license: U.S. Government work (public domain), access_method: api, notes: "Version 1 is keyless (daily query limits apply)."}
+  - {slug: cms-nhe, name: National Health Expenditure Data (historical), publisher: "Centers for Medicare & Medicaid Services, Office of the Actuary", url: "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical", license: U.S. Government work (public domain), access_method: bulk_download}
+  - {slug: cms-provider-data, name: Provider Data Catalog (Care Compare), publisher: Centers for Medicare & Medicaid Services, url: "https://data.cms.gov/provider-data/", license: U.S. Government work (public domain), access_method: bulk_download, notes: "Facility-level rows are aggregated to state and nation in memory and discarded."}
+  - {slug: cdc-brfss, name: Behavioral Risk Factor Surveillance System, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/brfss/index.html", license: U.S. Government work (public domain), access_method: api, notes: "State prevalence estimates via the data.cdc.gov Socrata API (dataset dttw-5yxu)."}
+  - {slug: openalex, name: OpenAlex, publisher: OurResearch, url: "https://openalex.org/", license: CC0, access_method: api, notes: "Keyless requests share a small daily budget per IP address; set ATLAS_OPENALEX_API_KEY for reliable use."}
+  - {slug: mondo, name: Mondo Disease Ontology, publisher: Monarch Initiative, url: "https://mondo.monarchinitiative.org/", license: CC BY 4.0, access_method: manual}
+  - {slug: ebi-ols, name: Ontology Lookup Service (OLS4), publisher: EMBL-EBI, url: "https://www.ebi.ac.uk/ols4/", license: "EMBL-EBI terms of use; MONDO content CC BY 4.0", access_method: api, notes: "Used to verify MONDO identifiers, labels and obsolescence."}
+  - {slug: disease-intelligence-graph, name: Disease Intelligence Graph, publisher: Applied Insight (Ekue Kpodar), url: "https://github.com/ekuelkpodar/Disease-Intelligence-Graph", license: "Code MIT; mapping files CC BY 4.0", access_method: bulk_download, notes: "Read-only. The Atlas reads the published ICD-10 to MONDO SSSOM mapping set at a pinned commit and links out; it never writes to the graph."}
+  # --- platform
+  - {slug: applied-insight-editorial, name: Applied Insight editorial content, publisher: Applied Insight, url: "", license: Educational content written for this platform, access_method: manual, notes: "Explanatory text written for the Atlas. Not a statistical source."}
+  - {slug: applied-insight-synthetic, name: Applied Insight synthetic data, publisher: Applied Insight, url: "", license: Fictional data, access_method: generated, notes: "Fictional networks and parameters used only by the Simulation Laboratory."}
+
+datasets:
+  - slug: cms-nhe
+    source: cms-nhe
+    name: National Health Expenditure Accounts (historical, 1960 onward)
+    description: National spending on health care by type of service and source of funds, per capita spending and the share of GDP, from the CMS Office of the Actuary.
+    methodology: "Parsed from the two official CSV tables (type of service by source of funds; summary including share of GDP). Service-file amounts are published in millions of dollars and stored in dollars."
+    limitations: "Nominal dollars (not adjusted for inflation). CMS revises the full history with each release, so values from different releases must not be mixed. 'Retail prescription drugs' excludes drugs dispensed in hospitals and clinics, which are counted with those services."
+    coverage: "United States, calendar years 1960-2025, release published December 2026"
+    update_frequency: Annual (December)
+  - slug: cms-hospitals-by-state
+    source: cms-provider-data
+    name: Hospitals listed on Care Compare, by state, type and ownership
+    description: Counts of hospitals in the CMS Hospital General Information file, aggregated by the Atlas to state and nation.
+    methodology: "The facility-level file is read in memory; hospitals are counted by state, CMS hospital type, ownership group, emergency-services flag and birthing-friendly designation; facility rows are then discarded. Ownership categories are grouped (non-profit, proprietary, physician, state/local government, federal, tribal)."
+    limitations: "Counts hospitals listed on Care Compare, which is not the same as all licensed hospitals in a state. State cells with one or two hospitals are suppressed by the Atlas. National totals include U.S. territories; state figures cover the 50 states and DC."
+    coverage: "Snapshot of the file last modified 2026-10-26"
+    update_frequency: CMS refreshes Care Compare files several times a year
+  - slug: census-cbp-healthcare
+    source: census-cbp
+    name: County Business Patterns - health care industries by state
+    description: Establishments, employment and annual payroll for NAICS 62 health care subsectors and groups and selected health-related industries, by state and nation.
+    methodology: "Parsed from the official CBP 'complete' bulk files (state and U.S.). Payroll converted from thousands of dollars to dollars. Cells absent from the state file are recorded as suppressed by source."
+    limitations: "CBP excludes most government employers (public hospitals run by governments are largely out of scope) and self-employed persons. Values may include noise infusion (flagged). 2022 is on a NAICS 2017 basis and 2023 on NAICS 2022; only codes identical in both are used."
+    coverage: "United States and states, reference years 2022 and 2023"
+    update_frequency: Annual
+  - slug: bls-healthcare-series
+    source: bls-api
+    name: BLS health care employment and price series
+    description: Monthly Current Employment Statistics for health care, Consumer Price Index components for medical care, and Producer Price Indexes for health care industries.
+    methodology: "Retrieved through the BLS Public Data API v1. CES employment is seasonally adjusted and converted from thousands to persons. CPI and PPI index values are stored as published (not seasonally adjusted)."
+    limitations: "CES figures are sample-based estimates and are revised. CPI medical care measures out-of-pocket prices paid by urban consumers and the retained-earnings approach to health insurance, not total spending. Index base periods differ between series."
+    coverage: "United States, monthly, January 2017 onward"
+    update_frequency: Monthly
+  - slug: cdc-brfss-state-indicators
+    source: cdc-brfss
+    name: BRFSS state prevalence estimates (selected indicators)
+    description: Share of adults with selected chronic conditions, risk factors, coverage and access indicators, by state and year.
+    methodology: "Retrieved from the BRFSS Prevalence Data (2011 to present) dataset on data.cdc.gov. Crude prevalence, overall adult population, one response per indicator."
+    limitations: "Self-reported telephone survey; crude (not age-adjusted) prevalence, so states with older populations show higher values for age-related conditions. Questionnaire changes affect trends. The 'US' figure is the median of participating jurisdictions, not a national estimate. Estimates withheld by CDC are stored as suppressed."
+    coverage: "States and DC, survey years 2019 onward"
+    update_frequency: Annual
+  - slug: openalex-healthcare-works
+    source: openalex
+    name: Healthcare and public health research works (OpenAlex)
+    description: Bibliographic metadata for highly cited works returned by ten fixed queries on healthcare infrastructure themes.
+    methodology: "Fixed search queries, filtered to articles, reviews and book chapters published from 2005, ranked by citation count."
+    limitations: "Automated selection by keyword and citation count; some results are only loosely related to the theme. Inclusion is not an endorsement."
+    coverage: "Retrieved 2026-12-20"
+    update_frequency: On demand
+  - slug: dig-mondo-mappings
+    source: disease-intelligence-graph
+    name: Disease Intelligence Graph mapping evidence and MONDO term verification
+    description: The rows of the Disease Intelligence Graph's ICD-10 to MONDO SSSOM mapping set that concern Atlas conditions, read at a pinned commit, plus MONDO term records from OLS.
+    methodology: "Read-only: the SSSOM file is fetched from GitHub at a fixed commit; MONDO labels and obsolescence are checked through the EMBL-EBI Ontology Lookup Service. Editorial mapping decisions are recorded separately and published only when reviewed and verified."
+    limitations: "DIG's ICD-10 mapping set uses oboInOwl:hasDbXref and skos:narrowMatch with unspecified matching justification; it is evidence for, not a substitute for, the Atlas's reviewed mappings. Research use; not for clinical decisions."
+    coverage: "DIG commit 7c84e04c; MONDO release as recorded in the snapshot"
+    update_frequency: On demand (re-review required when the pinned commit changes)
+metrics:
+  - {slug: health-expenditure, name: National health expenditure, unit: USD, domain: spending, definition: "Spending on health care goods and services, public health activity, program administration and investment, as measured in the National Health Expenditure Accounts.", methodology: "CMS Office of the Actuary; stored in dollars.", limitations: "Nominal dollars; revised each release."}
+  - {slug: health-expenditure-by-payer, name: Health expenditure by source of funds, unit: USD, domain: spending, definition: "Spending on a service category paid by a given source of funds (out of pocket, private insurance, Medicare, Medicaid, CHIP, DoD, VA, other third parties).", methodology: "CMS NHE type-of-service by source-of-funds table.", limitations: "Medicaid includes federal and state shares. Nominal dollars."}
+  - {slug: nhe-per-capita, name: National health expenditure per capita, unit: USD, domain: spending, definition: "Total national health expenditure divided by the U.S. resident population (less armed forces overseas).", methodology: "As published in the NHE summary table.", limitations: "Nominal dollars; an average, not what a typical person spends."}
+  - {slug: nhe-share-of-gdp, name: National health expenditure as a share of GDP, unit: percent, domain: spending, definition: "Total national health expenditure as a percentage of gross domestic product.", methodology: "As published in the NHE summary table (GDP from BEA).", limitations: "Changes with both health spending and the size of the economy."}
+  - {slug: hospitals-listed, name: Hospitals listed on Care Compare, unit: hospitals, domain: capacity, definition: "Number of hospitals in the CMS Hospital General Information file, by type or ownership group.", methodology: "Counted by the Atlas from the facility-level file, which is then discarded.", limitations: "Not every licensed hospital is listed; counts are not beds or capacity."}
+  - {slug: hospitals-with-emergency-services, name: Hospitals providing emergency services, unit: hospitals, domain: capacity, definition: "Hospitals listed on Care Compare that report providing emergency services.", methodology: "Counted by the Atlas from the 'Emergency Services' field.", limitations: "Self-reported flag; says nothing about emergency department size, trauma level or staffing."}
+  - {slug: hospitals-birthing-friendly, name: Hospitals with the birthing-friendly designation, unit: hospitals, domain: capacity, definition: "Hospitals listed on Care Compare that meet CMS criteria for the birthing-friendly designation.", methodology: "Counted by the Atlas from the designation field.", limitations: "A quality-reporting designation based on participation criteria; not a count of hospitals that provide obstetric care."}
+  - {slug: establishments, name: Establishments, unit: establishments, domain: economic, definition: "Number of single physical locations where business is conducted or services are performed. An organisation may operate many establishments.", methodology: "Counted by the source program for the stated reference year.", limitations: "CBP excludes most government-operated establishments."}
+  - {slug: employment, name: Employment, unit: employees, domain: workforce, definition: "Paid employees. In CBP this is employment during the pay period including March 12; in CES it is a monthly sample-based estimate.", methodology: "As published by the source.", limitations: "CBP values may include noise infusion. CES values in thousands are converted to persons. The two programs differ and are never combined in one series."}
+  - {slug: annual-payroll, name: Annual payroll, unit: USD, domain: economic, definition: "Total annual wages, salaries, bonuses and other compensation paid to employees.", methodology: "CBP publishes thousands of dollars; stored in dollars.", limitations: "Nominal dollars of the reference year. May include noise infusion."}
+  - {slug: consumer-price-index, name: Consumer Price Index (medical care components), unit: index, domain: prices, definition: "Average change over time in prices paid by urban consumers for a market basket item, here medical care goods and services.", methodology: "BLS CPI-U, U.S. city average, not seasonally adjusted.", limitations: "Measures consumer prices, not total health spending; base periods differ by series."}
+  - {slug: producer-price-index, name: Producer Price Index (health care industries), unit: index, domain: prices, definition: "Average change over time in the prices received by providers for their services.", methodology: "BLS PPI by industry, not seasonally adjusted.", limitations: "Covers prices paid by all payers including insurers and government; base periods differ by series."}
+  - {slug: brfss-prevalence, name: Adult prevalence (BRFSS), unit: percent, domain: population_health, definition: "Weighted percentage of adults giving a specified response to a BRFSS question or calculated variable.", methodology: "CDC BRFSS crude prevalence, overall adult population.", limitations: "Self-reported; crude prevalence; the U.S. value is a median of jurisdictions."}

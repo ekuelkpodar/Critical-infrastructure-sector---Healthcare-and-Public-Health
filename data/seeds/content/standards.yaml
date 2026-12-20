@@ -1,0 +1,708 @@
+table: health_it_standards
+sources:
+  - {slug: hl7-v2-to-fhir-ig, name: HL7 Version 2 to FHIR Implementation Guide, publisher: Health Level Seven International, url: "https://hl7.org/fhir/uv/v2mappings/", license: "HL7 licence (specification free to use)", access_method: manual}
+  - {slug: hl7-cda-hub, name: HL7 CDA and C-CDA resources, publisher: Health Level Seven International, url: "https://hl7.org/cda/", license: "HL7 licence (specification free to use)", access_method: manual}
+  - {slug: hl7-us-core, name: US Core Implementation Guide, publisher: Health Level Seven International, url: "https://hl7.org/fhir/us/core/", license: "HL7 licence (specification free to use)", access_method: manual}
+  - {slug: hl7-fhir-r4, name: "HL7 FHIR Release 4 (4.0.1)", publisher: Health Level Seven International, url: "https://hl7.org/fhir/R4/", license: "HL7 licence (specification free to use)", access_method: manual}
+  - {slug: hl7-smart-app-launch, name: SMART App Launch Implementation Guide, publisher: Health Level Seven International, url: "https://hl7.org/fhir/smart-app-launch/", license: "HL7 licence (specification free to use)", access_method: manual}
+  - {slug: smart-health-it, name: SMART Health IT, publisher: "SMART Health IT (Boston Children's Hospital Computational Health Informatics Program)", url: "https://smarthealthit.org/", license: Public web pages, access_method: manual}
+  - {slug: cds-hooks-spec, name: CDS Hooks specification, publisher: Health Level Seven International, url: "https://cds-hooks.hl7.org/", license: "HL7 licence (specification free to use)", access_method: manual}
+  - {slug: hl7-bulk-data, name: Bulk Data Access Implementation Guide, publisher: Health Level Seven International, url: "https://hl7.org/fhir/uv/bulkdata/", license: "HL7 licence (specification free to use)", access_method: manual}
+  - {slug: dicom-standard, name: DICOM Standard, publisher: "National Electrical Manufacturers Association (NEMA) / DICOM Standards Committee", url: "https://www.dicomstandard.org/", license: DICOM standard free to use, access_method: manual}
+  - {slug: nlm-loinc, name: LOINC (NLM overview), publisher: National Library of Medicine, url: "https://www.nlm.nih.gov/research/umls/loinc_main.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: regenstrief, name: Regenstrief Institute, publisher: Regenstrief Institute, url: "https://www.regenstrief.org/", license: Public web pages, access_method: manual}
+  - {slug: snomed-international-site, name: SNOMED International, publisher: SNOMED International, url: "https://www.snomed.org/", license: Public web pages, access_method: manual}
+  - {slug: nlm-snomedct, name: SNOMED CT (NLM - U.S. member), publisher: National Library of Medicine, url: "https://www.nlm.nih.gov/healthit/snomedct/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nlm-rxnorm, name: RxNorm, publisher: National Library of Medicine, url: "https://www.nlm.nih.gov/research/umls/rxnorm/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nlm-umls, name: Unified Medical Language System (UMLS), publisher: National Library of Medicine, url: "https://www.nlm.nih.gov/research/umls/index.html", license: "UMLS Metathesaurus licence", access_method: manual}
+  - {slug: cdc-icd-10-cm, name: ICD-10-CM, publisher: "Centers for Disease Control and Prevention, National Center for Health Statistics", url: "https://www.cdc.gov/nchs/icd/icd-10-cm/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-icd-10, name: ICD-10 codes (CMS), publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/medicare/coding-billing/icd-10-codes", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ama-cpt, name: CPT (Current Procedural Terminology), publisher: American Medical Association, url: "https://www.ama-assn.org/practice-management/cpt", license: "Proprietary; AMA licence required for use", access_method: manual}
+  - {slug: cms-hcpcs, name: Healthcare Common Procedure Coding System (HCPCS), publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/medicare/coding-billing/healthcare-common-procedure-system", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: x12-org, name: X12, publisher: X12, url: "https://x12.org/", license: "Proprietary; X12 licence required for implementation guides", access_method: manual}
+  - {slug: ncpdp-org, name: National Council for Prescription Drug Programs, publisher: NCPDP, url: "https://www.ncpdp.org/", license: "Proprietary; NCPDP membership or licence required for standards", access_method: manual}
+  - {slug: cms-eprescribing, name: E-Prescribing (CMS), publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/medicare/e-health/eprescribing", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-admin-simplification-medicare, name: Administrative Simplification, publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/medicare/regulations-guidance/administrative-simplification", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ihe-profiles-source, name: IHE Profiles, publisher: IHE International, url: "https://www.ihe.net/resources/profiles/", license: Public web pages, access_method: manual}
+  - {slug: ieee-standards, name: IEEE Standards Association, publisher: IEEE Standards Association, url: "https://standards.ieee.org/", license: "Proprietary; standards sold by IEEE", access_method: manual}
+  - {slug: healthit-uscdi, name: United States Core Data for Interoperability (USCDI), publisher: Assistant Secretary for Technology Policy / Office of the National Coordinator for Health IT, url: "https://www.healthit.gov/isp/united-states-core-data-interoperability-uscdi", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: healthit-isp, name: Interoperability Standards Platform (ISP), publisher: Assistant Secretary for Technology Policy / Office of the National Coordinator for Health IT, url: "https://www.healthit.gov/isp/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-nppes, name: National Plan and Provider Enumeration System (NPPES), publisher: Centers for Medicare & Medicaid Services, url: "https://nppes.cms.hhs.gov/", license: U.S. Government work (public domain), access_method: manual}
+items:
+  - slug: hl7-fhir
+    name: HL7 FHIR (Fast Healthcare Interoperability Resources)
+    category: Exchange standard
+    steward: hl7-international
+    summary: FHIR is a modern HL7 standard that represents health data as small, reusable "resources" (such as Patient, Observation and MedicationRequest) exchanged over web APIs. It is the basis of most current U.S. interoperability regulation.
+    details:
+      what_it_is: A specification for health data resources, their relationships and a RESTful API, with support for JSON and XML, profiling through implementation guides, and terminology bindings.
+      used_for:
+        - Patient access APIs and consumer health apps
+        - Provider-to-provider and payer-to-payer data exchange
+        - Electronic prior authorization (with Da Vinci implementation guides)
+        - Population-level bulk data export
+        - Public health reporting, such as electronic case reporting
+      where_it_appears:
+        - Certified EHR APIs under the ONC Health IT Certification Program
+        - Payer APIs required by CMS interoperability rules
+        - TEFCA FHIR-based exchange roadmaps
+        - SMART on FHIR apps embedded in EHRs
+      version_notes: FHIR R4 (4.0.1) is the version named in U.S. regulation (45 CFR 170.215) and is the most widely implemented. FHIR R4B was published in 2022 and R5 in 2023. In the United States, FHIR R4 is constrained by the US Core Implementation Guide, whose versions are tied to USCDI versions; check 45 CFR 170.215 for the currently required US Core version.
+      regulatory_references: [onc-hti-1, cms-interoperability-patient-access-rule, cms-interoperability-prior-authorization-rule, cures-act-information-blocking, tefca]
+      security_considerations:
+        - Authorization is typically delegated to SMART on FHIR and OAuth 2.0; scopes must follow least privilege
+        - APIs are internet-facing and need rate limiting, monitoring and authorization testing
+        - Bulk and broad queries can expose large data volumes if tokens are stolen
+        - Apps chosen by patients may not be covered by HIPAA once data leaves the covered entity
+      resources:
+        - HL7 FHIR specification (hl7.org/fhir)
+        - US Core Implementation Guide
+        - HealthIT.gov FHIR fact sheets
+        - ONC 45 CFR 170.315(g)(10) test method
+    sources: [hl7-fhir-spec, hl7-fhir-r4, hl7-us-core, healthit-gov]
+    related:
+      - technology:fhir-apis
+      - standard:smart-on-fhir
+      - standard:bulk-fhir
+      - standard:uscdi
+      - "GUIDED_BY regulation:onc-hti-1"
+      - org:hl7-international
+      - course:interoperability-fhir
+    last_verified: 2026-12-20
+
+  - slug: hl7-v2
+    name: HL7 Version 2 messaging
+    category: Exchange standard
+    steward: hl7-international
+    summary: HL7 Version 2 is the long-established messaging standard that hospital systems use to send events such as admissions, orders and results to one another. It remains the most widely used interface standard inside U.S. hospitals.
+    details:
+      what_it_is: A pipe-delimited message format organised into segments (for example MSH, PID, OBR, OBX) and message types such as ADT (admission, discharge, transfer), ORM/OML (orders) and ORU (results).
+      used_for:
+        - Admission, discharge and transfer notifications
+        - Laboratory and radiology orders and results
+        - Immunization registry submissions
+        - Electronic laboratory reporting and syndromic surveillance to public health
+      where_it_appears:
+        - Interface engines connecting EHR, LIS, RIS, pharmacy and billing systems
+        - Public health reporting implementation guides published with CDC
+        - Device integration gateways
+      version_notes: Version 2.x has many sub-versions; v2.5.1 is widely referenced in U.S. public health implementation guides. HL7 publishes a V2-to-FHIR mapping implementation guide to support migration.
+      regulatory_references: [onc-hti-1]
+      security_considerations:
+        - Traditional v2 interfaces often run over unencrypted MLLP connections inside the network; use encryption or segmented networks
+        - Interface engines hold high-value data flows and credentials and should be monitored
+        - Message validation reduces risk of malformed data causing errors
+      resources:
+        - HL7 Version 2 product pages
+        - HL7 Version 2 to FHIR Implementation Guide
+        - CDC public health implementation guides
+    sources: [hl7-v2-to-fhir-ig, healthit-gov]
+    related:
+      - technology:laboratory-information-systems
+      - technology:ehr-systems
+      - program:immunization-programs
+      - program:syndromic-surveillance
+      - standard:hl7-fhir
+      - org:hl7-international
+    last_verified: 2026-12-20
+
+  - slug: hl7-cda
+    name: HL7 Clinical Document Architecture (CDA) and C-CDA
+    category: Exchange standard
+    steward: hl7-international
+    summary: CDA is an HL7 standard for structured clinical documents such as discharge summaries and continuity-of-care documents. Consolidated CDA (C-CDA) is the set of U.S. document templates used widely in health information exchange.
+    details:
+      what_it_is: An XML document standard combining a human-readable narrative with machine-readable coded entries; C-CDA defines templates such as Continuity of Care Document, Discharge Summary and Referral Note.
+      used_for:
+        - Transitions of care and referrals
+        - Query-based exchange through health information networks
+        - Patient download of summary records
+        - Electronic case reporting (eICR) to public health
+      where_it_appears:
+        - Certified EHR transitions-of-care criteria
+        - Regional HIEs and national networks
+        - Direct secure messaging attachments
+      version_notes: C-CDA Release 2.1 is the version long referenced in ONC certification, with companion guides adding USCDI data elements. Check 45 CFR 170.205 for the currently referenced version.
+      regulatory_references: [onc-hti-1, tefca]
+      security_considerations:
+        - Documents can contain extensive PHI and should be transmitted only over encrypted, authenticated channels
+        - Parsing large XML documents requires robust validation to avoid processing vulnerabilities
+      resources:
+        - HL7 CDA resources
+        - ONC Interoperability Standards Platform
+    sources: [hl7-cda-hub, healthit-isp]
+    related:
+      - technology:health-information-exchange
+      - standard:direct-secure-messaging
+      - journey:referral-information-exchange
+      - journey:public-health-case-reporting
+      - org:hl7-international
+    last_verified: 2026-12-20
+
+  - slug: x12-transactions
+    name: X12 HIPAA transactions
+    category: Administrative transaction standard
+    steward: x12
+    summary: X12 electronic data interchange standards define the administrative transactions between providers and health plans, such as claims, eligibility checks and payment advice. HIPAA requires covered entities to use specific X12 versions for these transactions.
+    details:
+      what_it_is: A family of EDI transaction sets with implementation guides (TR3s); the version adopted under HIPAA is 005010.
+      used_for:
+        - 270/271 eligibility and benefit inquiry and response
+        - 276/277 claim status inquiry and response
+        - 278 prior authorization (services review) request and response
+        - 834 benefit enrollment and maintenance
+        - 835 claim payment and remittance advice
+        - 837 professional, institutional and dental claims
+        - 820 premium payment
+      where_it_appears:
+        - Practice management and revenue cycle systems
+        - Healthcare clearinghouses
+        - Payer claims adjudication systems
+      version_notes: Version 005010 was adopted by HHS in 2009 with compliance required from January 1, 2012. Later X12 versions exist but must be adopted by HHS rulemaking before they replace 005010 for HIPAA purposes.
+      regulatory_references: [hipaa-transactions-code-sets, affordable-care-act, cms-interoperability-prior-authorization-rule]
+      security_considerations:
+        - EDI connections and clearinghouse portals require strong authentication and encryption in transit
+        - Remittance (835) and banking data are targets for payment diversion fraud
+        - Concentration of transactions in few clearinghouses creates systemic risk
+      resources:
+        - X12 implementation guides (licensed)
+        - CMS Administrative Simplification pages
+        - CAQH CORE operating rules
+    sources: [x12-org, cms-admin-simplification-medicare]
+    related:
+      - technology:healthcare-clearinghouses
+      - technology:revenue-cycle-systems
+      - journey:claims-adjudication-appeals
+      - journey:prior-authorization
+      - "REGULATED_BY regulation:hipaa-transactions-code-sets"
+      - org:x12
+    last_verified: 2026-12-20
+
+  - slug: ncpdp-script
+    name: NCPDP SCRIPT and pharmacy standards
+    category: Exchange standard
+    steward: ncpdp
+    summary: NCPDP SCRIPT is the standard for electronic prescribing messages between prescribers and pharmacies. NCPDP also maintains the Telecommunication standard used for real-time pharmacy claims.
+    details:
+      what_it_is: An XML-based standard for new prescriptions, renewals, changes, cancellations, fill status and related transactions, alongside companion NCPDP standards such as Formulary and Benefit and Real-Time Prescription Benefit.
+      used_for:
+        - New electronic prescriptions and renewal requests
+        - Electronic prescribing of controlled substances
+        - Medication history exchange
+        - Electronic prior authorization for prescription drugs
+      where_it_appears:
+        - EHR e-prescribing modules and pharmacy information systems
+        - E-prescribing networks
+        - Medicare Part D plans and pharmacy benefit managers
+      version_notes: CMS adopts specific SCRIPT versions for Medicare Part D e-prescribing and has moved to newer versions over time; ONC certification references a SCRIPT version as well. Check the current CMS Part D requirement and 45 CFR 170.205 before relying on a version number. The NCPDP Telecommunication Standard D.0 is the HIPAA-adopted pharmacy claim standard.
+      regulatory_references: [hipaa-transactions-code-sets, ssa-title-xviii-medicare, onc-hti-1]
+      security_considerations:
+        - Controlled substance e-prescribing requires two-factor authentication and certified applications under DEA rules
+        - Prescription fraud and diversion require monitoring of unusual prescribing patterns
+        - Network outages can halt prescription transmission and claims
+      resources:
+        - NCPDP standards (membership or licence)
+        - CMS E-Prescribing pages
+    sources: [ncpdp-org, cms-eprescribing]
+    related:
+      - technology:pharmacy-information-systems
+      - journey:e-prescribing
+      - payer:medicare-part-d
+      - standard:rxnorm
+      - org:ncpdp
+    last_verified: 2026-12-20
+
+  - slug: dicom
+    name: DICOM (Digital Imaging and Communications in Medicine)
+    category: Imaging standard
+    steward: null
+    summary: DICOM is the international standard for storing and exchanging medical images and related information, used by virtually all imaging equipment and PACS.
+    details:
+      what_it_is: A standard defining image file formats, metadata, network services (store, query, retrieve, worklist) and web services (DICOMweb). It is developed by the DICOM Standards Committee with NEMA as secretariat and is also published as ISO 12052.
+      used_for:
+        - Transferring images from scanners to PACS
+        - Modality worklists and procedure tracking
+        - Image sharing between organisations
+        - Radiotherapy planning and structured reports
+      where_it_appears:
+        - CT, MRI, X-ray, ultrasound and nuclear medicine equipment
+        - PACS, vendor neutral archives and viewers
+        - Image exchange services
+      version_notes: DICOM is updated continuously through supplements and change proposals, with several editions published each year.
+      regulatory_references: [fdca-524b-cyber-devices]
+      security_considerations:
+        - Legacy DICOM services often lack authentication; never expose them directly to the internet
+        - Use TLS and DICOMweb authentication where supported
+        - DICOM headers contain PHI; de-identify images for research
+      resources:
+        - DICOM Standard (dicomstandard.org)
+        - IHE radiology profiles
+    sources: [dicom-standard]
+    related:
+      - technology:radiology-pacs
+      - technology:medical-imaging-equipment
+      - standard:ihe-profiles
+      - threat:data-exfiltration
+    last_verified: 2026-12-20
+
+  - slug: loinc
+    name: LOINC (Logical Observation Identifiers Names and Codes)
+    category: Terminology
+    steward: regenstrief-institute
+    summary: LOINC provides universal codes and names for laboratory tests, clinical measurements and documents, so that a test result means the same thing in every system.
+    details:
+      what_it_is: A terminology maintained by the Regenstrief Institute that identifies observations by component, property, timing, system, scale and method; it is freely available under its own licence.
+      used_for:
+        - Coding laboratory test orders and results
+        - Vital signs and survey instruments
+        - Document types in exchange
+        - Electronic laboratory reporting to public health
+      where_it_appears:
+        - Laboratory information systems and EHRs
+        - USCDI and US Core terminology bindings
+        - Public health reporting guides
+      version_notes: LOINC is released twice a year.
+      regulatory_references: [onc-hti-1]
+      security_considerations:
+        - Incorrect local-to-LOINC mappings can misrepresent results; mappings should be validated and governed
+      resources:
+        - LOINC (loinc.org)
+        - NLM UMLS LOINC overview
+    sources: [nlm-loinc, regenstrief]
+    related:
+      - technology:laboratory-information-systems
+      - standard:uscdi
+      - standard:snomed-ct
+      - org:regenstrief-institute
+      - program:nndss
+    last_verified: 2026-12-20
+
+  - slug: snomed-ct
+    name: SNOMED CT
+    category: Terminology
+    steward: snomed-international
+    summary: SNOMED CT is a comprehensive clinical terminology covering diagnoses, findings, procedures, body structures and more, used to record clinical meaning precisely in EHRs.
+    details:
+      what_it_is: A concept-based terminology with logical relationships between concepts, owned by SNOMED International. The NLM is the U.S. member and distributes the U.S. Edition free of charge to U.S. users.
+      used_for:
+        - Problem lists and clinical findings
+        - Procedures and clinical observations
+        - Value sets for quality measures and decision support
+        - Public health reportable condition coding
+      where_it_appears:
+        - EHR problem lists
+        - USCDI terminology bindings
+        - Value Set Authority Center (VSAC) value sets
+      version_notes: The U.S. Edition is released by NLM on a regular schedule; check NLM for the current release cycle.
+      regulatory_references: [onc-hti-1]
+      security_considerations:
+        - Terminology services are part of the clinical data supply chain; validate updates before deployment
+      resources:
+        - SNOMED International
+        - NLM SNOMED CT pages
+        - NLM UMLS
+    sources: [snomed-international-site, nlm-snomedct]
+    related:
+      - standard:icd-10-cm
+      - standard:loinc
+      - standard:uscdi
+      - org:snomed-international
+      - org:nlm
+    last_verified: 2026-12-20
+
+  - slug: icd-10-cm
+    name: ICD-10-CM (diagnosis codes)
+    category: Code set
+    steward: cdc
+    summary: ICD-10-CM is the U.S. clinical modification of the World Health Organization's ICD-10, used to code diagnoses on claims and in health statistics. It is maintained by CDC's National Center for Health Statistics.
+    details:
+      what_it_is: An alphanumeric diagnosis classification of three to seven characters, adapted from WHO's ICD-10 with additional clinical detail.
+      used_for:
+        - Diagnosis coding on claims in all care settings
+        - Risk adjustment and quality measurement
+        - Morbidity statistics and public health surveillance
+        - Linking to ontologies such as MONDO for research
+      where_it_appears:
+        - Claims (X12 837) and EHR problem lists
+        - CMS payment systems
+        - National health surveys and surveillance
+      version_notes: ICD-10-CM replaced ICD-9-CM in the United States on October 1, 2015. Updates take effect each year on October 1, with possible April updates. U.S. mortality coding uses WHO ICD-10, not ICD-10-CM; WHO's ICD-11 took effect internationally in 2022 but has not been adopted for U.S. use.
+      regulatory_references: [hipaa-transactions-code-sets]
+      security_considerations:
+        - Diagnosis codes on claims are sensitive health information and are protected under HIPAA
+        - Code manipulation (upcoding) is a program integrity concern monitored by payers
+      resources:
+        - CDC NCHS ICD-10-CM files
+        - CMS ICD-10 pages
+        - WHO International Classification of Diseases
+    sources: [cdc-icd-10-cm, cms-icd-10, who-icd]
+    related:
+      - standard:icd-10-pcs
+      - standard:snomed-ct
+      - org:cdc
+      - org:who
+      - course:disease-ontologies-mondo
+      - "REGULATED_BY regulation:hipaa-transactions-code-sets"
+    last_verified: 2026-12-20
+
+  - slug: icd-10-pcs
+    name: ICD-10-PCS (inpatient procedure codes)
+    category: Code set
+    steward: cms
+    summary: ICD-10-PCS is the U.S. procedure coding system used for hospital inpatient procedures, maintained by CMS.
+    details:
+      what_it_is: A seven-character alphanumeric system in which each character position represents an aspect of the procedure, such as body system, root operation and approach.
+      used_for:
+        - Coding procedures on inpatient hospital claims
+        - Assigning Medicare Severity Diagnosis Related Groups (MS-DRGs)
+        - Inpatient statistics and research
+      where_it_appears:
+        - Hospital inpatient claims (837 institutional)
+        - Inpatient coding and grouper software
+      version_notes: Implemented in the United States on October 1, 2015 with annual October 1 updates. It is not used for outpatient or physician services, which use CPT and HCPCS.
+      regulatory_references: [hipaa-transactions-code-sets]
+      security_considerations:
+        - Protected as PHI when linked to a patient
+      resources:
+        - CMS ICD-10 pages
+    sources: [cms-icd-10]
+    related:
+      - standard:icd-10-cm
+      - standard:cpt
+      - facility:general-acute-care-hospital
+      - org:cms
+      - journey:hospital-admission-discharge
+    last_verified: 2026-12-20
+
+  - slug: cpt
+    name: CPT (Current Procedural Terminology)
+    category: Code set
+    steward: ama
+    summary: CPT codes describe medical, surgical and diagnostic services performed by clinicians. CPT is owned and maintained by the American Medical Association and its use requires a licence.
+    details:
+      what_it_is: A five-character code set with Category I (procedures and services), Category II (performance measurement) and Category III (emerging technology) codes, maintained by the AMA CPT Editorial Panel.
+      used_for:
+        - Billing physician and outpatient services
+        - Payment under the Medicare physician fee schedule
+        - Utilisation and quality measurement
+      where_it_appears:
+        - Professional and outpatient claims
+        - Practice management and revenue cycle systems
+      version_notes: CPT is updated annually, with changes generally effective January 1. It forms Level I of HCPCS.
+      regulatory_references: [hipaa-transactions-code-sets]
+      security_considerations:
+        - Proprietary licensing affects how CPT can be embedded in software and public datasets
+      resources:
+        - AMA CPT pages
+    sources: [ama-cpt]
+    related:
+      - standard:hcpcs
+      - standard:icd-10-cm
+      - journey:outpatient-revenue-cycle
+      - org:ama
+    last_verified: 2026-12-20
+
+  - slug: hcpcs
+    name: HCPCS Level II
+    category: Code set
+    steward: cms
+    summary: HCPCS Level II codes, maintained by CMS, describe products, supplies and services not covered by CPT, such as durable medical equipment, ambulance services and certain drugs.
+    details:
+      what_it_is: An alphanumeric code set (a letter followed by four digits) that, with CPT as Level I, forms the Healthcare Common Procedure Coding System.
+      used_for:
+        - Billing durable medical equipment, prosthetics, orthotics and supplies
+        - Drugs administered in clinical settings
+        - Ambulance and other non-physician services
+      where_it_appears:
+        - Medicare, Medicaid and commercial claims
+        - Supplier and pharmacy billing systems
+      version_notes: CMS publishes HCPCS Level II updates on a quarterly basis.
+      regulatory_references: [hipaa-transactions-code-sets]
+      security_considerations:
+        - Supply and equipment billing has been a focus of program integrity and fraud enforcement
+      resources:
+        - CMS HCPCS pages
+    sources: [cms-hcpcs]
+    related:
+      - standard:cpt
+      - payer:medicare
+      - org:cms
+      - journey:claims-adjudication-appeals
+    last_verified: 2026-12-20
+
+  - slug: rxnorm
+    name: RxNorm
+    category: Terminology
+    steward: nlm
+    summary: RxNorm is the National Library of Medicine's normalised naming system for clinical drugs, linking the many names used by drug databases so systems can exchange medication information reliably.
+    details:
+      what_it_is: A terminology providing normalised names and identifiers (RxCUIs) for clinical drugs, ingredients, strengths and dose forms, with links to commercial drug vocabularies.
+      used_for:
+        - Medication lists and reconciliation
+        - E-prescribing medication identification
+        - Drug data in FHIR resources and USCDI
+        - Research and public health drug analyses
+      where_it_appears:
+        - EHR medication modules and pharmacy systems
+        - USCDI and US Core bindings
+        - NCPDP SCRIPT messages (alongside NDC)
+      version_notes: NLM releases RxNorm monthly with weekly updates.
+      regulatory_references: [onc-hti-1]
+      security_considerations:
+        - Mapping errors between local drug catalogues and RxNorm can cause medication errors
+      resources:
+        - NLM RxNorm pages
+        - NLM UMLS
+    sources: [nlm-rxnorm, nlm-umls]
+    related:
+      - standard:ncpdp-script
+      - standard:uscdi
+      - technology:pharmacy-information-systems
+      - safety:medication-safety
+      - org:nlm
+    last_verified: 2026-12-20
+
+  - slug: ieee-11073
+    name: IEEE 11073 medical device communication
+    category: Device standard
+    steward: ieee-sa
+    summary: The ISO/IEEE 11073 family defines how medical devices, from bedside monitors to personal health devices, communicate their data to other systems.
+    details:
+      what_it_is: A family of standards covering device nomenclature, information models and communication for point-of-care and personal health devices, including service-oriented device connectivity (SDC).
+      used_for:
+        - Device data nomenclature and semantics
+        - Personal health devices such as glucose meters and blood pressure monitors
+        - Interoperable point-of-care device connectivity
+      where_it_appears:
+        - Patient monitors and device gateways
+        - Remote patient monitoring devices
+        - IHE Patient Care Device profiles
+      version_notes: Many parts with separate revision histories; check IEEE for current parts.
+      regulatory_references: [fdca-524b-cyber-devices]
+      security_considerations:
+        - Device communication should be authenticated and encrypted where supported
+        - Older device protocols may lack security features and require network compensating controls
+      resources:
+        - IEEE Standards Association
+        - IHE Patient Care Device domain
+    sources: [ieee-standards]
+    related:
+      - technology:patient-monitoring
+      - technology:remote-patient-monitoring
+      - technology:iomt-devices
+      - org:ieee-sa
+    last_verified: 2026-12-20
+
+  - slug: ihe-profiles
+    name: IHE integration profiles
+    category: Implementation framework
+    steward: ihe-international
+    summary: Integrating the Healthcare Enterprise (IHE) publishes integration profiles that describe how to combine existing standards like HL7 and DICOM to solve specific interoperability problems.
+    details:
+      what_it_is: Technical frameworks of profiles organised by domain (for example IT Infrastructure, Radiology, Patient Care Device), tested at Connectathon events.
+      used_for:
+        - Cross-enterprise document sharing (XDS, XCA)
+        - Patient identity cross-referencing (PIX, PDQ)
+        - Audit trail and node authentication (ATNA)
+        - Imaging workflow and device integration
+      where_it_appears:
+        - Health information exchanges and national networks
+        - PACS and imaging workflows
+        - TEFCA QHIN technical frameworks
+      version_notes: Profiles are revised through IHE technical committees; FHIR-based profiles (such as MHD and PIXm) are increasingly used.
+      regulatory_references: [tefca]
+      security_considerations:
+        - The ATNA profile defines audit logging and node authentication that support security monitoring
+      resources:
+        - IHE Profiles catalogue
+    sources: [ihe-profiles-source]
+    related:
+      - technology:health-information-exchange
+      - standard:dicom
+      - standard:hl7-cda
+      - org:ihe-international
+    last_verified: 2026-12-20
+
+  - slug: smart-on-fhir
+    name: SMART on FHIR (SMART App Launch)
+    category: Exchange standard
+    steward: hl7-international
+    summary: SMART on FHIR lets third-party apps launch from an EHR or patient portal and securely access FHIR data using OAuth 2.0 authorization.
+    details:
+      what_it_is: An HL7 implementation guide, originating from the SMART Health IT project at Boston Children's Hospital, that defines app launch, authorization scopes and authentication on top of OAuth 2.0 and OpenID Connect.
+      used_for:
+        - Patient-facing apps that access records
+        - Clinician apps embedded in EHR workflows
+        - Backend service authorization for system-to-system access
+      where_it_appears:
+        - Certified EHR APIs
+        - Payer patient access APIs
+        - App galleries and marketplaces
+      version_notes: SMART App Launch 1.0 and 2.0 have been published; ONC's HTI-1 rule updated the version referenced for certification. Check 45 CFR 170.215 for the currently required version.
+      regulatory_references: [onc-hti-1, cms-interoperability-patient-access-rule]
+      security_considerations:
+        - Use granular scopes and short-lived tokens
+        - Protect refresh tokens and client secrets; use PKCE for public apps
+        - Review and inventory registered apps
+      resources:
+        - SMART App Launch Implementation Guide
+        - SMART Health IT
+    sources: [hl7-smart-app-launch, smart-health-it]
+    related:
+      - standard:hl7-fhir
+      - technology:fhir-apis
+      - technology:patient-portals
+      - "PROTECTED_BY control:identity-lifecycle"
+      - org:hl7-international
+    last_verified: 2026-12-20
+
+  - slug: cds-hooks
+    name: CDS Hooks
+    category: Exchange standard
+    steward: hl7-international
+    summary: CDS Hooks is an HL7 standard that lets an EHR call external clinical decision support services at specific points in a workflow, such as when an order is being signed, and display returned "cards".
+    details:
+      what_it_is: A web-service specification for event-triggered decision support using FHIR data, returning suggestions, information or links to SMART apps.
+      used_for:
+        - Drug interaction and appropriate use guidance
+        - Prior authorization requirement discovery (Da Vinci Coverage Requirements Discovery)
+        - Care gap reminders
+      where_it_appears:
+        - EHR ordering workflows
+        - Payer and third-party CDS services
+      version_notes: CDS Hooks 1.0 was published as an HL7 standard; check the specification site for the current release.
+      regulatory_references: [cms-interoperability-prior-authorization-rule, onc-hti-1]
+      security_considerations:
+        - CDS services receive patient data; authenticate them and minimise the data shared
+        - Service outages must fail safely without blocking care
+      resources:
+        - CDS Hooks specification
+    sources: [cds-hooks-spec]
+    related:
+      - technology:clinical-decision-support
+      - standard:hl7-fhir
+      - journey:prior-authorization
+      - org:hl7-international
+    last_verified: 2026-12-20
+
+  - slug: bulk-fhir
+    name: Bulk FHIR (FHIR Bulk Data Access)
+    category: Exchange standard
+    steward: hl7-international
+    summary: Bulk FHIR lets authorised systems export data for whole populations, such as all patients in a payer contract or health system panel, as files of FHIR resources.
+    details:
+      what_it_is: An HL7 implementation guide defining the asynchronous $export operation and backend services authorization, producing NDJSON files.
+      used_for:
+        - Population health and value-based care analytics
+        - Payer-to-provider data sharing
+        - Quality measurement and research
+        - Public health data access
+      where_it_appears:
+        - Certified EHR population-level APIs
+        - Medicare data sharing programmes
+      version_notes: Bulk Data Access 1.0 was referenced in the ONC Cures Act certification criteria; later versions exist. Check 45 CFR 170.215 for the currently referenced version.
+      regulatory_references: [onc-hti-1, cms-interoperability-patient-access-rule]
+      security_considerations:
+        - Exports contain large volumes of PHI; protect backend service keys strongly
+        - Monitor export frequency and destinations
+        - Secure storage of exported files
+      resources:
+        - Bulk Data Access Implementation Guide
+    sources: [hl7-bulk-data]
+    related:
+      - standard:hl7-fhir
+      - technology:fhir-apis
+      - threat:data-exfiltration
+      - "PROTECTED_BY control:logging-monitoring"
+    last_verified: 2026-12-20
+
+  - slug: uscdi
+    name: United States Core Data for Interoperability (USCDI)
+    category: Data set
+    steward: astp-onc
+    summary: USCDI is the standardised set of health data classes and elements, such as allergies, medications, laboratory results and clinical notes, that certified health IT must be able to exchange.
+    details:
+      what_it_is: A versioned data set published by ASTP/ONC, organised into data classes and elements with applicable vocabulary standards, expanded annually through public input.
+      used_for:
+        - Defining the minimum data for patient access and exchange
+        - Setting US Core FHIR profile scope
+        - Information blocking definitions of electronic health information (historically)
+      where_it_appears:
+        - ONC Health IT Certification Program
+        - CMS interoperability rules
+        - TEFCA exchange
+      version_notes: Under the HTI-1 final rule, USCDI v3 became the baseline for certification from January 1, 2026. ASTP/ONC publishes newer versions (v4 and later) that can be adopted through the Standards Version Advancement Process or future rulemaking.
+      regulatory_references: [onc-hti-1, cures-act-information-blocking, cms-interoperability-patient-access-rule]
+      security_considerations:
+        - Expanded data classes, including sensitive elements such as sexual orientation and gender identity and social determinants, require careful access control and consent handling
+      resources:
+        - HealthIT.gov USCDI pages (Interoperability Standards Platform)
+    sources: [healthit-uscdi, healthit-isp]
+    related:
+      - standard:hl7-fhir
+      - standard:loinc
+      - standard:snomed-ct
+      - "GUIDED_BY regulation:onc-hti-1"
+      - org:astp-onc
+    last_verified: 2026-12-20
+
+  - slug: direct-secure-messaging
+    name: Direct secure messaging
+    category: Exchange standard
+    steward: null
+    summary: Direct is a standard for sending health information securely, similar to encrypted email, between known participants such as a hospital and a referring physician.
+    details:
+      what_it_is: A push-based exchange protocol using S/MIME encryption and X.509 certificates over SMTP, with trust managed by Health Information Service Providers (HISPs) and trust frameworks. It began as an ONC-sponsored project and is now governed through DirectTrust.
+      used_for:
+        - Transitions of care summaries
+        - Referrals and consult reports
+        - Some public health and payer communications
+      where_it_appears:
+        - Certified EHR transitions-of-care criteria
+        - HISP services
+      version_notes: The Direct Applicability Statement for Secure Health Transport is the core specification; check DirectTrust for the current version.
+      regulatory_references: [onc-hti-1, cures-act-information-blocking]
+      security_considerations:
+        - Certificate management and trust bundles determine who can send to whom
+        - Direct addresses can be targeted for phishing-like misuse; validate senders
+      resources:
+        - DirectTrust
+        - ONC Interoperability Standards Platform
+    sources: [healthit-isp, healthit-gov]
+    related:
+      - technology:health-information-exchange
+      - standard:hl7-cda
+      - journey:referral-information-exchange
+      - "PROTECTED_BY control:encryption"
+    last_verified: 2026-12-20
+
+  - slug: npi
+    name: National Provider Identifier (NPI)
+    category: Identifier
+    steward: cms
+    summary: The NPI is a unique 10-digit identification number for health care providers in the United States, required in HIPAA standard transactions.
+    details:
+      what_it_is: An identifier with no embedded intelligence about the provider, issued through CMS's National Plan and Provider Enumeration System (NPPES) to individuals (Type 1) and organisations (Type 2).
+      used_for:
+        - Identifying billing, rendering and referring providers on claims
+        - Provider enrolment and credentialing
+        - Provider directories and e-prescribing
+      where_it_appears:
+        - X12 and NCPDP transactions
+        - NPPES public registry
+        - Medicare enrolment (PECOS)
+      version_notes: Required in HIPAA standard transactions since 2007 (2008 for small health plans).
+      regulatory_references: [hipaa-transactions-code-sets]
+      security_considerations:
+        - NPIs are public; they should never be used as authenticators
+        - Fraudulent changes to NPPES or enrolment records can redirect payments
+      resources:
+        - NPPES
+        - CMS Administrative Simplification pages
+    sources: [cms-nppes, cms-admin-simplification-medicare]
+    related:
+      - journey:provider-credentialing-enrollment
+      - journey:medicare-enrollment
+      - standard:x12-transactions
+      - org:cms
+    last_verified: 2026-12-20

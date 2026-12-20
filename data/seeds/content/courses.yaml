@@ -1,0 +1,1391 @@
+# Learning Academy courses for the Healthcare and Public Health Intelligence Atlas (Sector 12).
+# Teaching text is written for this platform. No statistics are quoted: courses point learners to the
+# live statistical modules (Economics, Statistics, Insurance) for current figures with their sources.
+table: learning_courses
+sources:
+  - {slug: hscc, name: Health Sector Coordinating Council, publisher: Health Sector Coordinating Council, url: "https://healthsectorcouncil.org/", license: Public web pages, access_method: manual}
+  - {slug: cms-pps, name: Prospective Payment Systems - General Information, publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/medicare/payment/prospective-payment-systems", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: medicare-gov-home, name: Medicare.gov, publisher: Centers for Medicare & Medicaid Services, url: "https://www.medicare.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: medicaid-gov, name: Medicaid.gov, publisher: Centers for Medicare & Medicaid Services, url: "https://www.medicaid.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: healthcare-gov, name: HealthCare.gov, publisher: Centers for Medicare & Medicaid Services, url: "https://www.healthcare.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-promoting-interoperability, name: Promoting Interoperability Programs, publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/medicare/regulations-guidance/promoting-interoperability-programs", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-emergency-preparedness, name: "Emergency Preparedness Rule (Quality, Safety and Oversight)", publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-emergency-preparedness", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-public-health-gateway, name: Public Health Infrastructure Center (Public Health Gateway), publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/public-health-gateway/php/about/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-nchs, name: National Center for Health Statistics, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/nchs/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-nndss-home, name: National Notifiable Diseases Surveillance System, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/nndss/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nlm-umls, name: Unified Medical Language System, publisher: National Library of Medicine, url: "https://www.nlm.nih.gov/research/umls/index.html", license: "U.S. Government web pages; UMLS content under licence", access_method: manual}
+  - {slug: sssom-spec, name: "SSSOM: Simple Standard for Sharing Ontological Mappings", publisher: Mapping Commons, url: "https://mapping-commons.github.io/sssom/", license: CC BY 4.0, access_method: manual}
+  - {slug: nist-sp-800-66r2-pub, name: "NIST SP 800-66 Rev. 2: Implementing the HIPAA Security Rule - A Cybersecurity Resource Guide", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/66/r2/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-drug-shortages, name: Drug Shortages, publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/drugs/drug-safety-and-availability/drug-shortages", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-device-supply-chain, name: Medical Device Supply Chain and Shortages, publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/medical-devices/medical-device-safety/medical-device-supply-chain-and-shortages", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-device-sterilization, name: Sterilization for Medical Devices, publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/medical-devices/general-hospital-devices-and-supplies/sterilization-medical-devices", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-ethylene-oxide, name: Ethylene Oxide (hazardous air pollutants), publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/hazardous-air-pollutants-ethylene-oxide", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-dscsa, name: Drug Supply Chain Security Act (DSCSA), publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/drugs/drug-supply-chain-integrity/drug-supply-chain-security-act-dscsa", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-blood-products, name: Blood and Blood Products, publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/vaccines-blood-biologics/blood-blood-products", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ======================================================================= FOUNDATIONS
+  - slug: hph-sector-foundations
+    name: The Healthcare and Public Health Sector
+    category: Foundations
+    level: beginner
+    summary: What the Healthcare and Public Health (HPH) Sector is, how it is organised into subsectors, who coordinates it, and why it depends on almost every other critical infrastructure sector.
+    details:
+      objectives:
+        - Describe the HPH Sector and its place among the 16 U.S. critical infrastructure sectors
+        - Name the HPH subsectors and give examples of the organisations in each
+        - Explain the roles of HHS as Sector Risk Management Agency and of public-private coordinating councils
+        - Explain why resilience in healthcare is measured ultimately in patient outcomes
+      further_reading: [CISA Healthcare and Public Health Sector page, ASPR Critical Infrastructure Protection program, Health Sector Coordinating Council publications, National Security Memorandum on Critical Infrastructure Security and Resilience (NSM-22)]
+    sources: [cisa-hph-sector, cisa-sectors, aspr-cip, hscc]
+    related: ["sector:healthcare-and-public-health", "org:hhs", "org:aspr", "org:cisa", "category:direct-patient-care", "category:public-health"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: what-is-the-hph-sector
+        title: What is the HPH Sector?
+        body:
+          - "The Healthcare and Public Health Sector is one of the 16 critical infrastructure sectors recognised in U.S. national policy. It protects the health of the population by delivering medical care, preventing and responding to disease, and supplying the drugs, devices, information and services that care depends on. In this Atlas it is Sector 12."
+          - "The sector is unusually broad. It includes large hospital systems and single-clinician offices, public health departments, laboratories and blood banks, manufacturers of pharmaceuticals and medical devices, health plans, health information technology companies and the services that manage the dead after mass-fatality events. Most of it is privately owned, but federal, state, local, tribal and territorial governments operate important parts."
+          - "Healthcare differs from many sectors because its core product is a human service delivered around the clock. A power plant can sometimes shut down safely; an intensive care unit cannot. That is why disruptions in this sector are measured in delayed treatment, diverted ambulances and patient harm as well as in money."
+        key_terms:
+          - {term: Critical infrastructure sector, definition: "One of 16 groupings of systems and assets whose disruption would have a debilitating effect on national security, the economy, public health or safety."}
+          - {term: HPH Sector, definition: "The Healthcare and Public Health critical infrastructure sector, covering care delivery, public health, health plans, health IT, medical materials and related services."}
+          - {term: Owner and operator, definition: "The organisation responsible for running an infrastructure asset day to day, such as a hospital system or a laboratory."}
+        see_also: [/overview, /ecosystem]
+      - slug: subsectors-and-partners
+        title: Subsectors and coordination
+        body:
+          - "Sector planning groups the HPH Sector into subsectors: direct patient care; health information technology; health plans and payers; mass fatality management services; medical materials; laboratories, blood and pharmaceuticals; and public health. The Atlas ecosystem module uses these subsectors as its top-level categories and adds supporting groups such as research, workforce education, distribution and emergency medical services."
+          - "The Department of Health and Human Services (HHS) is the Sector Risk Management Agency for the sector, with the Administration for Strategic Preparedness and Response (ASPR) leading day-to-day coordination. CISA is the national coordinator for critical infrastructure and works closely with HHS on cybersecurity."
+          - "Industry and government meet through the Health Sector Coordinating Council and the Government Coordinating Council. These bodies do not run hospitals; they produce shared guidance, exercises and information-sharing arrangements. Health-ISAC provides threat information sharing among member organisations."
+        key_terms:
+          - {term: Sector Risk Management Agency, definition: "The federal agency designated to lead risk management for a sector; for HPH this is HHS."}
+          - {term: ASPR, definition: "The HHS Administration for Strategic Preparedness and Response, which leads sector coordination, preparedness programmes and the Strategic National Stockpile."}
+          - {term: Coordinating council, definition: "A forum in which industry (Sector Coordinating Council) or government bodies (Government Coordinating Council) plan together."}
+          - {term: ISAC, definition: "An Information Sharing and Analysis Center; Health-ISAC serves the health sector."}
+        see_also: [/organizations, /ecosystem, /graph]
+      - slug: interdependencies
+        title: Interdependencies with other sectors
+        body:
+          - "Healthcare depends on electricity, water, communications, information technology, transportation, chemicals, critical manufacturing, food and financial services. A hospital that loses water may have to stop sterilising instruments and running dialysis; a hospital that loses its network may have to divert ambulances."
+          - "The dependency also runs the other way. Every sector's workforce needs healthcare, and public health agencies protect communities during outbreaks and disasters. Emergency services and healthcare are tightly coupled: ambulances, emergency departments and trauma centres form one system."
+          - "The cross-sector module of this Atlas describes these relationships at a sector level, with confidence ratings and sources. It is designed to align with a future unified view of all 16 sectors."
+        key_terms:
+          - {term: Interdependency, definition: "A two-way reliance between sectors in which each needs goods or services from the other."}
+          - {term: Cascading failure, definition: "A disruption that spreads from one system or sector to others that depend on it."}
+        see_also: [/cross-sector, /resilience, /supply-chain]
+    quiz:
+      - q: Which agency is the Sector Risk Management Agency for the Healthcare and Public Health Sector?
+        options: [The Department of Health and Human Services, The Department of Energy, The Department of Transportation, The Federal Communications Commission]
+        answer: 0
+        explain: HHS is the Sector Risk Management Agency, with ASPR leading coordination.
+      - q: Which of these is one of the HPH subsectors?
+        options: [Nuclear reactors, Mass fatality management services, Pipeline transportation, Commercial aviation]
+        answer: 1
+        explain: Mass fatality management services is one of the HPH subsectors, alongside direct patient care, public health and others.
+      - q: Why are disruptions in healthcare especially serious?
+        options: [Healthcare uses no technology, Hospitals can always shut down safely, Care is a continuous human service and delays can harm patients, Healthcare has no dependencies on other sectors]
+        answer: 2
+        explain: Care cannot simply pause, so disruption translates into delayed treatment and potential harm.
+      - q: What is the main purpose of the Health Sector Coordinating Council?
+        options: [To license physicians, To pay Medicare claims, To operate hospitals, To bring industry together to plan and share guidance with government]
+        answer: 3
+        explain: Coordinating councils are planning and information-sharing forums; they do not operate facilities.
+
+  - slug: us-healthcare-system-101
+    name: The U.S. healthcare system 101
+    category: Foundations
+    level: beginner
+    summary: A plain-language tour of how care is delivered, paid for and overseen in the United States, from physician offices and hospitals to Medicare, Medicaid and private insurance.
+    details:
+      objectives:
+        - Describe the main settings of care and how patients move between them
+        - Explain the main ways care is paid for in the United States
+        - Identify the main federal agencies that oversee healthcare and what each does
+        - Recognise the professions that make up the healthcare workforce
+      further_reading: [Medicare.gov, Medicaid.gov, HealthCare.gov, CMS National Health Expenditure Accounts]
+    sources: [cms-home, medicare-gov-home, medicaid-gov, healthcare-gov, cms-nhe]
+    related: ["segment:hospitals-health-systems", "segment:outpatient-ambulatory", "segment:health-insurance", "payer:medicare", "payer:medicaid", "org:cms", "org:fda", "org:cdc"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: where-care-happens
+        title: Where care happens
+        body:
+          - "Most care happens outside hospitals, in physician offices, clinics, federally qualified health centers, urgent care centres, ambulatory surgery centres, pharmacies and, increasingly, patients' homes and video visits. Hospitals provide emergency, inpatient and complex outpatient care, and many are organised into multi-hospital health systems."
+          - "After a hospital stay, patients may go to post-acute settings such as skilled nursing facilities, inpatient rehabilitation facilities, long-term care hospitals, home health agencies or hospice. Each setting has its own Medicare payment system and Conditions of Participation."
+          - "Rural communities depend on critical access hospitals, rural health clinics and, since 2023, rural emergency hospitals, which provide emergency and outpatient services without inpatient beds."
+        key_terms:
+          - {term: Ambulatory care, definition: "Care provided without an overnight hospital admission, such as office visits and outpatient surgery."}
+          - {term: Post-acute care, definition: "Recovery and rehabilitation care after a hospital stay, in facilities or at home."}
+          - {term: Critical access hospital, definition: "A small, mostly rural hospital designated by Medicare that receives cost-based payment to keep essential services available."}
+        see_also: [/hospitals, /outpatient, /post-acute, /facilities]
+      - slug: who-pays
+        title: Who pays for care
+        body:
+          - "Americans obtain coverage from several sources. Employer-sponsored insurance covers many working-age people and their families. Medicare covers people aged 65 and older and some younger people with disabilities or end-stage renal disease. Medicaid and the Children's Health Insurance Program cover many people with low incomes, children, pregnant people and people with disabilities. Individuals can also buy coverage through the Affordable Care Act marketplaces."
+          - "Other public programmes serve specific groups: TRICARE for military families, the Veterans Health Administration for eligible veterans and the Indian Health Service for American Indian and Alaska Native people. Patients also pay directly through deductibles, copayments, coinsurance and uninsured care."
+          - "The National Health Expenditure Accounts, produced by the CMS Office of the Actuary, measure spending by payer and by type of service. See the Economics module for the latest CMS figures rather than relying on numbers quoted in course text, which go out of date."
+        key_terms:
+          - {term: Payer, definition: "An organisation or programme that pays for care, such as a health plan or Medicare."}
+          - {term: Out-of-pocket spending, definition: "Money patients pay directly, including deductibles, copayments, coinsurance and uncovered services."}
+          - {term: National Health Expenditure Accounts, definition: "The official estimates of total U.S. health spending, produced by CMS."}
+        see_also: [/insurance, /economy, /statistics]
+      - slug: who-oversees
+        title: Who oversees healthcare
+        body:
+          - "HHS houses the main federal health agencies. CMS runs Medicare and works with states on Medicaid and CHIP. FDA regulates drugs, biologics and medical devices. CDC leads national public health. HRSA supports health centres and the workforce, AHRQ funds quality and safety research, NIH funds biomedical research, and the HHS Office for Civil Rights enforces HIPAA privacy and security rules."
+          - "States license health professionals and facilities, regulate insurance sold in the state, run Medicaid and carry out most public health work through state and local health departments. Accrediting bodies such as The Joint Commission survey hospitals, and accreditation can be used to show compliance with Medicare Conditions of Participation."
+          - "Professional organisations, standards bodies and quality organisations also shape practice. This layered oversight is one reason that regulatory intelligence is a major theme of the Atlas."
+        key_terms:
+          - {term: Conditions of Participation, definition: "Health and safety standards that providers must meet to take part in Medicare and Medicaid."}
+          - {term: Accreditation, definition: "Independent evaluation of an organisation against published standards."}
+          - {term: Licensure, definition: "State permission for a professional or facility to practise or operate."}
+        see_also: [/regulations, /organizations, /workforce]
+    quiz:
+      - q: Which programme mainly covers people aged 65 and older?
+        options: [Medicaid, Medicare, TRICARE, CHIP]
+        answer: 1
+        explain: Medicare covers people 65 and older and some younger people with disabilities or end-stage renal disease.
+      - q: Which agency regulates medical devices?
+        options: [CDC, HRSA, FDA, AHRQ]
+        answer: 2
+        explain: The Food and Drug Administration regulates drugs, biologics and medical devices.
+      - q: Where should a learner look for current national health spending figures?
+        options: ["Course text", "The Economics module, which uses the latest CMS National Health Expenditure data", "Social media", "Any news article"]
+        answer: 1
+        explain: The Economics module pulls the latest CMS figures with sources; course text deliberately avoids quoting numbers.
+      - q: Which type of facility provides emergency and outpatient care without inpatient beds?
+        options: [Rural emergency hospital, Long-term care hospital, Skilled nursing facility, Inpatient rehabilitation facility]
+        answer: 0
+        explain: Rural emergency hospitals, a Medicare provider type since 2023, provide emergency and outpatient services but no inpatient care.
+      - q: Who enforces the HIPAA Privacy and Security Rules?
+        options: [The Federal Aviation Administration, State insurance commissioners, The HHS Office for Civil Rights, The Joint Commission]
+        answer: 2
+        explain: The HHS Office for Civil Rights enforces the HIPAA Privacy, Security and Breach Notification Rules.
+
+  # ======================================================================= HEALTH SYSTEMS
+  - slug: hospital-operations
+    name: How hospitals work
+    category: Health systems
+    level: intermediate
+    summary: How a hospital is governed, organised and run, from the board and medical staff to patient flow, clinical support services, facilities and the technology that ties them together.
+    details:
+      objectives:
+        - Describe hospital governance and the role of the organised medical staff
+        - Trace patient flow from arrival to discharge and identify common bottlenecks
+        - Explain the clinical support and facility services a hospital cannot operate without
+        - Relate hospital operations to Conditions of Participation and accreditation
+      further_reading: [42 CFR Part 482 Conditions of Participation for Hospitals, CMS Prospective Payment Systems, ASPR TRACIE hospital resources, AHRQ Patient Safety Network]
+    sources: [cms-home, cms-pps, aspr-tracie, ecfr]
+    related: ["segment:hospitals-health-systems", "facility:general-acute-care-hospital", "facility:critical-access-hospital", "REGULATED_BY regulation:cms-conditions-of-participation", "journey:hospital-admission-discharge", "org:joint-commission", "org:aha"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: governance-and-medical-staff
+        title: Governance and the medical staff
+        body:
+          - "A hospital is governed by a board that is legally responsible for the quality and safety of care, financial stewardship and compliance. Day-to-day management is delegated to executives such as the chief executive, chief nursing officer, chief medical officer, chief financial officer and chief information officer."
+          - "Physicians and other licensed practitioners who treat patients are organised into a medical staff with its own bylaws. The medical staff credentials practitioners, recommends clinical privileges and oversees the quality of professional care. The Medicare Conditions of Participation require this structure and make the governing body accountable for it."
+          - "Hospitals may be independent, part of a multi-hospital system, government-owned, non-profit or for-profit, and academic or community-based. These differences affect capital, purchasing power, shared technology and how quickly a system can move staff and supplies during a crisis."
+        key_terms:
+          - {term: Governing body, definition: "The board legally responsible for the conduct of the hospital."}
+          - {term: Medical staff bylaws, definition: "Rules adopted by the medical staff and approved by the board that govern credentialing, privileging and peer review."}
+          - {term: Clinical privileges, definition: "Permission granted to a practitioner to perform specific services in a specific hospital."}
+        see_also: [/hospitals, /organizations]
+      - slug: patient-flow
+        title: Patient flow and capacity
+        body:
+          - "Patients arrive through the emergency department, direct admission, transfer from another hospital or scheduled procedures. Bed management, staffing, operating room schedules, imaging and laboratory turnaround, and discharge timing all determine whether patients move smoothly or board in hallways."
+          - "Capacity is usually limited by staff and by the ability to discharge patients to the next setting, not only by physical beds. Delays in post-acute placement ripple back to the emergency department."
+          - "Command centres, real-time location systems and predictive tools are increasingly used to see capacity across a system. All of them depend on accurate ADT data from the EHR, which is why EHR downtime has an immediate operational impact."
+        key_terms:
+          - {term: Boarding, definition: "Holding admitted patients in the emergency department because no inpatient bed is available."}
+          - {term: ADT, definition: "Admission, discharge and transfer events that track where each patient is."}
+          - {term: Diversion, definition: "Asking ambulances to take patients to other hospitals because of capacity or system problems."}
+        see_also: [/journeys, /hospitals, /emergency]
+      - slug: support-services-and-facilities
+        title: Clinical support services and facilities
+        body:
+          - "Behind direct care are pharmacy, laboratory, imaging, sterile processing, blood bank, nutrition, environmental services, supply chain, clinical engineering, health information management and patient access. Each has its own information systems and regulatory requirements, such as CLIA for laboratories."
+          - "The building itself is a clinical system. Medical gases, emergency power, water, heating and air handling for isolation rooms and operating rooms, nurse call and fire safety must work continuously. Facility systems are increasingly networked and managed through building automation systems."
+          - "Medicare pays most hospitals through prospective payment systems, with fixed rates per inpatient stay grouped by diagnosis and per outpatient service grouping. Critical access hospitals are paid on a reasonable cost basis. See the Economics module for current spending figures."
+        key_terms:
+          - {term: Sterile processing, definition: "The department that cleans, inspects and sterilises reusable surgical instruments."}
+          - {term: Prospective payment system, definition: "A Medicare method that pays a predetermined amount based on the patient's classification rather than the hospital's costs."}
+          - {term: Clinical engineering, definition: "The team that manages, maintains and safety-tests medical equipment."}
+        see_also: [/technology, /medtech, /economy]
+    quiz:
+      - q: Who is legally responsible for the quality and safety of care in a hospital?
+        options: [The governing body, The EHR vendor, The state Medicaid agency, The local fire department]
+        answer: 0
+        explain: The governing body holds legal responsibility and delegates management to executives and the medical staff.
+      - q: What usually limits hospital capacity most?
+        options: [Parking spaces, Staffing and the ability to discharge patients onward, The number of computers, Cafeteria hours]
+        answer: 1
+        explain: Staffed beds and discharge flow, not just physical beds, typically constrain capacity.
+      - q: How does Medicare pay most acute care hospitals for inpatient stays?
+        options: [By the hour, Through reasonable cost reimbursement only, Through a prospective payment system with fixed rates by diagnosis grouping, It does not pay hospitals]
+        answer: 2
+        explain: Most hospitals are paid prospectively; critical access hospitals are a cost-based exception.
+      - q: Which federal programme sets quality standards for clinical laboratories?
+        options: [EMTALA, HITECH, TEFCA, CLIA]
+        answer: 3
+        explain: The Clinical Laboratory Improvement Amendments (CLIA) set standards for laboratory testing.
+
+  - slug: health-economics-nhe
+    name: Health economics and the National Health Expenditure Accounts
+    category: Health systems
+    level: intermediate
+    summary: How economists measure health spending, how to read the National Health Expenditure Accounts by payer and service, and why price, use and policy drive spending trends.
+    details:
+      objectives:
+        - Explain what the National Health Expenditure Accounts measure and how they are organised
+        - Distinguish spending by source of funds from spending by type of service
+        - Describe the main drivers of health spending growth
+        - Read health economics charts critically, including nominal versus real values
+      further_reading: [CMS National Health Expenditure Data, CMS NHE Projections, BLS Consumer Price Index medical care components, Census County Business Patterns for health care industries]
+    sources: [cms-nhe, bls-api, census-cbp, applied-insight-editorial]
+    related: ["org:cms", "payer:medicare", "payer:medicaid", "payer:employer-sponsored-insurance", "payer:out-of-pocket", "segment:health-insurance", "course:health-insurance-coverage"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: what-nhe-measures
+        title: What the NHE Accounts measure
+        body:
+          - "The National Health Expenditure Accounts (NHEA) are the official estimates of total health care spending in the United States, produced annually by the CMS Office of the Actuary. They cover spending on personal health care, government administration, the net cost of health insurance, public health activity, and investment in research, structures and equipment."
+          - "Spending can be viewed in two main ways. By source of funds, the accounts show how much comes from private health insurance, Medicare, Medicaid, other public programmes, out-of-pocket payments and other third-party payers. By type of service, they show hospital care, physician and clinical services, prescription drugs, nursing care facilities, home health care and other categories."
+          - "The Atlas Economics module loads the published NHE tables with their release year and source. Always check the release year: estimates are revised, and the most recent year is usually preliminary in projections."
+        key_terms:
+          - {term: Source of funds, definition: "Who pays for health spending, such as private insurance, Medicare, Medicaid or households."}
+          - {term: Type of service, definition: "What the money is spent on, such as hospital care, physician services or prescription drugs."}
+          - {term: Office of the Actuary, definition: "The CMS office that produces the NHE Accounts and long-range projections."}
+        see_also: [/economy, /statistics, /data]
+      - slug: drivers-of-spending
+        title: What drives spending
+        body:
+          - "Spending equals price multiplied by quantity. Growth comes from higher prices for services and drugs, more use of services, changes in the mix toward more intensive care, population growth and ageing. Economists separate these effects to understand trends."
+          - "Policy matters. Coverage expansions increase the number of people with insurance, payment rules change what providers are paid, and new technologies can raise or lower costs. Economy-wide inflation and wage growth also feed into health prices because healthcare is labour-intensive."
+          - "Health spending is also a jobs story. Health care and social assistance is one of the largest employment sectors, measured by BLS and the Census Bureau. The Workforce module shows current figures."
+        key_terms:
+          - {term: Price effect, definition: "The part of spending growth caused by higher prices per unit of service."}
+          - {term: Utilisation, definition: "How much care people use, such as visits, admissions or prescriptions."}
+          - {term: Intensity, definition: "The amount and complexity of resources used per unit of care."}
+        see_also: [/economy, /workforce, /insurance]
+      - slug: reading-charts-critically
+        title: Reading economic charts critically
+        body:
+          - "Nominal dollars are not adjusted for inflation; real dollars are. Long time series should be read in real terms or as a share of gross domestic product. Per-capita figures adjust for population growth."
+          - "Check the definitions. Hospital spending in the NHEA includes outpatient services billed by hospitals, which can differ from survey-based measures. Different sources measure different things and should not be added together casually."
+          - "Finally, check the release and revision dates. The Atlas shows each observation with its source, release and date retrieved so that learners can trace every number back to the publisher."
+        key_terms:
+          - {term: Nominal value, definition: "A value in current dollars, not adjusted for inflation."}
+          - {term: Real value, definition: "A value adjusted for inflation to a common base year."}
+          - {term: Per capita, definition: "Divided by the number of people in the population."}
+        see_also: [/economy, /data, /reports]
+    quiz:
+      - q: Who produces the National Health Expenditure Accounts?
+        options: [The Bureau of Labor Statistics, The CMS Office of the Actuary, The Federal Reserve, The World Health Organization]
+        answer: 1
+        explain: The CMS Office of the Actuary produces the NHEA every year.
+      - q: Viewing spending by Medicare, Medicaid, private insurance and out-of-pocket is a view by...
+        options: [Type of service, Geography, Source of funds, Diagnosis]
+        answer: 2
+        explain: These categories describe who pays, which is the source-of-funds view.
+      - q: What does a real-dollar series adjust for?
+        options: [Inflation, Population, Exchange rates, Seasonality only]
+        answer: 0
+        explain: Real values remove the effect of inflation so that years can be compared.
+      - q: Spending growth can be broken into which components?
+        options: ["Weather and holidays", "Only population growth", "Only new technology", "Price, utilisation, intensity and population"]
+        answer: 3
+        explain: Economists separate price, quantity, mix or intensity and demographic effects.
+
+  - slug: health-insurance-coverage
+    name: Health insurance and coverage programmes
+    category: Health systems
+    level: beginner
+    summary: How Medicare, Medicaid, CHIP, employer coverage, marketplace plans and other programmes work, who they cover, how they are financed and how they exchange data with providers.
+    details:
+      objectives:
+        - Describe the major U.S. coverage programmes and who they serve
+        - Explain the parts of Medicare and the federal-state structure of Medicaid
+        - Explain common cost-sharing terms
+        - Identify the standard transactions that connect payers and providers
+      further_reading: [Medicare.gov, Medicaid.gov, HealthCare.gov, CMS HIPAA Administrative Simplification]
+    sources: [medicare-gov-home, medicaid-gov, healthcare-gov, cms-home]
+    related: ["segment:health-insurance", "category:health-plans-payers", "payer:medicare", "payer:medicare-advantage", "payer:medicare-part-d", "payer:medicaid", "payer:chip", "payer:aca-marketplace", "payer:employer-sponsored-insurance", "REGULATED_BY regulation:affordable-care-act"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: public-programmes
+        title: Medicare, Medicaid and CHIP
+        body:
+          - "Medicare is a federal programme with several parts. Part A covers inpatient hospital, skilled nursing, hospice and some home health care. Part B covers physician services, outpatient care and durable medical equipment. Part C, Medicare Advantage, lets beneficiaries receive their benefits through private plans approved by Medicare. Part D covers outpatient prescription drugs through private plans."
+          - "Medicaid is jointly funded by the federal government and the states and administered by each state within federal rules, so eligibility and benefits vary from state to state. Many states deliver Medicaid through managed care organisations. The Children's Health Insurance Program covers uninsured children in families with incomes too high for Medicaid in their state."
+          - "Federal programmes also serve military families (TRICARE), eligible veterans (the Veterans Health Administration) and American Indian and Alaska Native people (the Indian Health Service)."
+        key_terms:
+          - {term: Medicare Advantage, definition: "Medicare Part C; private plans that provide Medicare benefits under contract with CMS."}
+          - {term: Managed care, definition: "A system in which a plan organises and pays for care through a network, often with care management."}
+          - {term: Dual eligible, definition: "A person enrolled in both Medicare and Medicaid."}
+        see_also: [/insurance, /economy]
+      - slug: private-coverage
+        title: Employer coverage and the marketplaces
+        body:
+          - "Many people receive coverage through an employer. Employers may buy insurance from a carrier or self-fund their plan and hire an administrator. Self-funded plans are generally governed by federal law rather than state insurance law."
+          - "The Affordable Care Act created health insurance marketplaces where individuals and families can buy plans, with income-based premium tax credits for eligible people. It also set consumer protections such as coverage of pre-existing conditions and appeal rights."
+          - "Common cost-sharing terms include the premium (the monthly price of coverage), the deductible (what the patient pays before the plan pays), copayments (fixed amounts per service) and coinsurance (a percentage of the cost). Out-of-pocket maximums cap annual cost-sharing for covered in-network care."
+        key_terms:
+          - {term: Self-funded plan, definition: "An employer plan in which the employer bears the claims risk and typically hires an administrator."}
+          - {term: Deductible, definition: "The amount a patient pays for covered services before the plan begins to pay."}
+          - {term: Coinsurance, definition: "A percentage of the allowed cost that the patient pays."}
+        see_also: [/insurance, /regulations]
+      - slug: payer-provider-data
+        title: How payers and providers exchange data
+        body:
+          - "HIPAA requires standard electronic transactions for common administrative exchanges: X12 270/271 for eligibility, 276/277 for claim status, 278 for prior authorization, 837 for claims, 835 for remittance, 834 for enrolment and 820 for premium payment. Retail pharmacy claims use the NCPDP Telecommunication Standard."
+          - "Newer CMS interoperability rules require many public-programme and marketplace payers to offer FHIR application programming interfaces for patient access, provider directories, payer-to-payer exchange, provider access and prior authorization."
+          - "Clearinghouses translate and route many of these transactions, which makes them important shared infrastructure. The journeys module walks through these exchanges step by step."
+        key_terms:
+          - {term: X12, definition: "The standards body and family of electronic data interchange formats used for HIPAA administrative transactions."}
+          - {term: Clearinghouse, definition: "An entity that processes or translates health transactions between providers and payers."}
+          - {term: Payer-to-payer exchange, definition: "Transfer of a member's data from a previous plan to a new plan, required by recent CMS rules for impacted payers."}
+        see_also: [/journeys, /interoperability, /interop]
+    quiz:
+      - q: Which part of Medicare covers outpatient prescription drugs?
+        options: [Part A, Part B, Part C, Part D]
+        answer: 3
+        explain: Part D provides outpatient prescription drug coverage through private plans.
+      - q: How is Medicaid financed?
+        options: [Entirely by employers, Jointly by the federal government and the states, Only by patient premiums, Entirely by the federal government with no state role]
+        answer: 1
+        explain: Medicaid is a federal-state partnership administered by each state.
+      - q: Which X12 transaction is used for an electronic remittance advice?
+        options: ["835", "270", "834", "278"]
+        answer: 0
+        explain: The 835 explains payments and adjustments; 270 is eligibility, 834 enrolment and 278 prior authorization.
+      - q: What is a deductible?
+        options: [A monthly premium, A fixed fee per visit, The amount paid before the plan starts paying, A tax credit]
+        answer: 2
+        explain: The deductible is the amount the patient pays for covered services before plan payment begins.
+
+  # ======================================================================= PUBLIC HEALTH
+  - slug: public-health-foundations
+    name: Public health foundations
+    category: Public health
+    level: beginner
+    summary: What public health does, how the governmental public health system is organised, and how surveillance, laboratories, immunisation and prevention programmes protect communities.
+    details:
+      objectives:
+        - Distinguish public health from clinical care
+        - Describe the core functions and the 10 Essential Public Health Services
+        - Explain how disease surveillance and notifiable disease reporting work
+        - Describe the roles of federal, state, local, tribal and territorial agencies
+      further_reading: [CDC Public Health Infrastructure Center, 10 Essential Public Health Services, National Notifiable Diseases Surveillance System, NACCHO and ASTHO resources]
+    sources: [cdc-home, cdc-public-health-gateway, cdc-nndss-home]
+    related: ["segment:public-health-system", "category:public-health", "facility:public-health-department", "program:nndss", "program:immunization-programs", "program:syndromic-surveillance", "program:laboratory-response-network", "org:cdc", "org:naccho", "org:astho", "org:cste"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: what-public-health-does
+        title: What public health does
+        body:
+          - "Clinical care treats individual patients. Public health protects and improves the health of whole populations through prevention, surveillance, policy and community action. Clean water, vaccination, food safety, tobacco control and outbreak investigation are classic public health achievements."
+          - "Public health practice is often described through three core functions: assessment (monitoring health and investigating problems), policy development, and assurance (making sure services and conditions for health exist). These are expanded into the 10 Essential Public Health Services framework, revised in 2020 with equity at its centre."
+          - "Most public health authority in the United States rests with states, which delegate work to local health departments in different ways. Tribal nations operate their own public health programmes, and federal agencies such as CDC provide funding, guidance, laboratory capacity and national data."
+        key_terms:
+          - {term: Population health, definition: "The health outcomes of a group of people and their distribution within the group."}
+          - {term: Essential Public Health Services, definition: "A framework of ten services that describe what public health systems should do for every community."}
+          - {term: Health department, definition: "A governmental public health agency at the state, local, tribal or territorial level."}
+        see_also: [/public-health, /organizations]
+      - slug: surveillance
+        title: Surveillance and reporting
+        body:
+          - "Surveillance is the ongoing collection, analysis and use of health data for action. State laws require clinicians and laboratories to report certain conditions to health departments. Increasingly, reports arrive automatically through electronic laboratory reporting and electronic case reporting."
+          - "The list of nationally notifiable conditions is maintained by the Council of State and Territorial Epidemiologists in collaboration with CDC. States voluntarily send case notifications to CDC through the National Notifiable Diseases Surveillance System. Syndromic surveillance uses emergency department visit data to detect unusual patterns quickly, and wastewater surveillance tracks pathogens at the community level."
+          - "Surveys complement case reports. The Behavioral Risk Factor Surveillance System measures health behaviours and chronic conditions among adults by state, and the National Center for Health Statistics runs national surveys and vital statistics. The Statistics and Conditions modules use some of these sources."
+        key_terms:
+          - {term: Notifiable condition, definition: "A disease or condition that must be reported to public health authorities."}
+          - {term: Syndromic surveillance, definition: "Monitoring of symptoms and visit patterns, often from emergency departments, to detect outbreaks early."}
+          - {term: Case definition, definition: "Standard criteria used to decide whether a person counts as a case for surveillance."}
+        see_also: [/public-health, /conditions, /statistics, /journeys]
+      - slug: preparedness-and-labs
+        title: Laboratories, immunisation and preparedness
+        body:
+          - "Public health laboratories test for outbreaks, newborn screening conditions, environmental hazards and threats such as biological agents. The Laboratory Response Network links laboratories that can respond to biological and chemical threats."
+          - "Immunisation programmes purchase and distribute vaccines, run immunisation information systems that record doses, and monitor coverage. Chronic disease, maternal and child health, injury, overdose and environmental health programmes address the leading causes of illness and death."
+          - "Preparedness programmes plan for pandemics, disasters and mass casualty events. ASPR's Hospital Preparedness Program funds healthcare coalitions, and the Strategic National Stockpile holds medical countermeasures for emergencies."
+        key_terms:
+          - {term: Immunization information system, definition: "A confidential, population-based database that records vaccine doses."}
+          - {term: Laboratory Response Network, definition: "A network of laboratories able to respond to biological and chemical threats and other public health emergencies."}
+          - {term: Medical countermeasure, definition: "A drug, vaccine, device or supply used to diagnose, prevent or treat illness in an emergency."}
+        see_also: [/public-health, /emergency]
+    quiz:
+      - q: Which statement best distinguishes public health from clinical care?
+        options: [Public health only treats emergencies, Public health focuses on populations rather than individual patients, Public health is run only by private companies, Public health does not use data]
+        answer: 1
+        explain: Public health works at the population level through prevention, surveillance and policy.
+      - q: Who maintains the list of nationally notifiable conditions with CDC?
+        options: [The Joint Commission, The Council of State and Territorial Epidemiologists, The FDA, Health-ISAC]
+        answer: 1
+        explain: CSTE maintains the list in collaboration with CDC.
+      - q: Where does most legal public health authority in the U.S. rest?
+        options: [With hospitals, With insurers, With the states, With the World Health Organization]
+        answer: 2
+        explain: States hold most public health authority and delegate work to local health departments in different ways.
+      - q: What is syndromic surveillance?
+        options: [Monitoring symptoms and visit patterns to detect outbreaks early, A billing method, A type of vaccine, A clinical trial design]
+        answer: 0
+        explain: Syndromic surveillance uses near-real-time visit data to spot unusual patterns.
+      - q: Which of these is one of the three core public health functions?
+        options: [Billing, Assurance, Marketing, Litigation]
+        answer: 1
+        explain: The three core functions are assessment, policy development and assurance.
+
+  - slug: disease-ontologies-mondo
+    name: Disease classifications, ontologies and MONDO
+    category: Data
+    level: advanced
+    summary: Why healthcare uses both classifications such as ICD-10-CM and ontologies such as MONDO, how mappings between them are made and reviewed, and how this Atlas connects read-only to the Disease Intelligence Graph.
+    details:
+      objectives:
+        - Distinguish a classification, a terminology and an ontology
+        - Explain how MONDO integrates disease concepts from many sources
+        - Describe how mappings are represented with SSSOM and why human review matters
+        - Explain the Atlas's read-only integration with the Disease Intelligence Graph
+      further_reading: [Mondo Disease Ontology, EMBL-EBI Ontology Lookup Service, SSSOM specification, WHO International Classification of Diseases, NLM Unified Medical Language System]
+    sources: [mondo, ebi-ols, sssom-spec, who-icd, nlm-umls, disease-intelligence-graph]
+    related: ["standard:icd-10-cm", "standard:snomed-ct", "org:who", "org:nlm", "condition:diabetes-mellitus", "condition:asthma", "course:healthcare-data-statistics"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: classifications-vs-ontologies
+        title: Classifications, terminologies and ontologies
+        body:
+          - "A classification groups conditions into mutually exclusive categories for counting and payment. ICD-10-CM, the U.S. clinical modification of the WHO International Classification of Diseases, is used for diagnosis coding on claims and in statistics. Each code sits in exactly one place in a hierarchy, and there are residual categories such as 'other' and 'unspecified'."
+          - "A clinical terminology such as SNOMED CT provides detailed concepts for recording care, with many relationships between concepts. An ontology goes further by defining concepts with logical axioms so that computers can reason about them, for example inferring that a specific type of diabetes is a kind of diabetes mellitus."
+          - "These tools serve different purposes. Classifications are good for statistics and billing; ontologies are good for integrating research data and reasoning across sources. Moving between them requires mappings, and mappings are rarely one-to-one."
+        key_terms:
+          - {term: Classification, definition: "A system of mutually exclusive categories used for counting, such as ICD-10-CM."}
+          - {term: Terminology, definition: "A structured vocabulary of concepts and terms used to record information, such as SNOMED CT."}
+          - {term: Ontology, definition: "A formal, logically defined model of concepts and their relationships that supports automated reasoning."}
+        see_also: [/conditions, /disease-intelligence, /data]
+      - slug: mondo-and-mappings
+        title: MONDO and mapping quality
+        body:
+          - "The Mondo Disease Ontology, developed through the Monarch Initiative, harmonises disease concepts from sources such as OMIM, Orphanet, the Disease Ontology and the NCI Thesaurus into one ontology with stable MONDO identifiers. It records cross-references and equivalence information so that data labelled with different source vocabularies can be connected."
+          - "Mappings can be shared in SSSOM, the Simple Standard for Sharing Ontological Mappings. Each SSSOM row records a subject, a predicate such as exact match, close match, broader match or narrower match, an object, and a justification describing how the mapping was made, for example manual curation or lexical matching."
+          - "A three-character ICD-10-CM category often covers many MONDO concepts, so the honest relationship is often 'broader' or 'close' rather than 'exact'. Automated matches must be reviewed by a person before use, obsolete MONDO terms must be detected, and the review status must travel with the mapping."
+        key_terms:
+          - {term: MONDO identifier, definition: "A stable identifier for a disease concept in the Mondo Disease Ontology."}
+          - {term: SSSOM, definition: "A tabular standard for publishing mappings between terms with predicates and provenance."}
+          - {term: Mapping justification, definition: "The recorded method by which a mapping was created, such as manual curation."}
+          - {term: Obsolete term, definition: "An ontology term that has been retired and should be replaced by its designated successor."}
+        see_also: [/disease-intelligence, /research]
+      - slug: atlas-integration
+        title: The Atlas and the Disease Intelligence Graph
+        body:
+          - "The Atlas links its condition pages to the Disease Intelligence Graph, a separate Applied Insight research project. The integration is read-only: the Atlas reads a published ICD-10 to MONDO mapping set at a pinned version and links out, but it never writes to the graph."
+          - "Only mappings that have passed review are displayed as links. Each mapping shows its predicate, its review status and the MONDO label verified through the EMBL-EBI Ontology Lookup Service, so that users can judge how closely the concepts correspond."
+          - "This design keeps the two systems independent. The Atlas remains an educational infrastructure resource, and the graph remains a research resource. It also prepares both for a future unified platform in which ontology-backed concepts connect sectors, regulations and research."
+        key_terms:
+          - {term: Read-only integration, definition: "A connection in which one system consumes another's published data without modifying it."}
+          - {term: Pinned version, definition: "A specific, fixed release of a dataset used so that results are reproducible."}
+        see_also: [/disease-intelligence, /conditions, /interop]
+    quiz:
+      - q: Which of these is a classification used for diagnosis coding on U.S. claims?
+        options: [MONDO, ICD-10-CM, SSSOM, FHIR]
+        answer: 1
+        explain: ICD-10-CM is the U.S. clinical modification of ICD used for diagnosis coding.
+      - q: What does an SSSOM predicate such as 'broader match' tell you?
+        options: [The two terms are identical, The mapping is obsolete, The object concept is broader than the subject concept, The mapping was made by a computer]
+        answer: 2
+        explain: The predicate states the semantic relationship; broader match means the object is more general.
+      - q: Why is human review of mappings important?
+        options: [Automated matches can be wrong or overstated, Review makes files smaller, It is required for billing, It changes ICD codes]
+        answer: 0
+        explain: Lexical or automated matches can misrepresent relationships, so review status must accompany each mapping.
+      - q: How does the Atlas interact with the Disease Intelligence Graph?
+        options: ["It edits graph nodes", "It copies and modifies the graph", "It replaces MONDO identifiers", "It reads a pinned, reviewed mapping set and links out without writing"]
+        answer: 3
+        explain: The integration is deliberately read-only.
+      - q: Which service is used to verify MONDO labels and obsolescence?
+        options: [The EMBL-EBI Ontology Lookup Service, The OCR breach portal, PECOS, NPPES]
+        answer: 0
+        explain: The Ontology Lookup Service (OLS4) provides current labels and obsolescence status.
+
+  # ======================================================================= DIGITAL HEALTH
+  - slug: ehr-foundations
+    name: Electronic health records
+    category: Digital health
+    level: beginner
+    summary: What an electronic health record does, the main modules and connected systems, how certification works, and why EHR availability is a patient safety issue.
+    details:
+      objectives:
+        - Describe the core functions of an EHR
+        - Name the departmental systems that connect to an EHR
+        - Explain ONC certification and its link to CMS programmes
+        - Explain the patient safety implications of EHR design and downtime
+      further_reading: [HealthIT.gov, ONC Health IT Certification Program, CMS Promoting Interoperability Programs, AHRQ Patient Safety Network on health IT safety]
+    sources: [healthit-gov, cms-promoting-interoperability, ahrq-psnet]
+    related: ["technology:ehr-systems", "technology:clinical-decision-support", "technology:patient-portals", "segment:health-information-technology", "safety:health-it-safety", "guidance:ehr-downtime-planning", "REGULATED_BY regulation:onc-hti-1", "threat:ehr-outage"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: what-an-ehr-does
+        title: What an EHR does
+        body:
+          - "An electronic health record holds a patient's clinical information and supports the work of care: documentation, orders, results review, medication management, clinical decision support, scheduling, billing and patient communication. In hospitals, the EHR is the central system that most others connect to."
+          - "Computerised provider order entry lets clinicians enter orders electronically. Clinical decision support offers alerts, order sets and reminders. Barcode medication administration checks the right patient, drug and dose at the bedside. Patient portals let people see results, message their care team and manage appointments."
+          - "EHRs connect to laboratory information systems, picture archiving and communication systems, pharmacy systems, medical devices, revenue cycle systems and health information exchanges, usually through interface engines using HL7 version 2 messages and, increasingly, FHIR APIs."
+        key_terms:
+          - {term: CPOE, definition: "Computerised provider order entry; electronic entry of clinician orders."}
+          - {term: Clinical decision support, definition: "Tools that provide clinicians with knowledge and patient-specific information at the right time."}
+          - {term: Interface engine, definition: "Software that routes and translates messages between clinical systems."}
+        see_also: [/ehr, /technology]
+      - slug: certification-and-programmes
+        title: Certification and federal programmes
+        body:
+          - "The HITECH Act of 2009 funded EHR adoption through incentive programmes. The ONC Health IT Certification Program sets criteria that certified health IT must meet, including standardised APIs, data export and security functions. CMS programmes such as Promoting Interoperability require eligible hospitals and clinicians to use certified technology."
+          - "ONC rules, including HTI-1, update certification criteria, adopt new versions of the United States Core Data for Interoperability and add transparency requirements for decision support interventions, including predictive tools."
+          - "Certification does not guarantee safe use. Configuration, training, workflow design and monitoring by each organisation determine whether the system supports or hinders care."
+        key_terms:
+          - {term: Certified health IT, definition: "Software tested and certified against ONC criteria."}
+          - {term: USCDI, definition: "United States Core Data for Interoperability; a standardised set of data classes and elements for exchange."}
+          - {term: Promoting Interoperability, definition: "CMS programme measures that encourage meaningful use of certified EHR technology."}
+        see_also: [/ehr, /regulations, /interoperability]
+      - slug: ehr-safety-and-downtime
+        title: EHR safety and downtime
+        body:
+          - "Poorly designed screens, alert fatigue, copy-and-paste documentation and wrong-patient orders can contribute to harm. Health IT safety programmes look for these hazards, report them and fix them, using resources such as the SAFER Guides."
+          - "When the EHR is unavailable, planned or unplanned, clinicians must switch to downtime procedures: paper forms, printed medication administration records, read-only backup copies of the record and manual communication of results. Long outages caused by ransomware have shown that downtime can last weeks."
+          - "Good downtime planning includes regular drills, clear triggers for switching modes, readily available paper kits, a plan for back-entering information and a decision process for diverting patients."
+        key_terms:
+          - {term: Downtime procedures, definition: "Planned manual processes used when clinical systems are unavailable."}
+          - {term: Read-only backup, definition: "A copy of key patient information available for viewing during an outage."}
+          - {term: Alert fatigue, definition: "Desensitisation to frequent alerts, leading clinicians to override important warnings."}
+        see_also: [/patient-safety, /resilience, /cyber-defense]
+    quiz:
+      - q: What does CPOE stand for?
+        options: [Central patient order exchange, Computerised provider order entry, Clinical privacy oversight entity, Certified payer operations engine]
+        answer: 1
+        explain: CPOE is computerised provider order entry.
+      - q: Which 2009 law funded EHR adoption incentives?
+        options: [EMTALA, CLIA, The HITECH Act, The No Surprises Act]
+        answer: 2
+        explain: The HITECH Act created incentive programmes for EHR adoption.
+      - q: Which of these is a common EHR-related safety hazard?
+        options: [Alert fatigue, Hand hygiene, Seasonal influenza, Water pressure]
+        answer: 0
+        explain: Excessive alerts can lead clinicians to override important warnings.
+      - q: What should a hospital do to prepare for EHR downtime?
+        options: ["Nothing, because certified EHRs never fail", "Delete backups to save space", "Rely only on the vendor", "Drill downtime procedures and keep paper kits and read-only copies ready"]
+        answer: 3
+        explain: Practised downtime procedures and read-only copies keep care going during outages.
+
+  - slug: interoperability-fhir
+    name: Interoperability, HL7 FHIR and national exchange
+    category: Digital health
+    level: intermediate
+    summary: How health information moves between organisations using HL7 v2, C-CDA, FHIR, SMART on FHIR, Bulk FHIR and national frameworks such as TEFCA, and how information blocking rules shape exchange.
+    details:
+      objectives:
+        - Compare HL7 v2, C-CDA and FHIR and explain where each is used
+        - Explain SMART on FHIR authorisation, Bulk FHIR and CDS Hooks
+        - Describe exchange networks and TEFCA
+        - Explain information blocking and its exceptions at a high level
+      further_reading: [HL7 FHIR specification, HealthIT.gov information blocking resources, TEFCA resources from ASTP/ONC, CMS Interoperability and Prior Authorization final rule]
+    sources: [hl7-fhir-spec, healthit-gov, cms-home]
+    related: ["standard:hl7-fhir", "standard:hl7-v2", "standard:hl7-cda", "standard:smart-on-fhir", "standard:bulk-fhir", "standard:cds-hooks", "standard:uscdi", "technology:fhir-apis", "technology:health-information-exchange", "REGULATED_BY regulation:tefca", "REGULATED_BY regulation:cures-act-information-blocking", "org:hl7-international"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: generations-of-standards
+        title: Generations of exchange standards
+        body:
+          - "HL7 version 2 is the workhorse of messaging inside hospitals. Pipe-delimited messages carry admissions, orders, results and charges between systems. It is flexible, which makes it widely adopted but also means each interface is often customised."
+          - "The HL7 Clinical Document Architecture, and its consolidated templates known as C-CDA, defines structured documents such as continuity of care documents, discharge summaries and referral notes. Documents are widely used for transitions of care and network exchange."
+          - "HL7 FHIR (Fast Healthcare Interoperability Resources) models health data as resources such as Patient, Observation and MedicationRequest, exchanged through web APIs. FHIR Release 4 underpins U.S. federal requirements through the US Core implementation guide."
+        key_terms:
+          - {term: HL7 v2, definition: "A long-established messaging standard used for event-driven exchange inside healthcare organisations."}
+          - {term: C-CDA, definition: "Consolidated Clinical Document Architecture; templates for structured clinical documents."}
+          - {term: FHIR resource, definition: "A modular unit of health data, such as a Patient or Observation, exchanged through FHIR APIs."}
+          - {term: Implementation guide, definition: "A set of rules that constrains a standard for a specific use, such as US Core."}
+        see_also: [/interoperability, /ehr]
+      - slug: apps-and-apis
+        title: Apps, APIs and population data
+        body:
+          - "SMART on FHIR builds on OAuth 2.0 and OpenID Connect so that apps can launch from an EHR or be used by patients with consistent authorisation. Certified EHRs must support standardised patient and population APIs."
+          - "Bulk FHIR (the FHIR Bulk Data Access specification) exports data for groups of patients for analytics, quality measurement and payer-provider exchange. CDS Hooks lets an EHR call external decision support services at specific moments in the workflow, such as when an order is signed."
+          - "Payers are adopting FHIR under CMS rules for patient access, provider directories, payer-to-payer exchange, provider access and prior authorization. HL7 Da Vinci implementation guides describe many of these payer-provider workflows."
+        key_terms:
+          - {term: SMART on FHIR, definition: "A specification for app launch and authorisation on FHIR servers using OAuth 2.0."}
+          - {term: Bulk FHIR, definition: "A specification for exporting FHIR data for many patients at once."}
+          - {term: CDS Hooks, definition: "A specification for invoking external decision support from within the EHR workflow."}
+        see_also: [/interoperability, /interop, /journeys]
+      - slug: networks-and-policy
+        title: Networks, TEFCA and information blocking
+        body:
+          - "Health information exchanges and national networks connect organisations so that records can be queried and documents sent. Direct secure messaging provides encrypted, addressable messaging between clinicians."
+          - "The Trusted Exchange Framework and Common Agreement (TEFCA), created under the 21st Century Cures Act, establishes a common set of rules for nationwide exchange among Qualified Health Information Networks. The Sequoia Project serves as the Recognized Coordinating Entity."
+          - "The Cures Act also prohibits information blocking: practices by health care providers, certified health IT developers and health information networks that are likely to interfere with access, exchange or use of electronic health information, unless an exception applies. Exceptions cover situations such as preventing harm, protecting privacy and security, and infeasibility."
+        key_terms:
+          - {term: TEFCA, definition: "A national framework and common agreement for exchange among Qualified Health Information Networks."}
+          - {term: QHIN, definition: "A Qualified Health Information Network designated to exchange under TEFCA."}
+          - {term: Information blocking, definition: "A practice likely to interfere with access, exchange or use of electronic health information, prohibited unless an exception applies."}
+        see_also: [/interoperability, /regulations]
+    quiz:
+      - q: Which standard models data as resources exchanged through web APIs?
+        options: [HL7 v2, X12 837, HL7 FHIR, DICOM]
+        answer: 2
+        explain: FHIR uses resources and RESTful APIs.
+      - q: What does SMART on FHIR primarily provide?
+        options: [Billing codes, Consistent app launch and authorisation, Image compression, Disease classification]
+        answer: 1
+        explain: SMART defines app launch and OAuth 2.0-based authorisation.
+      - q: Which organisation serves as the Recognized Coordinating Entity for TEFCA?
+        options: [The Sequoia Project, X12, NCPDP, The Joint Commission]
+        answer: 0
+        explain: The Sequoia Project is the TEFCA Recognized Coordinating Entity.
+      - q: Which specification exports FHIR data for many patients at once?
+        options: [CDS Hooks, Direct messaging, C-CDA, Bulk FHIR]
+        answer: 3
+        explain: The Bulk Data Access specification supports population-level export.
+      - q: Which law created the information blocking prohibition?
+        options: [The 21st Century Cures Act, EMTALA, The PREP Act, CLIA]
+        answer: 0
+        explain: The 21st Century Cures Act defined and prohibited information blocking.
+
+  - slug: healthcare-admin-journeys
+    name: Healthcare administrative journeys
+    category: Health systems
+    level: intermediate
+    summary: A guided tour of the administrative workflows that keep care running, from eligibility and prior authorization to enrollment, case reporting, e-prescribing and breach response.
+    details:
+      objectives:
+        - Explain why administrative processes matter for access, safety and resilience
+        - Trace the main steps and standards of several administrative journeys
+        - Identify common failure points and the controls that protect them
+        - Use the Journeys module to connect workflows with systems, regulations and threats
+      further_reading: [CMS HIPAA Administrative Simplification, CMS Interoperability and Prior Authorization final rule, CDC electronic case reporting, PECOS and NPPES help pages]
+    sources: [cms-home, cdc-home, healthit-gov, applied-insight-editorial]
+    related: ["journey:outpatient-revenue-cycle", "journey:prior-authorization", "journey:medicare-enrollment", "journey:public-health-case-reporting", "journey:e-prescribing", "journey:breach-response", "standard:x12-transactions", "standard:ncpdp-script"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: why-administration-matters
+        title: Why administration matters
+        body:
+          - "Administrative processes decide whether a patient can be seen, whether a medication is covered, whether a clinician can bill and whether public health learns about an outbreak. When they fail, care is delayed even if every clinician is available."
+          - "These processes cross organisational boundaries. A single visit may involve the practice, a clearinghouse, a health plan, a pharmacy benefit manager, a bank and a health department. Each handoff is a point where data can be wrong, delayed or stolen."
+          - "The Journeys module turns these workflows into step-by-step maps. Each step lists the actor, the systems and standards involved, the regulations that apply, the threats that could disrupt it and the controls that protect it."
+        key_terms:
+          - {term: Administrative transaction, definition: "A standard exchange such as an eligibility check, claim or remittance."}
+          - {term: Handoff, definition: "A transfer of work or information from one person, system or organisation to another."}
+        see_also: [/journeys, /graph]
+      - slug: payer-provider-journeys
+        title: Payer-provider journeys
+        body:
+          - "The outpatient revenue cycle starts with scheduling and an X12 270/271 eligibility check, continues through documentation and coding with CPT, HCPCS and ICD-10-CM, and ends with an X12 837 claim, X12 835 remittance and patient billing."
+          - "Prior authorization uses the X12 278 transaction, payer portals and fax today, and is moving toward FHIR-based APIs under CMS-0057-F, which also sets decision timeframes and requires specific denial reasons for impacted payers."
+          - "Enrollment journeys come first: a clinician needs an NPI from NPPES and an approved Medicare enrollment in PECOS, through the CMS-855 applications, before Medicare will pay."
+        key_terms:
+          - {term: Eligibility check, definition: "An X12 270 inquiry and 271 response confirming coverage and benefits."}
+          - {term: Prior authorization, definition: "A health plan's approval required before certain services are covered."}
+          - {term: PECOS, definition: "The Provider Enrollment, Chain, and Ownership System used for Medicare enrollment."}
+        see_also: [/journeys, /insurance]
+      - slug: clinical-and-compliance-journeys
+        title: Clinical, public health and compliance journeys
+        body:
+          - "E-prescribing uses NCPDP SCRIPT messages such as NewRx, RxChange and RxRenewal, with additional DEA requirements for controlled substances, and pharmacy claims use the NCPDP Telecommunication Standard."
+          - "Electronic case reporting sends an electronic initial case report from the EHR to the APHL AIMS platform, where jurisdictional rules decide reportability, and a reportability response returns to the provider."
+          - "Breach response combines incident response with the HIPAA Breach Notification Rule: notice to individuals without unreasonable delay and no later than 60 days after discovery, notice to HHS, and media notice when more than 500 residents of a state or jurisdiction are affected."
+        key_terms:
+          - {term: NCPDP SCRIPT, definition: "The standard for electronic prescribing messages between prescribers and pharmacies."}
+          - {term: eICR, definition: "An electronic initial case report sent from an EHR to public health."}
+          - {term: Reportability response, definition: "A message returned to the provider stating whether a case is reportable and to whom it was sent."}
+        see_also: [/journeys, /public-health, /cyber]
+    quiz:
+      - q: Which X12 transaction pair is used for eligibility checks?
+        options: ["837/835", "270/271", "276/277", "834/820"]
+        answer: 1
+        explain: The 270 inquiry and 271 response are used for eligibility and benefits.
+      - q: Which message would a pharmacy send to request a change to a prescription?
+        options: [NewRx, RxFill, RxChange, CancelRx]
+        answer: 2
+        explain: RxChange carries change requests from the pharmacy to the prescriber.
+      - q: Where are electronic initial case reports commonly sent first?
+        options: [The APHL AIMS platform, The OCR breach portal, PECOS, The patient portal]
+        answer: 0
+        explain: AIMS serves as the shared hub where reportability is determined and reports are routed.
+      - q: What is the outer limit for notifying individuals of a HIPAA breach?
+        options: [24 hours, 10 days, One year, No later than 60 calendar days after discovery]
+        answer: 3
+        explain: Notice must be without unreasonable delay and no later than 60 days after discovery.
+
+  - slug: revenue-cycle-claims
+    name: Revenue cycle and claims
+    category: Health systems
+    level: intermediate
+    summary: How providers turn care into payment, including coding, claim formats, adjudication, denials, appeals and the resilience of the payment chain.
+    details:
+      objectives:
+        - Describe the front, middle and back end of the revenue cycle
+        - Explain the code sets and claim formats used for professional and institutional claims
+        - Explain how adjudication, remittance and denials work
+        - Identify the resilience risks in the claims chain and how to plan for them
+      further_reading: [CMS Electronic Billing and EDI Transactions, CMS Prospective Payment Systems, Original Medicare appeals process, X12 standards overview]
+    sources: [cms-home, cms-pps, x12-org, applied-insight-editorial]
+    related: ["technology:revenue-cycle-systems", "technology:healthcare-clearinghouses", "standard:x12-transactions", "standard:cpt", "standard:icd-10-cm", "standard:hcpcs", "journey:outpatient-revenue-cycle", "journey:claims-adjudication-appeals", "guidance:revenue-cycle-continuity", "incident:change-healthcare-2024"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: front-middle-back
+        title: Front, middle and back end
+        body:
+          - "The front end covers scheduling, registration, insurance verification, prior authorization and financial counselling. Errors here, such as a wrong member number, are a leading cause of later denials."
+          - "The middle covers clinical documentation, charge capture and coding. Professional services are coded with CPT and HCPCS procedure codes and ICD-10-CM diagnosis codes. Inpatient hospital procedures use ICD-10-PCS, and stays are grouped for payment, for Medicare into diagnosis-related groups."
+          - "The back end covers claim submission, follow-up, payment posting, denial management, appeals and patient billing."
+        key_terms:
+          - {term: Charge capture, definition: "Recording billable services so that they appear on a claim."}
+          - {term: Diagnosis-related group, definition: "A classification of inpatient stays used to set a prospective payment."}
+          - {term: Clean claim, definition: "A claim that passes edits and can be processed without additional information."}
+        see_also: [/journeys, /economy]
+      - slug: claim-formats-and-adjudication
+        title: Claim formats and adjudication
+        body:
+          - "Professional claims are sent electronically as X12 837P (the paper equivalent is the CMS-1500 form) and institutional claims as X12 837I (paper UB-04). Acknowledgments such as the 999 and 277CA confirm receipt and front-end acceptance."
+          - "The payer adjudicates the claim by checking eligibility, coverage, authorization, coding edits, medical policy and pricing. Payment is sent by electronic funds transfer with an X12 835 remittance advice that explains adjustments using standard reason and remark codes."
+          - "Denials should be analysed by category and root cause. Many can be prevented upstream, and those that cannot may be appealed. In Original Medicare there are five levels of appeal, starting with a redetermination by the Medicare Administrative Contractor."
+        key_terms:
+          - {term: 837P and 837I, definition: "X12 formats for professional and institutional claims."}
+          - {term: Claim adjustment reason code, definition: "A standard code on a remittance explaining why a payment differs from the billed amount."}
+          - {term: Redetermination, definition: "The first level of appeal in Original Medicare, decided by the Medicare Administrative Contractor."}
+        see_also: [/journeys, /insurance]
+      - slug: payment-chain-resilience
+        title: Resilience of the payment chain
+        body:
+          - "Claims and remittances often pass through a small number of clearinghouses and platforms. The 2024 cyberattack on Change Healthcare showed how disruption at one intermediary can halt claims, eligibility checks and pharmacy transactions for providers across the country for an extended period."
+          - "Resilience measures include knowing every intermediary in the chain, maintaining a pre-contracted alternate clearinghouse, keeping payer portal access ready, planning cash reserves or credit lines, and understanding emergency advance payment options."
+          - "Security controls also protect payments: multifactor authentication on remote access, verification of bank account changes, and monitoring for fraudulent remittance redirection."
+        key_terms:
+          - {term: Concentration risk, definition: "Exposure created when many organisations depend on the same supplier or platform."}
+          - {term: Alternate clearinghouse, definition: "A second, pre-arranged route for submitting transactions if the primary route fails."}
+        see_also: [/resilience, /incidents, /cyber]
+    quiz:
+      - q: Which code set is used for inpatient hospital procedures?
+        options: [CPT, ICD-10-PCS, HCPCS Level II, NDC]
+        answer: 1
+        explain: ICD-10-PCS is used for inpatient procedure coding.
+      - q: What is the X12 format for institutional claims?
+        options: ["837I", "837P", "270", "278"]
+        answer: 0
+        explain: 837I is the institutional claim; 837P is professional.
+      - q: What does an 835 do?
+        options: [Requests prior authorization, Checks eligibility, Explains payments and adjustments, Enrols members]
+        answer: 2
+        explain: The 835 remittance advice explains how the claim was paid or adjusted.
+      - q: Which measure best reduces concentration risk in the claims chain?
+        options: [Using a single clearinghouse for everything, Turning off MFA, Ignoring remittance mismatches, Pre-contracting an alternate clearinghouse]
+        answer: 3
+        explain: An alternate route lets claims continue if the primary intermediary fails.
+
+  # ======================================================================= SECURITY
+  - slug: healthcare-cybersecurity-foundations
+    name: Healthcare cybersecurity foundations
+    category: Security
+    level: beginner
+    summary: Why cyber threats in healthcare are patient safety threats, the main threat categories, and the voluntary HHS Cybersecurity Performance Goals and 405(d) practices that help organisations defend themselves.
+    details:
+      objectives:
+        - Explain why cyber incidents in healthcare can harm patients
+        - Describe the main threat categories facing healthcare organisations
+        - Describe the HHS HPH Cybersecurity Performance Goals and HICP practices
+        - Identify the roles that contribute to a healthcare security programme
+      further_reading: [HHS HPH Cybersecurity Performance Goals, Health Industry Cybersecurity Practices (HICP), NIST Cybersecurity Framework 2.0, CISA StopRansomware resources, Health-ISAC]
+    sources: [hhs-cpg, hhs-405d, nist-csf, cisa-stopransomware, health-isac]
+    related: ["GUIDED_BY regulation:hhs-cpgs", "GUIDED_BY regulation:hicp-405d", "GUIDED_BY regulation:nist-csf-2", "threat:ransomware", "threat:phishing", "threat:third-party-compromise", "control:multifactor-authentication", "control:email-security", "org:health-isac", "org:cisa"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: cyber-is-patient-safety
+        title: Cybersecurity is patient safety
+        body:
+          - "Healthcare runs on connected systems: EHRs, imaging, laboratory and pharmacy systems, infusion pumps, monitors and building systems. When attackers disable these systems, clinicians lose access to records and results, ambulances may be diverted, and procedures may be postponed."
+          - "Healthcare is an attractive target because records are valuable, operations are time-critical, budgets are tight, technology is diverse and long-lived, and many third parties are connected. Small and rural organisations often have the fewest security staff."
+          - "Defence is therefore an organisation-wide effort. Clinical leaders, clinical engineering, IT, supply chain, legal and executives all have roles, and security decisions should be made with patient safety in mind."
+        key_terms:
+          - {term: Attack surface, definition: "The set of points where an attacker could try to enter or extract data."}
+          - {term: Clinical impact, definition: "The effect of a technology disruption on patient care."}
+        see_also: [/cyber, /patient-safety]
+      - slug: threat-landscape
+        title: The threat landscape
+        body:
+          - "Common threat categories include ransomware and data extortion, phishing and business email compromise, credential theft, compromise of third-party vendors, exploitation of unpatched systems, medical device vulnerabilities, insider misuse and help desk social engineering. Distributed denial-of-service attacks and cloud misconfigurations also cause disruption."
+          - "Many incidents start with simple weaknesses: a remote access account without multifactor authentication, an unpatched internet-facing system or a convincing phishing email. This is why basic controls are so effective."
+          - "Threat intelligence from Health-ISAC, CISA, the FBI and HHS helps organisations understand current tactics. The Cyber module in this Atlas describes each threat category with defensive principles."
+        key_terms:
+          - {term: Ransomware, definition: "Malicious software that encrypts systems or data and is used to demand payment, often combined with data theft."}
+          - {term: Business email compromise, definition: "Fraud in which attackers impersonate trusted parties by email to redirect payments or obtain data."}
+          - {term: Threat intelligence, definition: "Information about adversaries and their tactics used to inform defence."}
+        see_also: [/cyber, /incidents]
+      - slug: cpgs-and-hicp
+        title: Performance goals and 405(d) practices
+        body:
+          - "HHS published voluntary Healthcare and Public Health Sector Cybersecurity Performance Goals in 2024. Essential goals set a floor of practices such as mitigating known vulnerabilities, email security, multifactor authentication, basic training, strong encryption, revoking credentials of departing staff, basic incident planning, unique credentials, separating user and privileged accounts and vendor cybersecurity requirements. Enhanced goals add practices such as asset inventory, network segmentation, centralised logging, cybersecurity testing and configuration management."
+          - "The Health Industry Cybersecurity Practices (HICP) publication, developed under section 405(d) of the Cybersecurity Act of 2015, describes ten practices scaled for small, medium and large organisations, from email protection and endpoint protection to medical device security and governance."
+          - "These resources map to the NIST Cybersecurity Framework 2.0, which organises outcomes into Govern, Identify, Protect, Detect, Respond and Recover. The Assessment module offers a private self-assessment aligned to them."
+        key_terms:
+          - {term: HPH CPGs, definition: "Voluntary HHS cybersecurity performance goals for the sector, in essential and enhanced tiers."}
+          - {term: HICP, definition: "Health Industry Cybersecurity Practices, a 405(d) publication of practices for healthcare organisations of different sizes."}
+          - {term: NIST CSF 2.0, definition: "The NIST Cybersecurity Framework, organised into Govern, Identify, Protect, Detect, Respond and Recover functions."}
+        see_also: [/cyber-defense, /assessment, /regulations]
+    quiz:
+      - q: Why can a cyberattack on a hospital harm patients?
+        options: [It cannot; only data is affected, It can disable systems needed for care and force diversions or delays, Hospitals do not use computers, It only affects billing]
+        answer: 1
+        explain: Loss of clinical systems delays care and can force diversions.
+      - q: Which is an essential HHS Cybersecurity Performance Goal?
+        options: [Multifactor authentication, Building a new data centre, Hiring a public relations firm, Buying cyber insurance]
+        answer: 0
+        explain: MFA is one of the essential goals.
+      - q: Under which law was the 405(d) program created?
+        options: [HITECH Act, Affordable Care Act, Cybersecurity Act of 2015, PREP Act]
+        answer: 2
+        explain: Section 405(d) of the Cybersecurity Act of 2015 led to HICP.
+      - q: Which of these is a NIST CSF 2.0 function?
+        options: [Govern, Bill, Diagnose, Admit]
+        answer: 0
+        explain: The six functions are Govern, Identify, Protect, Detect, Respond and Recover.
+      - q: Which simple weakness often leads to incidents?
+        options: [Too many backups, Strong encryption, Network segmentation, Remote access without multifactor authentication]
+        answer: 3
+        explain: Remote access without MFA is a frequent entry point.
+
+  - slug: ransomware-resilience-hospitals
+    name: Ransomware resilience for hospitals
+    category: Security
+    level: intermediate
+    summary: How ransomware incidents unfold in healthcare, how to prevent and detect them, and how to keep caring for patients and recover safely when systems are down.
+    details:
+      objectives:
+        - Describe the typical stages of a ransomware incident
+        - Prioritise preventive controls that address common entry points
+        - Plan clinical continuity, diversion decisions and downtime operations
+        - Plan recovery with offline backups and tested restoration
+      further_reading: [CISA StopRansomware Guide, HHS HPH Cybersecurity Performance Goals, ASPR TRACIE healthcare cybersecurity resources, NIST SP 800-61 Rev. 3]
+    sources: [cisa-stopransomware, hhs-cpg, aspr-tracie, nist-csf]
+    related: ["threat:ransomware", "control:offline-backups", "control:restoration-testing", "control:downtime-procedures", "control:incident-response-plans", "guidance:cyber-recovery-planning", "guidance:ehr-downtime-planning", "incident:universal-health-services-2020", "incident:scripps-health-2021", "incident:ascension-2024", "incident:synnovis-2024", "incident:hse-ireland-2021"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: anatomy-of-an-incident
+        title: Anatomy of a ransomware incident
+        body:
+          - "Ransomware incidents usually begin with initial access through phishing, stolen credentials, exposed remote access or an unpatched vulnerability. Attackers then escalate privileges, move laterally, disable defences and backups, steal data, and finally encrypt systems and demand payment."
+          - "Data theft before encryption, often called double extortion, means that restoring from backups does not end the incident: the organisation must also manage breach notification and the threat of publication."
+          - "Public incidents such as those at Universal Health Services, Scripps Health, Ireland's Health Service Executive, Synnovis and Ascension show recurring impacts: weeks of downtime, diverted ambulances, postponed procedures and disrupted laboratory services. The Incidents module summarises documented facts and lessons for each."
+        key_terms:
+          - {term: Lateral movement, definition: "An attacker's movement from an initially compromised system to others in the network."}
+          - {term: Double extortion, definition: "Encrypting systems and also threatening to publish stolen data."}
+          - {term: Initial access, definition: "The first foothold an attacker gains in an environment."}
+        see_also: [/incidents, /cyber]
+      - slug: prevent-and-detect
+        title: Prevent and detect
+        body:
+          - "The most valuable preventive controls address common entry points: multifactor authentication for remote access, email and privileged accounts; prompt patching of internet-facing systems; email filtering; separation of user and administrator accounts; and help desk identity verification to resist social engineering."
+          - "Network segmentation limits how far attackers can move and keeps clinical devices and building systems separate. Endpoint detection and response, centralised logging and monitored alerts help detect attackers before encryption begins."
+          - "Third-party access should be inventoried and controlled, because vendors with remote access are a frequent route into healthcare networks."
+        key_terms:
+          - {term: Endpoint detection and response, definition: "Tools that monitor endpoints for malicious behaviour and support investigation and containment."}
+          - {term: Network segmentation, definition: "Dividing a network into zones with controlled connections."}
+          - {term: Help desk verification, definition: "Procedures that confirm a caller's identity before resetting passwords or MFA."}
+        see_also: [/cyber-defense, /assessment]
+      - slug: continuity-and-recovery
+        title: Continuity and recovery
+        body:
+          - "When systems go down, the priority is patient care. Hospitals activate incident command, switch to downtime procedures, decide whether to divert ambulances or transfer patients, and coordinate with regional partners and healthcare coalitions."
+          - "Recovery depends on backups that attackers cannot reach: offline or immutable copies, tested regularly for full restoration. Restoration should be prioritised by clinical criticality, systems should be rebuilt from trusted images, and credentials should be reset before reconnection."
+          - "Organisations should report incidents to the FBI and CISA, share indicators through Health-ISAC, manage breach notification obligations, and run after-action reviews so that lessons lead to improvements."
+        key_terms:
+          - {term: Immutable backup, definition: "A backup that cannot be altered or deleted during its retention period."}
+          - {term: Recovery time objective, definition: "The target time within which a system must be restored."}
+          - {term: Incident command, definition: "A standard structure, such as HICS, for managing emergencies."}
+        see_also: [/resilience, /emergency, /cyber-defense]
+    quiz:
+      - q: What is double extortion?
+        options: [Paying two ransoms, Encrypting systems and threatening to publish stolen data, Attacking two hospitals at once, Using two kinds of malware]
+        answer: 1
+        explain: Attackers steal data and encrypt systems, so backups alone do not resolve the incident.
+      - q: Which backup approach best resists ransomware?
+        options: [Backups on the same network share, No backups, Offline or immutable backups that are regularly test-restored, Backups only on staff laptops]
+        answer: 2
+        explain: Offline or immutable backups that are tested are the foundation of recovery.
+      - q: What is the first priority when clinical systems go down?
+        options: [Keeping patients safe through downtime procedures and incident command, Deleting logs, Paying the ransom immediately, Turning off all phones]
+        answer: 0
+        explain: Patient care continuity comes first.
+      - q: Which control limits lateral movement?
+        options: [Longer passwords only, Printing more forms, Disabling logging, Network segmentation]
+        answer: 3
+        explain: Segmentation restricts movement between network zones.
+      - q: Which organisations should incidents be reported to for law enforcement and national coordination?
+        options: [The FBI and CISA, The Census Bureau, The Federal Reserve, The National Park Service]
+        answer: 0
+        explain: The FBI and CISA encourage reporting and can provide assistance.
+
+  - slug: medical-device-security
+    name: Medical device cybersecurity
+    category: Security
+    level: advanced
+    summary: How connected medical devices are regulated and secured across their life cycle, from FDA premarket requirements and SBOMs to hospital inventory, segmentation and coordinated vulnerability disclosure.
+    details:
+      objectives:
+        - Explain FDA's statutory and guidance framework for device cybersecurity
+        - Describe the shared responsibilities of manufacturers and healthcare delivery organisations
+        - Apply inventory, segmentation and vulnerability management to medical devices
+        - Explain the patient safety considerations of patching and legacy devices
+      further_reading: [FDA Cybersecurity in Medical Devices guidance, FDA Postmarket Management of Cybersecurity in Medical Devices, Section 524B of the FD&C Act, IEC 80001-1, HICP Technical Volume on medical devices]
+    sources: [fda-device-cybersecurity, hhs-405d, cisa-stopransomware]
+    related: ["threat:medical-device-vulnerabilities", "threat:legacy-systems", "control:medical-device-inventory", "control:sbom-management", "control:clinical-engineering-it-collaboration", "control:network-segmentation", "REGULATED_BY regulation:fdca-524b-cyber-devices", "GUIDED_BY regulation:fda-premarket-cybersecurity-guidance", "GUIDED_BY regulation:fda-postmarket-cybersecurity-guidance", "GUIDED_BY regulation:iec-80001-1", "technology:infusion-pumps", "technology:iomt-devices", "org:fda", "org:aami"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: regulatory-framework
+        title: The regulatory framework
+        body:
+          - "Section 524B of the Federal Food, Drug, and Cosmetic Act, added in 2022 by the Consolidated Appropriations Act, 2023, requires sponsors of 'cyber devices' to submit a plan to monitor, identify and address postmarket vulnerabilities, including coordinated vulnerability disclosure; to have processes that provide reasonable assurance the device and related systems are cybersecure; and to provide a software bill of materials."
+          - "FDA's premarket cybersecurity guidance describes what submissions should contain, such as threat modelling, security risk management, security architecture views and testing. FDA's postmarket guidance describes how manufacturers should monitor and respond to vulnerabilities, distinguishing controlled from uncontrolled risks to essential clinical performance."
+          - "Cybersecurity is part of device safety and effectiveness. A vulnerability matters most when it could affect the device's clinical function or patient data."
+        key_terms:
+          - {term: Cyber device, definition: "Under section 524B, a device that includes software, can connect to the internet and could be vulnerable to cybersecurity threats."}
+          - {term: SBOM, definition: "A software bill of materials listing the software components in a product."}
+          - {term: Coordinated vulnerability disclosure, definition: "A process for receiving, assessing and publicly addressing vulnerabilities in cooperation with researchers."}
+        see_also: [/medtech, /regulations]
+      - slug: hospital-responsibilities
+        title: Responsibilities in the hospital
+        body:
+          - "Healthcare delivery organisations need an accurate inventory of medical devices, including software versions, network connections and the data they hold. Clinical engineering and IT must work together because devices sit at the boundary of both disciplines."
+          - "Procurement is the best moment to influence security. Organisations can request manufacturer security documentation such as the Manufacturer Disclosure Statement for Medical Device Security, SBOMs, support timelines and patch processes."
+          - "IEC 80001-1 describes risk management for health IT networks that include medical devices, assigning responsibilities to the healthcare organisation, manufacturers and IT suppliers."
+        key_terms:
+          - {term: Clinical engineering, definition: "The function that manages medical equipment throughout its life cycle."}
+          - {term: MDS2, definition: "The Manufacturer Disclosure Statement for Medical Device Security, a standard form describing device security features."}
+          - {term: IEC 80001-1, definition: "An international standard for safety, effectiveness and security in the implementation and use of connected health software and networks."}
+        see_also: [/medtech, /technology, /cyber-defense]
+      - slug: vulnerabilities-and-legacy
+        title: Vulnerabilities and legacy devices
+        body:
+          - "Many devices run for years on operating systems that are no longer supported, and patching may require manufacturer validation. Unpatched devices should be protected with compensating controls such as network segmentation, restricted communications and monitoring."
+          - "When a vulnerability advisory is published, by a manufacturer, FDA or CISA, organisations should identify affected devices, assess clinical risk, apply mitigations and track remediation. Patching must be scheduled with clinical teams so that devices are not taken out of service when patients need them."
+          - "Decommissioning matters too: devices may store patient data that must be removed before disposal or return."
+        key_terms:
+          - {term: Legacy device, definition: "A device that cannot be reasonably protected against current threats, often because its software is no longer supported."}
+          - {term: Compensating control, definition: "An alternative safeguard used when the primary control cannot be applied."}
+        see_also: [/medtech, /cyber, /patient-safety]
+    quiz:
+      - q: What must sponsors of cyber devices provide under section 524B?
+        options: [A marketing plan, A software bill of materials and a postmarket vulnerability plan, A patient survey, A financial audit]
+        answer: 1
+        explain: Section 524B requires an SBOM, a postmarket vulnerability management plan and cybersecurity processes.
+      - q: Which standard addresses risk management for networks that include medical devices?
+        options: [IEC 80001-1, X12 837, NCPDP SCRIPT, LOINC]
+        answer: 0
+        explain: IEC 80001-1 covers safety, effectiveness and security of connected health software and networks.
+      - q: What is a good way to protect a device that cannot be patched?
+        options: [Connect it directly to the internet, Remove its alarms, Segment and restrict its network communications, Share its admin password widely]
+        answer: 2
+        explain: Segmentation and restricted communications are common compensating controls.
+      - q: When is the best moment to influence a device's security?
+        options: [After disposal, During an incident, Never, During procurement]
+        answer: 3
+        explain: Procurement lets organisations request SBOMs, MDS2 forms and support commitments.
+
+  - slug: hipaa-security-rule-essentials
+    name: HIPAA Security Rule essentials
+    category: Security
+    level: intermediate
+    summary: What the HIPAA Security Rule requires of covered entities and business associates, how risk analysis drives compliance, how breach notification works, and what changes have been proposed.
+    details:
+      objectives:
+        - Explain who must comply with the HIPAA Security Rule and what it protects
+        - Describe administrative, physical and technical safeguards
+        - Explain the central role of risk analysis and risk management
+        - Summarise the Breach Notification Rule and the 2025 proposed Security Rule changes
+      further_reading: [HHS HIPAA for Professionals, NIST SP 800-66 Rev. 2, 45 CFR Part 164 Subparts C and D, HHS OCR breach portal]
+    sources: [hhs-hipaa, nist-sp-800-66r2-pub, ecfr, hhs-ocr-breach-portal, federal-register]
+    related: ["REGULATED_BY regulation:hipaa-security-rule", "REGULATED_BY regulation:hipaa-privacy-rule", "REGULATED_BY regulation:hipaa-breach-notification-rule", "regulation:hipaa-security-rule-nprm-2025", "GUIDED_BY regulation:nist-sp-800-66r2", "control:risk-analysis", "control:business-associate-agreements", "control:encryption", "org:hhs-ocr", "journey:breach-response"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: scope-and-safeguards
+        title: Scope and safeguards
+        body:
+          - "The HIPAA Security Rule applies to covered entities (health plans, healthcare clearinghouses and providers that conduct standard electronic transactions) and to their business associates. It protects electronic protected health information (ePHI) by requiring safeguards for its confidentiality, integrity and availability."
+          - "The rule groups requirements into administrative safeguards (such as risk analysis, workforce training, contingency planning and business associate agreements), physical safeguards (facility access, workstation and device controls) and technical safeguards (access control, audit controls, integrity, authentication and transmission security)."
+          - "Implementation specifications are labelled required or addressable. Addressable does not mean optional: the organisation must implement the specification if reasonable and appropriate, or document why not and implement an equivalent alternative."
+        key_terms:
+          - {term: ePHI, definition: "Electronic protected health information created, received, maintained or transmitted by a covered entity or business associate."}
+          - {term: Business associate, definition: "A person or organisation that performs functions involving PHI on behalf of a covered entity."}
+          - {term: Addressable specification, definition: "A specification that must be implemented if reasonable and appropriate, or documented with an alternative."}
+        see_also: [/regulations, /cyber-defense]
+      - slug: risk-analysis
+        title: Risk analysis and risk management
+        body:
+          - "Risk analysis is the foundation of the Security Rule. Organisations must conduct an accurate and thorough assessment of the potential risks and vulnerabilities to the confidentiality, integrity and availability of all the ePHI they hold, and then implement security measures to reduce risks to a reasonable and appropriate level."
+          - "Enforcement actions by the HHS Office for Civil Rights frequently cite a missing or inadequate risk analysis. A good analysis starts with an inventory of where ePHI lives and flows, including cloud services, medical devices and business associates."
+          - "NIST SP 800-66 Revision 2 is a practical resource guide that maps Security Rule requirements to the NIST Cybersecurity Framework and other NIST publications."
+        key_terms:
+          - {term: Risk analysis, definition: "An assessment of threats and vulnerabilities to ePHI and the likelihood and impact of their exploitation."}
+          - {term: Risk management, definition: "Implementing measures that reduce identified risks to a reasonable and appropriate level."}
+        see_also: [/assessment, /cyber-defense]
+      - slug: breach-and-proposed-changes
+        title: Breach notification and proposed changes
+        body:
+          - "The Breach Notification Rule requires covered entities to notify affected individuals without unreasonable delay and no later than 60 calendar days after discovering a breach of unsecured PHI. Breaches affecting 500 or more individuals must also be reported to HHS within that period, and to prominent media when more than 500 residents of a state or jurisdiction are affected. Smaller breaches are reported to HHS annually."
+          - "In January 2025, HHS published a notice of proposed rulemaking to update the Security Rule. Proposals included removing the distinction between required and addressable specifications, requiring a technology asset inventory and network map, multifactor authentication, encryption of ePHI at rest and in transit, and the ability to restore certain systems within a defined time."
+          - "A proposed rule is not law until finalised. Check the Regulations module for the current status before relying on any proposed requirement."
+        key_terms:
+          - {term: Unsecured PHI, definition: "PHI not rendered unusable, unreadable or indecipherable to unauthorised persons through methods specified by HHS, such as encryption."}
+          - {term: Notice of proposed rulemaking, definition: "A published proposal for a new or changed regulation, open for public comment."}
+        see_also: [/regulations, /journeys]
+    quiz:
+      - q: Which three categories of safeguards does the Security Rule describe?
+        options: ["Clinical, financial and legal", "Administrative, physical and technical", "Local, state and federal", "Primary, secondary and tertiary"]
+        answer: 1
+        explain: The Security Rule groups safeguards as administrative, physical and technical.
+      - q: What does 'addressable' mean?
+        options: [Optional and can be ignored, Required only for hospitals, Implement if reasonable and appropriate or document an equivalent alternative, Only applies to paper records]
+        answer: 2
+        explain: Addressable specifications require assessment and documentation, not omission.
+      - q: What is the foundation of Security Rule compliance?
+        options: [An accurate and thorough risk analysis, A new firewall, A privacy notice, Cyber insurance]
+        answer: 0
+        explain: Risk analysis drives the choice of safeguards.
+      - q: When must media be notified of a breach?
+        options: [Never, Only if more than 10 people are affected, Only when requested by a journalist, When more than 500 residents of a state or jurisdiction are affected]
+        answer: 3
+        explain: Media notice is required for breaches involving more than 500 residents of a state or jurisdiction.
+      - q: What was the status of the January 2025 Security Rule changes when published?
+        options: [Proposed rule, Final rule in effect, Voluntary guideline only, Withdrawn statute]
+        answer: 0
+        explain: They were published as a notice of proposed rulemaking; check the Regulations module for current status.
+
+  # ======================================================================= SAFETY AND PREPAREDNESS
+  - slug: patient-safety-foundations
+    name: Patient safety foundations
+    category: Health systems
+    level: beginner
+    summary: Core ideas of patient safety science, including systems thinking, the Swiss cheese model, just culture, high reliability and common safety practices.
+    details:
+      objectives:
+        - Explain why most harm arises from system weaknesses rather than individual failure
+        - Describe the Swiss cheese model, just culture and high reliability principles
+        - Describe common safety practices such as checklists, medication safety and hand hygiene
+        - Connect health IT and cybersecurity to patient safety
+      further_reading: [AHRQ Patient Safety Network, WHO Surgical Safety Checklist, Institute of Medicine report To Err Is Human (1999), SAFER Guides for health IT]
+    sources: [ahrq-psnet, applied-insight-editorial]
+    related: ["safety:swiss-cheese-model", "safety:just-culture", "safety:high-reliability-organizations", "safety:surgical-safety-checklist", "safety:medication-safety", "safety:hand-hygiene", "safety:health-it-safety", "safety:root-cause-analysis", "org:ahrq"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: systems-thinking
+        title: Systems thinking
+        body:
+          - "Modern patient safety began with the recognition, highlighted in the Institute of Medicine's 1999 report To Err Is Human, that most harm comes from faulty systems and processes rather than careless individuals. Blaming individuals does not prevent the next error; redesigning systems does."
+          - "James Reason's Swiss cheese model pictures layers of defence, each with holes. Harm occurs when holes line up. Safety work adds layers, shrinks holes and keeps them from aligning."
+          - "Root cause analysis and similar methods investigate events and near misses to find the system factors that contributed, so that fixes target causes rather than symptoms."
+        key_terms:
+          - {term: Swiss cheese model, definition: "A model in which harm occurs when weaknesses in multiple layers of defence align."}
+          - {term: Near miss, definition: "An event that could have caused harm but did not reach the patient or was caught in time."}
+          - {term: Root cause analysis, definition: "A structured investigation of the underlying causes of an event."}
+        see_also: [/patient-safety]
+      - slug: culture-and-reliability
+        title: Just culture and high reliability
+        body:
+          - "A just culture distinguishes human error, at-risk behaviour and reckless behaviour, responding with support, coaching or accountability respectively. It encourages staff to report errors and hazards without fear of unfair blame."
+          - "High reliability organisations, such as those in aviation and nuclear power, operate complex, hazardous systems with few accidents. Their principles include preoccupation with failure, reluctance to simplify, sensitivity to operations, commitment to resilience and deference to expertise."
+          - "Safety reporting systems and patient safety organisations allow lessons to be shared within and across organisations."
+        key_terms:
+          - {term: Just culture, definition: "A culture that balances learning from error with fair accountability."}
+          - {term: High reliability organisation, definition: "An organisation that consistently avoids catastrophe in a complex, high-risk environment."}
+        see_also: [/patient-safety, /incidents]
+      - slug: safety-practices-and-technology
+        title: Safety practices and technology
+        body:
+          - "Proven practices include surgical safety checklists, medication reconciliation and barcode administration, hand hygiene to prevent healthcare-associated infections, early sepsis recognition, falls prevention and alarm management."
+          - "Health IT can improve safety, for example by catching drug interactions, but it can also introduce hazards such as wrong-patient orders or confusing displays. Health IT safety programmes monitor and fix these risks."
+          - "Cyber incidents and outages are patient safety events. Downtime procedures, clinical input into security decisions and recovery prioritisation by clinical criticality connect cybersecurity to safety."
+        key_terms:
+          - {term: Healthcare-associated infection, definition: "An infection acquired while receiving care."}
+          - {term: Medication reconciliation, definition: "Comparing a patient's medication orders with all medications the patient has been taking to avoid errors."}
+        see_also: [/patient-safety, /cyber, /ehr]
+    quiz:
+      - q: According to patient safety science, most harm results from...
+        options: [Careless individuals, System and process weaknesses, Patients, Weather]
+        answer: 1
+        explain: Systems thinking recognises that faulty systems allow errors to reach patients.
+      - q: In the Swiss cheese model, harm occurs when...
+        options: [Holes in several layers of defence line up, A single person makes any mistake, A checklist is used, Alarms sound]
+        answer: 0
+        explain: Harm passes through when weaknesses in multiple layers align.
+      - q: Which is a principle of high reliability organisations?
+        options: [Reluctance to report, Simplify everything, Ignore near misses, Deference to expertise]
+        answer: 3
+        explain: Deference to expertise is one of the five principles.
+      - q: How should a just culture respond to an honest human error?
+        options: [Immediate dismissal, Public blame, Support the individual and fix the system, Ignore it]
+        answer: 2
+        explain: Just culture supports individuals who make honest errors and focuses on system fixes.
+
+  - slug: emergency-preparedness-hospitals
+    name: Emergency preparedness for healthcare
+    category: Public health
+    level: intermediate
+    summary: How hospitals and other providers prepare for disasters under the CMS Emergency Preparedness Rule, use incident command, work in healthcare coalitions, manage surge and plan for crisis standards of care.
+    details:
+      objectives:
+        - Describe the four core elements of the CMS Emergency Preparedness Rule
+        - Explain the Hospital Incident Command System
+        - Describe the role of healthcare coalitions and the Hospital Preparedness Program
+        - Explain surge capacity and crisis standards of care
+      further_reading: [CMS Emergency Preparedness Rule resources, ASPR TRACIE, Hospital Incident Command System guidebook, National Academies crisis standards of care reports]
+    sources: [cms-emergency-preparedness, aspr-tracie, aspr-cip]
+    related: ["REGULATED_BY regulation:cms-emergency-preparedness-rule", "guidance:hospital-incident-command-system", "guidance:healthcare-coalitions", "guidance:surge-capacity-planning", "guidance:crisis-standards-of-care", "guidance:evacuation-shelter-in-place", "program:hospital-preparedness-program", "program:strategic-national-stockpile", "org:aspr", "category:emergency-medical-services"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: cms-ep-rule
+        title: The CMS Emergency Preparedness Rule
+        body:
+          - "The CMS Emergency Preparedness Rule, finalised in 2016, requires many types of Medicare and Medicaid providers and suppliers, including hospitals, nursing homes, home health agencies and dialysis facilities, to maintain an emergency preparedness programme."
+          - "The programme has four core elements: an all-hazards risk assessment and emergency plan; policies and procedures based on that plan; a communication plan that coordinates with public health and emergency management; and a training and testing programme with exercises. Later revisions added emerging infectious diseases to the hazards that must be considered."
+          - "The rule also addresses emergency and standby power systems for inpatient providers and integrated programmes for multi-facility health systems."
+        key_terms:
+          - {term: All-hazards approach, definition: "Planning that builds capabilities useful across many kinds of emergencies."}
+          - {term: Hazard vulnerability analysis, definition: "An assessment of the hazards likely to affect a facility and their potential impact."}
+        see_also: [/emergency, /regulations]
+      - slug: command-and-coalitions
+        title: Incident command and coalitions
+        body:
+          - "The Hospital Incident Command System (HICS) adapts the national Incident Command System to hospitals. It defines roles such as the incident commander and the operations, planning, logistics and finance sections, so that response is organised and scalable."
+          - "Healthcare coalitions bring hospitals, emergency medical services, public health, emergency management and other partners together in a region. ASPR's Hospital Preparedness Program funds coalition planning, exercises and resource sharing."
+          - "Regional coordination matters most in large events: balancing patient loads, sharing supplies, coordinating evacuations and communicating with the public."
+        key_terms:
+          - {term: HICS, definition: "The Hospital Incident Command System, an incident management structure for hospitals."}
+          - {term: Healthcare coalition, definition: "A regional group of healthcare and response organisations that plan and respond together."}
+        see_also: [/emergency, /public-health]
+      - slug: surge-and-crisis-care
+        title: Surge and crisis standards of care
+        body:
+          - "Surge capacity is the ability to handle a sudden increase in patients. It is often described in terms of space, staff, supplies and systems. Hospitals plan conventional, contingency and crisis levels of care."
+          - "Crisis standards of care describe how care is delivered when resources are so scarce that usual standards cannot be met. They are developed in advance with legal, ethical and community input so that decisions are fair and transparent."
+          - "Medical countermeasures, such as those in the Strategic National Stockpile, and supply chain resilience support surge. Cyber incidents and utility failures can also create surge-like conditions inside a single hospital."
+        key_terms:
+          - {term: Surge capacity, definition: "The ability to expand care to meet a sudden increase in demand."}
+          - {term: Crisis standards of care, definition: "Guidelines for delivering care when resources are critically limited during a disaster."}
+        see_also: [/emergency, /resilience, /supply-chain]
+    quiz:
+      - q: Which is one of the four core elements of the CMS Emergency Preparedness Rule?
+        options: [A marketing plan, A communication plan, A tax return, A building permit]
+        answer: 1
+        explain: The four elements are risk assessment and planning, policies and procedures, a communication plan, and training and testing.
+      - q: What does HICS provide?
+        options: [A billing system, A drug formulary, A scalable incident management structure for hospitals, A vaccine schedule]
+        answer: 2
+        explain: HICS adapts incident command to hospital operations.
+      - q: Which programme funds healthcare coalitions?
+        options: [The Hospital Preparedness Program, Medicare Part D, The No Surprises Act, CLIA]
+        answer: 0
+        explain: ASPR's Hospital Preparedness Program supports coalitions.
+      - q: Surge capacity is commonly described in terms of...
+        options: ["Stocks and bonds", "Weather and climate", "Codes and modifiers", "Space, staff, supplies and systems"]
+        answer: 3
+        explain: These four elements frame surge planning.
+
+  - slug: medical-supply-chain
+    name: The medical supply chain
+    category: Health systems
+    level: intermediate
+    summary: How drugs, devices, blood and supplies move from raw materials to the bedside, why shortages occur, and which resilience strategies reduce their impact.
+    details:
+      objectives:
+        - Describe the main layers of the medical supply chain
+        - Explain common causes of drug and device shortages
+        - Describe sterilisation, blood supply and distribution as critical links
+        - Apply resilience strategies to supply chain risk
+      further_reading: [FDA Drug Shortages, FDA Medical Device Supply Chain and Shortages, FDA Sterilization for Medical Devices, Drug Supply Chain Security Act resources, ASPR TRACIE supply chain resources]
+    sources: [fda-drug-shortages, fda-device-supply-chain, fda-device-sterilization, fda-dscsa, aspr-tracie]
+    related: ["segment:pharmaceutical-supply", "category:medical-materials", "category:medical-supply-distribution", "guidance:drug-device-supply-resilience", "program:strategic-national-stockpile", "incident:baxter-north-cove-2024", "incident:oncology-drug-shortage-2023", "facility:blood-establishment", "sector:chemical", "sector:critical-manufacturing"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: layers-of-the-chain
+        title: Layers of the chain
+        body:
+          - "Upstream, the chain starts with raw materials: chemicals and active pharmaceutical ingredients, polymers and resins for devices and packaging, metals and electronic components. Many of these inputs come from global suppliers."
+          - "Midstream, manufacturers produce finished drugs and devices, sterilisation providers sterilise many single-use devices, and blood establishments collect and process blood and plasma. Wholesale distributors and logistics providers move products to customers, and group purchasing organisations negotiate contracts."
+          - "Downstream, hospital supply chain teams, pharmacies, clinics, home care providers and public health stockpiles receive, store and deliver products to patients."
+        key_terms:
+          - {term: Active pharmaceutical ingredient, definition: "The component of a drug that produces its intended effect."}
+          - {term: Group purchasing organisation, definition: "An entity that negotiates purchasing contracts on behalf of member providers."}
+          - {term: Wholesale distributor, definition: "A company that buys products from manufacturers and distributes them to providers and pharmacies."}
+        see_also: [/supply-chain, /cross-sector]
+      - slug: why-shortages-happen
+        title: Why shortages happen
+        body:
+          - "FDA identifies manufacturing and quality problems, delays and discontinuations as common causes of drug shortages. Low-margin generic sterile injectables are particularly vulnerable because few manufacturers make them and production is complex."
+          - "Natural disasters can disrupt concentrated production, as when Hurricane Helene damaged a major intravenous fluid plant in North Carolina in 2024. Sterilisation capacity is another constraint: ethylene oxide is widely used for devices that cannot tolerate heat or radiation, and changes in sterilisation capacity can affect device availability."
+          - "Demand surges, such as during a pandemic, and cyber incidents at suppliers or distributors can also cause shortages. The Incidents module documents examples."
+        key_terms:
+          - {term: Sterile injectable, definition: "A drug administered by injection that must be manufactured under sterile conditions."}
+          - {term: Ethylene oxide sterilisation, definition: "A gas sterilisation method used for many heat- and moisture-sensitive medical devices."}
+          - {term: Single-source product, definition: "A product made by only one supplier or at only one site."}
+        see_also: [/supply-chain, /incidents]
+      - slug: resilience-strategies
+        title: Resilience strategies
+        body:
+          - "Resilience strategies include supplier diversification, buffer inventory for critical items, visibility into where products and components are made, contract terms that reward reliable supply, conservation and substitution protocols, and regional sharing agreements through healthcare coalitions."
+          - "The Drug Supply Chain Security Act requires an electronic, interoperable system to identify and trace certain prescription drugs, helping to prevent counterfeit and diverted products from entering the chain."
+          - "Public stockpiles such as the Strategic National Stockpile, and federal tools to monitor and mitigate shortages, complement organisational planning. The Supply Chain module describes strategies with principles and checklists."
+        key_terms:
+          - {term: Buffer inventory, definition: "Extra stock held to absorb disruption."}
+          - {term: DSCSA, definition: "The Drug Supply Chain Security Act, which establishes product tracing requirements for prescription drugs."}
+          - {term: Conservation protocol, definition: "Clinical guidance for using a scarce product only where most needed."}
+        see_also: [/supply-chain, /resilience, /emergency]
+    quiz:
+      - q: Which of these is an upstream input in the medical supply chain?
+        options: [Hospital central supply, Active pharmaceutical ingredients, Retail pharmacy, Home care]
+        answer: 1
+        explain: APIs are upstream inputs to drug manufacturing.
+      - q: Which product type is particularly vulnerable to shortages?
+        options: [Generic sterile injectables, Paper towels, Office chairs, Printed brochures]
+        answer: 0
+        explain: Few manufacturers, low margins and complex production make generic sterile injectables vulnerable.
+      - q: What does the Drug Supply Chain Security Act establish?
+        options: [Medicare payment rates, A vaccine schedule, Electronic tracing of certain prescription drugs, Hospital staffing ratios]
+        answer: 2
+        explain: DSCSA establishes an interoperable system to trace prescription drugs.
+      - q: Why does sterilisation capacity matter?
+        options: [It does not affect devices, It only affects food, It only affects drugs taken by mouth, Many single-use devices must be sterilised before use and capacity is concentrated]
+        answer: 3
+        explain: Constraints in sterilisation, such as ethylene oxide capacity, can affect device availability.
+
+  # ======================================================================= DATA AND POLICY
+  - slug: healthcare-data-statistics
+    name: Healthcare data and statistics
+    category: Data
+    level: intermediate
+    summary: Where official health and healthcare statistics come from, how to read them correctly, and how the Atlas ingests, labels and limits statistical data.
+    details:
+      objectives:
+        - Identify the main federal sources of health and healthcare statistics
+        - Explain survey estimates, administrative data and their limitations
+        - Interpret rates, age adjustment and confidence intervals
+        - Describe how the Atlas records provenance and avoids re-identification
+      further_reading: [National Center for Health Statistics, CDC BRFSS, Census County Business Patterns, BLS data for health care industries, CMS Provider Data Catalog]
+    sources: [cdc-nchs, cdc-brfss, census-cbp, bls-api, cms-provider-data, cms-nhe]
+    related: ["program:brfss", "program:vital-statistics", "org:cdc", "org:cms", "course:health-economics-nhe", "course:disease-ontologies-mondo"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: sources-of-data
+        title: Sources of health data
+        body:
+          - "Survey data come from carefully designed samples, such as the Behavioral Risk Factor Surveillance System (state-level adult health behaviours and conditions) and the national surveys of the National Center for Health Statistics. Vital statistics record births and deaths."
+          - "Administrative data come from running programmes: Medicare claims, provider enrollment and quality reporting, which CMS publishes through its data catalogues. Economic data come from the National Health Expenditure Accounts, the Bureau of Labor Statistics and the Census Bureau's County Business Patterns."
+          - "Each source answers different questions. Claims describe billed services, not everyone's health; surveys describe self-reported health and behaviours with sampling error; business statistics describe establishments and employment."
+        key_terms:
+          - {term: Survey estimate, definition: "A value calculated from a sample and weighted to represent a population."}
+          - {term: Administrative data, definition: "Data generated by operating programmes, such as claims and enrollment records."}
+          - {term: Vital statistics, definition: "Official records of births, deaths, marriages and divorces."}
+        see_also: [/statistics, /data, /economy]
+      - slug: reading-statistics
+        title: Reading statistics correctly
+        body:
+          - "A rate divides events by the population at risk. Crude rates can mislead when populations differ in age; age-adjusted rates allow fairer comparisons between places with different age structures."
+          - "Survey estimates have confidence intervals that express sampling uncertainty. Two estimates whose intervals overlap substantially may not be meaningfully different. Small numbers are often suppressed to protect privacy and because they are unstable."
+          - "Always check the year, geography, definitions and whether a value is preliminary or revised. Combining values from different sources and years can create misleading results."
+        key_terms:
+          - {term: Age adjustment, definition: "A statistical method that removes the effect of different age distributions when comparing rates."}
+          - {term: Confidence interval, definition: "A range that expresses the uncertainty of an estimate."}
+          - {term: Suppression, definition: "Withholding small counts to protect privacy and avoid unstable estimates."}
+        see_also: [/statistics, /conditions]
+      - slug: provenance-in-the-atlas
+        title: Provenance in the Atlas
+        body:
+          - "Every statistical observation in the Atlas carries its source, dataset, release, retrieval date and licence. Values that cannot be retrieved are shown as unavailable rather than estimated."
+          - "Facility-level data are aggregated to state and national levels before storage, and the Atlas does not hold patient-level data. Simulation outputs are clearly labelled as synthetic and never mixed with official statistics."
+          - "The Data module documents the pipeline from source to publication so that learners can reproduce or challenge any figure."
+        key_terms:
+          - {term: Provenance, definition: "A record of where data came from and how it was processed."}
+          - {term: Synthetic data, definition: "Fictional data generated for simulation or teaching, not observations of the real world."}
+        see_also: [/data, /simulation, /reports]
+    quiz:
+      - q: Which survey measures adult health behaviours by state?
+        options: [County Business Patterns, BRFSS, NPPES, PECOS]
+        answer: 1
+        explain: The Behavioral Risk Factor Surveillance System provides state-level adult estimates.
+      - q: Why use age-adjusted rates?
+        options: [To make numbers larger, To remove the effect of different age structures when comparing populations, To hide data, To convert dollars to euros]
+        answer: 1
+        explain: Age adjustment allows fairer comparisons across populations.
+      - q: What does a confidence interval express?
+        options: [The sampling uncertainty of an estimate, The exact true value, The publication date, The licence]
+        answer: 0
+        explain: Confidence intervals show the range of plausible values given sampling error.
+      - q: How does the Atlas handle facility-level CMS data?
+        options: [It publishes patient names, It stores raw facility rows indefinitely, It mixes them with simulation outputs, It aggregates to state and national levels before storage]
+        answer: 3
+        explain: Facility rows are aggregated in memory and discarded.
+
+  - slug: health-it-regulation
+    name: Health IT and cybersecurity regulation
+    category: Digital health
+    level: advanced
+    summary: A map of the laws, regulations and voluntary frameworks that govern health data, interoperability and cybersecurity, and how to track their changing status.
+    details:
+      objectives:
+        - Distinguish laws, regulations, proposed rules, guidance and voluntary frameworks
+        - Summarise the main privacy, security, interoperability and device cybersecurity requirements
+        - Explain how regulators interact (HHS OCR, CMS, ASTP/ONC, FDA, FTC, CISA)
+        - Track regulatory changes and versions using the Regulations module
+      further_reading: [Federal Register, Electronic Code of Federal Regulations, HealthIT.gov regulations pages, HHS HIPAA for Professionals, FDA medical device cybersecurity]
+    sources: [federal-register, ecfr, healthit-gov, hhs-hipaa, fda-device-cybersecurity, cisa-cpg-source]
+    related: ["regulation:hipaa-security-rule", "regulation:hitech-act", "regulation:cures-act-information-blocking", "regulation:onc-hti-1", "regulation:tefca", "regulation:42-cfr-part-2", "regulation:ftc-health-breach-notification-rule", "regulation:fdca-524b-cyber-devices", "regulation:circia", "regulation:hhs-cpgs", "org:astp-onc", "org:hhs-ocr", "org:fda", "org:cisa"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: types-of-requirements
+        title: Types of requirements
+        body:
+          - "Laws are passed by Congress, such as HIPAA, the HITECH Act and the 21st Century Cures Act. Regulations are issued by agencies to implement laws and are codified in the Code of Federal Regulations. Proposed rules are published for comment and are not binding until finalised."
+          - "Guidance documents explain an agency's current thinking but generally do not create binding obligations on their own. Voluntary frameworks, such as the NIST Cybersecurity Framework and the HHS Cybersecurity Performance Goals, describe good practice, although regulators and contracts may reference them."
+          - "Accreditation standards and payer contracts add further requirements. The Atlas labels every regulatory document with its type, legal status, dates and version history."
+        key_terms:
+          - {term: Final rule, definition: "A regulation that has completed rulemaking and has legal effect from its effective date."}
+          - {term: Guidance, definition: "An agency document that explains its interpretation or recommendations, generally non-binding."}
+          - {term: Code of Federal Regulations, definition: "The codification of the general and permanent rules published in the Federal Register."}
+        see_also: [/regulations]
+      - slug: the-regulatory-map
+        title: The regulatory map
+        body:
+          - "Privacy and security: the HIPAA Privacy, Security and Breach Notification Rules, enforced by HHS OCR; 42 CFR Part 2 for substance use disorder treatment records; and the FTC Health Breach Notification Rule for many health apps not covered by HIPAA. State laws add further requirements."
+          - "Interoperability: the Cures Act information blocking provisions, ONC certification rules such as HTI-1, TEFCA, and CMS interoperability rules for payers and hospitals, including the patient event notification Condition of Participation and the prior authorization API requirements."
+          - "Cybersecurity: section 524B for cyber devices and FDA guidance; the HHS CPGs and HICP; CISA's cross-sector goals; and the Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA), whose reporting requirements depend on CISA's final rule. Check the Regulations module for current status."
+        key_terms:
+          - {term: 42 CFR Part 2, definition: "Federal rules protecting the confidentiality of substance use disorder treatment records."}
+          - {term: CIRCIA, definition: "A 2022 law directing CISA to require covered entities to report substantial cyber incidents and ransom payments once rules are final."}
+          - {term: HTI-1, definition: "An ONC final rule updating certification criteria, USCDI baseline and decision support transparency requirements."}
+        see_also: [/regulations, /interoperability, /cyber-defense]
+      - slug: tracking-change
+        title: Tracking regulatory change
+        body:
+          - "Regulations change through new rules, amendments, enforcement discretion announcements and court decisions. Compliance dates may be phased, so a rule can be final but not yet enforceable for some requirements."
+          - "Use primary sources: the Federal Register for rules as published and the eCFR for the current codified text. Agency pages summarise rules but should be checked against the official text."
+          - "The Atlas records version histories with change summaries so that learners can see how a requirement evolved, and it will connect to a future Regulatory Intelligence Knowledge Graph spanning all sectors."
+        key_terms:
+          - {term: Compliance date, definition: "The date by which regulated parties must comply with a requirement."}
+          - {term: Enforcement discretion, definition: "An agency's decision not to enforce a requirement in certain circumstances."}
+        see_also: [/regulations, /graph]
+    quiz:
+      - q: Which statement about proposed rules is correct?
+        options: [They are binding immediately, They are not binding until finalised, They are the same as laws, They never change]
+        answer: 1
+        explain: Proposed rules are published for comment and only become binding when finalised.
+      - q: Which rule covers many health apps that are not subject to HIPAA?
+        options: [The FTC Health Breach Notification Rule, EMTALA, CLIA, The PREP Act]
+        answer: 0
+        explain: The FTC rule applies to vendors of personal health records and related entities not covered by HIPAA.
+      - q: Where is the current codified text of federal regulations found?
+        options: [Social media, Press releases, The eCFR, Vendor brochures]
+        answer: 2
+        explain: The Electronic Code of Federal Regulations shows the current codified text.
+      - q: What does 42 CFR Part 2 protect?
+        options: [Medical device software, Hospital building codes, Laboratory test quality, Substance use disorder treatment records]
+        answer: 3
+        explain: Part 2 protects the confidentiality of substance use disorder treatment records.
+      - q: Which agency administers CIRCIA rulemaking?
+        options: [CISA, FDA, CMS, NIH]
+        answer: 0
+        explain: CIRCIA directs CISA to issue incident reporting regulations.
