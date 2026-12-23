@@ -1,0 +1,1100 @@
+table: regulatory_documents
+# Healthcare and Public Health (Sector 12) regulatory intelligence.
+# Status information reviewed on 2026-12-20 against official pages and recent public reporting.
+# Plain-language summaries only. Nothing here is legal advice. Whether a rule applies depends on the
+# facts of each organisation; confirm against the official text and with qualified counsel.
+# Where a status was still moving at the time of review, legal_status says so and asks for re-verification.
+sources:
+  - {slug: fr-hipaa-security-nprm-2025, name: "HIPAA Security Rule To Strengthen the Cybersecurity of Electronic Protected Health Information (proposed rule, 6 Jan 2025)", publisher: Federal Register / HHS Office for Civil Rights, url: "https://www.federalregister.gov/documents/2025/01/06/2024-30983/hipaa-security-rule-to-strengthen-the-cybersecurity-of-electronic-protected-health-information", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-admin-simplification, name: Administrative Simplification (HIPAA transactions, code sets, identifiers and operating rules), publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/priorities/key-initiatives/burden-reduction/administrative-simplification", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-icd-10, name: ICD-10 codes, publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/medicare/coding-billing/icd-10-codes", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: healthit-information-blocking, name: Information Blocking, publisher: Assistant Secretary for Technology Policy / ONC, url: "https://www.healthit.gov/topic/information-blocking", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: healthit-cures-final-rule, name: ONC's 21st Century Cures Act Final Rule, publisher: Assistant Secretary for Technology Policy / ONC, url: "https://www.healthit.gov/topic/oncs-cures-act-final-rule", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-hti-1, name: "Health Data, Technology, and Interoperability: Certification Program Updates, Algorithm Transparency, and Information Sharing (HTI-1 final rule, 9 Jan 2024)", publisher: Federal Register / ONC, url: "https://www.federalregister.gov/documents/2024/01/09/2023-28857/health-data-technology-and-interoperability-certification-program-updates-algorithm-transparency-and", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: healthit-certification-regulations, name: Certification Program Regulations, publisher: Assistant Secretary for Technology Policy / ONC, url: "https://www.healthit.gov/topic/certification-ehrs/certification-program-regulations", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: healthit-hti-5, name: HTI-5 Final Rule, publisher: Assistant Secretary for Technology Policy / ONC, url: "https://www.healthit.gov/hti5", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-9115-f, name: CMS Interoperability and Patient Access Final Rule (CMS-9115-F), publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/priorities/key-initiatives/burden-reduction/interoperability/policies-and-regulations/cms-interoperability-and-patient-access-final-rule-cms-9115-f", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-cms-9115-f, name: "Interoperability and Patient Access final rule (1 May 2020)", publisher: Federal Register / Centers for Medicare & Medicaid Services, url: "https://www.federalregister.gov/documents/2020/05/01/2020-05050/medicare-and-medicaid-programs-patient-protection-and-affordable-care-act-interoperability-and", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-0057-f, name: CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F), publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/priorities/key-initiatives/burden-reduction/interoperability/policies-and-regulations/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-cms-0057-f, name: "Advancing Interoperability and Improving Prior Authorization Processes final rule (8 Feb 2024)", publisher: Federal Register / Centers for Medicare & Medicaid Services, url: "https://www.federalregister.gov/documents/2024/02/08/2024-00895/medicare-and-medicaid-programs-patient-protection-and-affordable-care-act-advancing-interoperability", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-cop, name: Conditions for Coverage and Conditions of Participation, publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/medicare/health-safety-standards/conditions-coverage-participation", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-emergency-preparedness, name: Emergency Preparedness Rule, publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-emergency-preparedness", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-ep-rule-2016, name: "Emergency Preparedness Requirements for Medicare and Medicaid Participating Providers and Suppliers (final rule, 16 Sep 2016)", publisher: Federal Register / Centers for Medicare & Medicaid Services, url: "https://www.federalregister.gov/documents/2016/09/16/2016-21404/medicare-and-medicaid-programs-emergency-preparedness-requirements-for-medicare-and-medicaid-participating-providers-and", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-emtala, name: Emergency Medical Treatment & Labor Act (EMTALA), publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/medicare/regulations-guidance/legislation/emergency-medical-treatment-labor-act", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-premarket-cyber-guidance, name: "Cybersecurity in Medical Devices: Quality Management System Considerations and Content of Premarket Submissions", publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cybersecurity-medical-devices-quality-system-considerations-and-content-premarket-submissions", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-postmarket-cyber-guidance, name: Postmarket Management of Cybersecurity in Medical Devices, publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/postmarket-management-cybersecurity-medical-devices", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: healthit-tefca, name: Trusted Exchange Framework and Common Agreement (TEFCA), publisher: Assistant Secretary for Technology Policy / ONC, url: "https://www.healthit.gov/topic/interoperability/policy/trusted-exchange-framework-and-common-agreement-tefca", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: tefca-rce, name: TEFCA Recognized Coordinating Entity, publisher: The Sequoia Project, url: "https://rce.sequoiaproject.org/", license: Public web pages, access_method: manual}
+  - {slug: fr-42-cfr-part-2-2024, name: "Confidentiality of Substance Use Disorder (SUD) Patient Records (final rule, 16 Feb 2024)", publisher: Federal Register / HHS, url: "https://www.federalregister.gov/documents/2024/02/16/2024-02544/confidentiality-of-substance-use-disorder-sud-patient-records", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-no-surprises, name: No Surprises Act, publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/nosurprises", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-marketplace, name: Health Insurance Marketplace, publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/marketplace", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-history, name: CMS program history, publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/about-cms/who-we-are/history", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: medicaid-gov, name: Medicaid.gov, publisher: Centers for Medicare & Medicaid Services, url: "https://www.medicaid.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-csf-2-release, name: "NIST Releases Version 2.0 of Landmark Cybersecurity Framework (26 Feb 2024)", publisher: National Institute of Standards and Technology, url: "https://www.nist.gov/news-events/news/2024/02/nist-releases-version-20-landmark-cybersecurity-framework", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-66r2-pub, name: "SP 800-66 Rev. 2, Implementing the HIPAA Security Rule: A Cybersecurity Resource Guide", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/66/r2/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-61r3-pub, name: "SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-circia-nprm, name: "Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA) Reporting Requirements (proposed rule, 4 Apr 2024)", publisher: Federal Register / Cybersecurity and Infrastructure Security Agency, url: "https://www.federalregister.gov/documents/2024/04/04/2024-06526/cyber-incident-reporting-for-critical-infrastructure-act-circia-reporting-requirements", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-ftc-hbnr-2024, name: "Health Breach Notification Rule (final rule, 30 May 2024)", publisher: Federal Register / Federal Trade Commission, url: "https://www.federalregister.gov/documents/2024/05/30/2024-10855/health-breach-notification-rule", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-clia, name: Clinical Laboratory Improvement Amendments (CLIA), publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/medicare/quality/clinical-laboratory-improvement-amendments", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-clia, name: Clinical Laboratory Improvement Amendments (CLIA), publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/clia/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: iso-iec-80001-1, name: "IEC 80001-1:2021 Application of risk management for IT-networks incorporating medical devices - Part 1", publisher: ISO / IEC, url: "https://www.iso.org/standard/72026.html", license: Copyrighted (summarised only), access_method: manual, notes: "iso.org blocks automated requests (HTTP 403); page identity confirmed by web search on 2026-12-20."}
+  - {slug: joint-commission-site, name: The Joint Commission, publisher: The Joint Commission, url: "https://www.jointcommission.org/", license: Public web pages (standards copyrighted, summarised only), access_method: manual, notes: "Site returns HTTP 403 to automated clients; canonical address."}
+items:
+  # ---------------------------------------------------------------- HIPAA family
+  - slug: hipaa-privacy-rule
+    name: HIPAA Privacy Rule (45 CFR Part 160 and Part 164 Subparts A and E)
+    category: Health information privacy
+    summary: Sets national rules for when health plans, clearinghouses and most health care providers (and their business associates) may use or disclose protected health information, and gives patients rights over their own records.
+    issuing_authority: U.S. Department of Health and Human Services (enforced by the Office for Civil Rights)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2000-12-28"
+    revision_date: "2013-01-25"
+    effective_date: "2003-04-14"
+    legal_status: "In force. Most covered entities had to comply from 14 April 2003 (small health plans a year later). A 2024 amendment on reproductive health care privacy was vacated by a federal district court in 2025, and HHS has had further Privacy Rule rulemaking on its agenda; re-verify the current text on eCFR and the HHS OCR site before relying on any specific provision."
+    official_url: "https://www.hhs.gov/hipaa/for-professionals/privacy/index.html"
+    versions:
+      - {label: HIPAA enacted, date: "1996-08-21", change_summary: "Administrative Simplification provisions of Public Law 104-191 directed HHS to adopt privacy standards if Congress did not legislate."}
+      - {label: Original final rule, date: "2000-12-28", change_summary: "Established the Privacy Rule."}
+      - {label: 2002 modifications, date: "2002-08-14", change_summary: "Modified consent, minimum necessary and other provisions before the compliance date."}
+      - {label: Compliance date, date: "2003-04-14", change_summary: "Compliance required for most covered entities."}
+      - {label: HITECH Omnibus Rule, date: "2013-01-25", change_summary: "Implemented HITECH changes: direct liability for business associates, limits on marketing and sale of PHI, expanded right to electronic copies."}
+      - {label: Reproductive health care privacy amendments, date: "2024", change_summary: "Added protections for PHI related to lawful reproductive health care; vacated by a federal district court in 2025 (verify current status)."}
+    details:
+      scope: Protected health information (PHI) in any form, held or transmitted by covered entities and business associates.
+      applicability: Health plans, health care clearinghouses and health care providers that conduct standard electronic transactions, plus their business associates. Many consumer health apps are outside HIPAA and may instead fall under the FTC Health Breach Notification Rule.
+      key_requirements:
+        - Uses and disclosures are permitted for treatment, payment and health care operations; most other uses need patient authorization unless a specific exception applies (for example public health reporting).
+        - The minimum necessary standard limits most uses and disclosures to what is needed for the purpose.
+        - Patients have rights to access and obtain copies of their records, request amendments, receive an accounting of certain disclosures and receive a Notice of Privacy Practices.
+        - Covered entities must have written business associate agreements with vendors that handle PHI on their behalf.
+        - Administrative requirements include a privacy official, workforce training, sanctions and complaint processes.
+        - Data can be de-identified by the Safe Harbor method or by Expert Determination.
+      relevant_controls: [business-associate-agreements, access-reviews, identity-lifecycle, data-loss-prevention, security-awareness-training, cybersecurity-governance]
+    sources: [hhs-hipaa, ecfr]
+    related: ["regulation:hipaa-security-rule", "regulation:hipaa-breach-notification-rule", "regulation:hitech-act", "regulation:42-cfr-part-2", "org:hhs-ocr", "journey:breach-response", "facility:physician-office", "course:hipaa-security-rule-essentials"]
+    last_verified: 2026-12-20
+
+  - slug: hipaa-security-rule
+    name: HIPAA Security Rule (45 CFR Part 164 Subpart C)
+    category: Health information security
+    summary: Requires covered entities and business associates to protect electronic protected health information with administrative, physical and technical safeguards chosen on the basis of a documented risk analysis.
+    issuing_authority: U.S. Department of Health and Human Services (enforced by the Office for Civil Rights)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2003-02-20"
+    revision_date: "2013-01-25"
+    effective_date: "2005-04-20"
+    legal_status: "In force in its current (2003, as amended 2013) form. A proposed overhaul was published in January 2025 (see hipaa-security-rule-nprm-2025) but had not been finalised when this record was reviewed; the current rule continues to apply until any final rule takes effect."
+    official_url: "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C"
+    versions:
+      - {label: Final rule, date: "2003-02-20", change_summary: "Established security standards for electronic PHI."}
+      - {label: Compliance date, date: "2005-04-20", change_summary: "Compliance required for most covered entities (small health plans in 2006)."}
+      - {label: HITECH Omnibus Rule, date: "2013-01-25", change_summary: "Made business associates and their subcontractors directly subject to the Security Rule."}
+      - {label: HITECH amendment on recognized security practices, date: "2021-01-05", change_summary: "Public Law 116-321 requires OCR to consider whether recognized security practices (such as NIST CSF or HICP) were in place for the prior 12 months when deciding penalties and audits."}
+    details:
+      scope: Electronic protected health information (ePHI) that a regulated entity creates, receives, maintains or transmits.
+      applicability: Covered entities and business associates of all sizes. The rule is technology-neutral and scalable; each organisation decides how to meet standards based on its risk analysis, size and capabilities.
+      key_requirements:
+        - Conduct an accurate and thorough risk analysis and implement risk management measures to reduce risks to a reasonable and appropriate level.
+        - Appoint a security official, train the workforce, apply sanctions and review information system activity.
+        - Maintain a contingency plan covering data backup, disaster recovery and emergency-mode operation.
+        - Control facility access and protect workstations and devices and media.
+        - Apply technical safeguards for access control, audit controls, integrity, person or entity authentication and transmission security.
+        - Some implementation specifications are "required" and others "addressable" (implemented if reasonable and appropriate, or documented alternatives).
+        - Obtain satisfactory assurances from business associates through written agreements.
+      relevant_controls: [risk-analysis, asset-inventory, access-reviews, multifactor-authentication, encryption, logging-monitoring, contingency-planning, offline-backups, security-awareness-training, business-associate-agreements, incident-response-plans]
+    sources: [hhs-hipaa, ecfr, nist-sp-800-66r2-pub]
+    related: ["GUIDED_BY regulation:nist-sp-800-66r2", "GUIDED_BY regulation:hicp-405d", "GUIDED_BY regulation:nist-csf-2", "regulation:hipaa-security-rule-nprm-2025", "control:risk-analysis", "threat:ransomware", "org:hhs-ocr", "course:hipaa-security-rule-essentials"]
+    last_verified: 2026-12-20
+
+  - slug: hipaa-breach-notification-rule
+    name: HIPAA Breach Notification Rule (45 CFR 164.400-414)
+    category: Health information privacy
+    summary: Requires covered entities to notify affected individuals, HHS and in some cases the media after a breach of unsecured protected health information, and requires business associates to notify the covered entity.
+    issuing_authority: U.S. Department of Health and Human Services (enforced by the Office for Civil Rights)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2009-08-24"
+    revision_date: "2013-01-25"
+    effective_date: "2009-09-23"
+    legal_status: In force. Reports of breaches affecting 500 or more individuals are posted on the HHS OCR breach portal.
+    official_url: "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D"
+    versions:
+      - {label: Interim final rule, date: "2009-08-24", change_summary: "Implemented the HITECH Act breach notification requirements, including a 'harm' threshold."}
+      - {label: HITECH Omnibus Rule, date: "2013-01-25", change_summary: "Replaced the harm threshold with a presumption of breach unless a four-factor risk assessment shows a low probability that PHI was compromised."}
+    details:
+      scope: Breaches of unsecured PHI, meaning PHI not rendered unusable, unreadable or indecipherable to unauthorised persons (for example through encryption consistent with HHS guidance).
+      applicability: Covered entities and business associates. Separate FTC rules apply to vendors of personal health records not covered by HIPAA.
+      key_requirements:
+        - Notify affected individuals without unreasonable delay and no later than 60 calendar days after discovery.
+        - Notify prominent media outlets when a breach affects more than 500 residents of a state or jurisdiction.
+        - Notify HHS within 60 days for breaches affecting 500 or more individuals; smaller breaches may be logged and reported annually, within 60 days after the end of the calendar year.
+        - Business associates must notify the covered entity of breaches they discover.
+        - Unless an exception applies, an impermissible use or disclosure is presumed to be a breach unless a documented risk assessment shows a low probability of compromise.
+      relevant_controls: [encryption, incident-response-plans, logging-monitoring, data-loss-prevention, business-associate-agreements]
+    sources: [hhs-hipaa, ecfr, hhs-ocr-breach-portal]
+    related: ["regulation:hitech-act", "regulation:hipaa-privacy-rule", "regulation:ftc-health-breach-notification-rule", "journey:breach-response", "threat:data-exfiltration", "org:hhs-ocr", "incident:change-healthcare-2024"]
+    last_verified: 2026-12-20
+
+  - slug: hipaa-security-rule-nprm-2025
+    name: HIPAA Security Rule proposed amendments (January 2025 NPRM)
+    category: Health information security
+    summary: A proposed rule that would substantially update the HIPAA Security Rule, removing the distinction between required and addressable safeguards and specifying controls such as multifactor authentication, encryption, asset inventories and recovery planning. It is a proposal, not a final rule.
+    issuing_authority: U.S. Department of Health and Human Services (Office for Civil Rights)
+    jurisdiction: United States (federal)
+    doc_type: proposed_rule
+    publication_date: "2025-01-06"
+    revision_date: null
+    effective_date: null
+    legal_status: "Proposed rule only; not in effect. The comment period closed in March 2025. Public reporting in mid-2026 indicated that HHS's regulatory agenda moved the projected final action to 2027. Agency timetables are not binding, and the final text could differ from the proposal or the proposal could be withdrawn; re-verify status on the Federal Register and reginfo.gov."
+    official_url: "https://www.federalregister.gov/documents/2025/01/06/2024-30983/hipaa-security-rule-to-strengthen-the-cybersecurity-of-electronic-protected-health-information"
+    versions:
+      - {label: Notice of proposed rulemaking, date: "2025-01-06", change_summary: "Published in the Federal Register with a 60-day comment period."}
+    details:
+      scope: Would amend the Security Rule's administrative, physical and technical safeguards and related definitions for covered entities and business associates.
+      applicability: Would apply to all HIPAA covered entities and business associates if finalised. Compliance dates would be set by any final rule.
+      key_requirements:
+        - (Proposed) Remove the "addressable" category so that most implementation specifications become mandatory, with limited exceptions.
+        - (Proposed) Maintain a written technology asset inventory and a network map showing movement of ePHI.
+        - (Proposed) Require multifactor authentication and encryption of ePHI at rest and in transit, with limited exceptions.
+        - (Proposed) Perform vulnerability scanning and penetration testing on a regular schedule and patch within defined timeframes.
+        - (Proposed) Require network segmentation, anti-malware and removal of extraneous software.
+        - (Proposed) Establish written procedures to restore certain relevant systems and data within 72 hours and test contingency plans.
+        - (Proposed) Conduct compliance audits at least annually and obtain written verification of business associates' technical safeguards.
+      relevant_controls: [asset-inventory, multifactor-authentication, encryption, network-segmentation, vulnerability-management, patch-management, restoration-testing, offline-backups, vendor-risk-management, risk-analysis]
+    sources: [fr-hipaa-security-nprm-2025, federal-register]
+    related: ["regulation:hipaa-security-rule", "regulation:hhs-cpgs", "control:multifactor-authentication", "control:network-segmentation", "threat:ransomware", "org:hhs-ocr"]
+    last_verified: 2026-12-20
+
+  - slug: hipaa-transactions-code-sets
+    name: HIPAA Transactions, Code Sets and Identifiers (45 CFR Part 162)
+    category: Administrative simplification
+    summary: Requires health plans, clearinghouses and providers that bill electronically to use national standard formats for transactions such as claims and eligibility checks, standard medical code sets, and the National Provider Identifier.
+    issuing_authority: U.S. Department of Health and Human Services (administered by CMS)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2000-08-17"
+    revision_date: "2012"
+    effective_date: null
+    legal_status: "In force. Current transaction standards are X12 Version 5010 and NCPDP Telecommunication D.0; ICD-10-CM and ICD-10-PCS replaced ICD-9 on 1 October 2015. Further standards (for example health care attachments) have been proposed; check CMS Administrative Simplification for status."
+    official_url: "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-162"
+    versions:
+      - {label: Transactions and code sets final rule, date: "2000-08-17", change_summary: "Adopted the first national transaction and code set standards."}
+      - {label: National Provider Identifier final rule, date: "2004", change_summary: "Adopted the NPI as the standard unique identifier for health care providers."}
+      - {label: Version 5010 / D.0 and ICD-10 final rules, date: "2009-01-16", change_summary: "Updated transaction standards and adopted ICD-10-CM and ICD-10-PCS."}
+      - {label: Operating rules, date: "2011", change_summary: "Adopted operating rules for eligibility and claim status under the Affordable Care Act; electronic funds transfer and remittance rules followed in 2012."}
+      - {label: ICD-10 compliance, date: "2015-10-01", change_summary: "ICD-10 code sets required for services on or after this date."}
+    details:
+      scope: Electronic administrative and financial transactions between providers, health plans and clearinghouses, and the code sets and identifiers used in them.
+      applicability: Covered entities that conduct the listed transactions electronically. CMS's National Standards Group enforces these provisions; OCR enforces privacy and security.
+      key_requirements:
+        - Use adopted X12 standards for claims, remittance advice, eligibility, claim status, referrals and prior authorization, enrollment and premium payment.
+        - Use the NCPDP standard for retail pharmacy transactions.
+        - Use adopted code sets, including ICD-10-CM, ICD-10-PCS, CPT, HCPCS and National Drug Codes, valid at the time of service.
+        - Use the National Provider Identifier for providers in standard transactions.
+        - Follow adopted operating rules for the transactions they cover.
+      relevant_controls: [vendor-risk-management, secure-configuration, logging-monitoring, contingency-planning]
+    sources: [cms-admin-simplification, cms-icd-10, ecfr]
+    related: ["standard:x12-transactions", "standard:ncpdp-script", "standard:icd-10-cm", "standard:icd-10-pcs", "standard:cpt", "standard:hcpcs", "standard:npi", "technology:healthcare-clearinghouses", "journey:claims-adjudication-appeals", "org:cms"]
+    last_verified: 2026-12-20
+
+  - slug: hitech-act
+    name: Health Information Technology for Economic and Clinical Health (HITECH) Act
+    category: Health IT law
+    summary: A 2009 law that funded the national adoption of electronic health records and strengthened HIPAA, adding breach notification, direct liability for business associates and tougher penalties.
+    issuing_authority: U.S. Congress (administered by HHS, including ONC, CMS and OCR)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2009-02-17"
+    revision_date: "2021-01-05"
+    effective_date: null
+    legal_status: "In force. The original Medicare and Medicaid EHR incentive payments have ended; the programs continue as the Medicare Promoting Interoperability Program and related quality programs. A 2021 amendment (Public Law 116-321) addresses recognized security practices."
+    official_url: "https://www.congress.gov/bill/111th-congress/house-bill/1"
+    versions:
+      - {label: Enacted as part of the American Recovery and Reinvestment Act of 2009, date: "2009-02-17", change_summary: "Title XIII of Division A and Title IV of Division B of Public Law 111-5."}
+      - {label: Breach notification interim final rule, date: "2009-08-24", change_summary: "HHS implemented HITECH breach notification."}
+      - {label: HITECH Omnibus Rule, date: "2013-01-25", change_summary: "HHS implemented HITECH privacy, security and enforcement changes."}
+      - {label: Recognized security practices amendment, date: "2021-01-05", change_summary: "Public Law 116-321 requires HHS to consider recognized security practices in enforcement."}
+    details:
+      scope: Health IT adoption, the HIPAA privacy and security framework, breach notification and enforcement.
+      applicability: HIPAA covered entities and business associates; eligible professionals and hospitals participating in CMS programs.
+      key_requirements:
+        - Codified the Office of the National Coordinator for Health IT and its certification program.
+        - Created incentive payments for meaningful use of certified EHR technology, with later payment adjustments for non-adoption.
+        - Required notification of breaches of unsecured PHI.
+        - Made business associates directly liable for compliance with the Security Rule and parts of the Privacy Rule.
+        - Created tiered civil money penalties and allowed state attorneys general to bring HIPAA actions.
+      relevant_controls: [business-associate-agreements, risk-analysis, incident-response-plans, encryption]
+    sources: [hhs-hipaa, healthit-gov]
+    related: ["regulation:hipaa-breach-notification-rule", "regulation:hipaa-security-rule", "regulation:hipaa-privacy-rule", "regulation:cures-act-information-blocking", "technology:ehr-systems", "org:astp-onc", "org:hhs-ocr"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- Interoperability
+  - slug: cures-act-information-blocking
+    name: 21st Century Cures Act - information blocking provisions and ONC Cures Act Final Rule
+    category: Interoperability
+    summary: The Cures Act prohibits health IT developers, health information networks and exchanges, and health care providers from practices likely to interfere with access, exchange or use of electronic health information, subject to defined exceptions.
+    issuing_authority: U.S. Congress; implemented by ONC (now ASTP/ONC), HHS-OIG and CMS
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2016-12-13"
+    revision_date: "2024-07-01"
+    effective_date: "2021-04-05"
+    legal_status: "In force. Information blocking regulations (45 CFR Part 171) have applied since 5 April 2021, with the full scope of electronic health information applying from 6 October 2022. HHS-OIG civil money penalties apply to developers and networks; a 2024 rule established disincentives for health care providers. Changes to information blocking proposed in 2025 were deferred in the October 2026 HTI-5 final rule; re-verify."
+    official_url: "https://www.healthit.gov/topic/information-blocking"
+    versions:
+      - {label: 21st Century Cures Act enacted, date: "2016-12-13", change_summary: "Section 4004 defined information blocking; other sections addressed certification and TEFCA."}
+      - {label: ONC Cures Act Final Rule, date: "2020-05-01", change_summary: "Defined actors and exceptions, and adopted API and other certification requirements."}
+      - {label: Applicability date, date: "2021-04-05", change_summary: "Information blocking provisions began to apply."}
+      - {label: Full EHI scope, date: "2022-10-06", change_summary: "Definition expanded from the USCDI data elements to all electronic health information in a designated record set."}
+      - {label: HTI-1 changes, date: "2024-01-09", change_summary: "Refined exceptions and added a TEFCA manner exception."}
+      - {label: Provider disincentives final rule, date: "2024-07-01", change_summary: "Established CMS program disincentives for providers found by OIG to have committed information blocking."}
+    details:
+      scope: Access, exchange and use of electronic health information (EHI).
+      applicability: Three classes of actors - health care providers, developers of certified health IT, and health information networks or exchanges. Knowledge standards differ between providers and other actors.
+      key_requirements:
+        - Do not engage in practices likely to interfere with access, exchange or use of EHI unless required by law or covered by an exception.
+        - Exceptions cover areas such as preventing harm, privacy, security, infeasibility, health IT performance, content and manner, fees, licensing and TEFCA manner.
+        - Document reliance on an exception (for example, organisational security policies supporting the security exception).
+        - Certified health IT developers must meet Conditions and Maintenance of Certification, including standardised API requirements.
+      relevant_controls: [cybersecurity-governance, identity-lifecycle, secure-configuration, vendor-risk-management]
+    sources: [healthit-information-blocking, healthit-cures-final-rule, ecfr]
+    related: ["regulation:onc-hti-1", "regulation:tefca", "regulation:cms-interoperability-patient-access-rule", "standard:hl7-fhir", "standard:uscdi", "technology:fhir-apis", "org:astp-onc", "journey:referral-information-exchange"]
+    last_verified: 2026-12-20
+
+  - slug: onc-hti-1
+    name: ONC HTI-1 Final Rule (Health Data, Technology, and Interoperability)
+    category: Interoperability
+    summary: A 2024 ONC rule that updated the Health IT Certification Program, introduced transparency requirements for predictive decision support in certified health IT, made USCDI version 3 the baseline, and refined information blocking.
+    issuing_authority: Office of the National Coordinator for Health IT (now ASTP/ONC), HHS
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2024-01-09"
+    revision_date: "2026"
+    effective_date: "2024-02-08"
+    legal_status: "In force as amended. HTI-1 has phased compliance dates for certified health IT developers, including USCDI v3 by 1 January 2026. Later rules (HTI-2 in 2024, HTI-4 in 2025 and the HTI-5 final rule released in October 2026, which removed or revised a number of certification criteria) change parts of the program; check the ASTP/ONC certification regulations page for the current criteria."
+    official_url: "https://www.federalregister.gov/documents/2024/01/09/2023-28857/health-data-technology-and-interoperability-certification-program-updates-algorithm-transparency-and"
+    versions:
+      - {label: Proposed rule, date: "2023-04-18", change_summary: "HTI-1 proposed."}
+      - {label: Final rule, date: "2024-01-09", change_summary: "Published in the Federal Register; effective 8 February 2024."}
+      - {label: USCDI v3 baseline, date: "2026-01-01", change_summary: "Certified health IT expected to support USCDI v3."}
+      - {label: HTI-5 final rule, date: "2026", change_summary: "Deregulatory rule released October 2026 removed or revised certification criteria; privacy and security criteria were reported as retained (verify details)."}
+    details:
+      scope: The ONC Health IT Certification Program and information blocking regulations.
+      applicability: Developers of certified health IT directly; providers indirectly through CMS programs that require certified EHR technology.
+      key_requirements:
+        - Replaced the clinical decision support criterion with a decision support interventions criterion, including source-attribute transparency for predictive decision support.
+        - Adopted USCDI v3 as the baseline data standard for certified health IT.
+        - Moved to an edition-less certification approach.
+        - Updated API and electronic case reporting requirements and adopted new Conditions of Certification such as Insights reporting.
+        - Refined information blocking exceptions and definitions.
+      relevant_controls: [secure-configuration, vulnerability-management, vendor-risk-management]
+    sources: [fr-hti-1, healthit-certification-regulations, healthit-hti-5]
+    related: ["regulation:cures-act-information-blocking", "standard:uscdi", "standard:hl7-fhir", "technology:clinical-decision-support", "technology:predictive-analytics", "technology:ehr-systems", "org:astp-onc"]
+    last_verified: 2026-12-20
+
+  - slug: cms-interoperability-patient-access-rule
+    name: CMS Interoperability and Patient Access Final Rule (CMS-9115-F)
+    category: Interoperability
+    summary: A 2020 CMS rule that required many government-regulated payers to give patients access to their claims and clinical data through FHIR-based APIs and to publish provider directories, and added a hospital requirement to send admission, discharge and transfer event notifications.
+    issuing_authority: Centers for Medicare & Medicaid Services
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2020-05-01"
+    revision_date: "2024-02-08"
+    effective_date: "2020-06-30"
+    legal_status: "In force as amended. Patient Access API enforcement began 1 July 2021. Several provisions were expanded or replaced by the CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F)."
+    official_url: "https://www.cms.gov/priorities/key-initiatives/burden-reduction/interoperability/policies-and-regulations/cms-interoperability-and-patient-access-final-rule-cms-9115-f"
+    versions:
+      - {label: Final rule, date: "2020-05-01", change_summary: "Published alongside the ONC Cures Act Final Rule."}
+      - {label: Hospital event notification CoP, date: "2021-05-01", change_summary: "Hospital Conditions of Participation for patient event notifications took effect."}
+      - {label: Patient Access and Provider Directory API enforcement, date: "2021-07-01", change_summary: "CMS began enforcing the API requirements."}
+      - {label: Amended by CMS-0057-F, date: "2024-02-08", change_summary: "Expanded Patient Access API content and revised payer-to-payer exchange."}
+    details:
+      scope: Data access for enrollees of CMS-regulated payers, provider directories and hospital event notifications.
+      applicability: Medicare Advantage organisations, Medicaid and CHIP fee-for-service programs and managed care plans, and QHP issuers on the federally facilitated exchanges; Medicare-participating hospitals for event notifications.
+      key_requirements:
+        - Provide a Patient Access API, using HL7 FHIR, giving enrollees access to claims, encounter and certain clinical data.
+        - Provide a Provider Directory API.
+        - Hospitals with capable EHRs send electronic patient event notifications on admission, discharge or transfer.
+        - CMS publicly identifies clinicians and hospitals that may be information blocking or lack digital contact information in NPPES.
+      relevant_controls: [identity-lifecycle, multifactor-authentication, vendor-risk-management, logging-monitoring]
+    sources: [cms-9115-f, fr-cms-9115-f]
+    related: ["regulation:cms-interoperability-prior-authorization-rule", "regulation:cures-act-information-blocking", "standard:hl7-fhir", "standard:smart-on-fhir", "technology:fhir-apis", "payer:medicare-advantage", "payer:medicaid", "org:cms"]
+    last_verified: 2026-12-20
+
+  - slug: cms-interoperability-prior-authorization-rule
+    name: CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F)
+    category: Interoperability
+    summary: A January 2024 CMS rule that requires impacted payers to speed up and report on prior authorization decisions and to build FHIR APIs for patient access, provider access, payer-to-payer exchange and electronic prior authorization.
+    issuing_authority: Centers for Medicare & Medicaid Services
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2024-02-08"
+    revision_date: null
+    effective_date: "2024-04-08"
+    legal_status: "In force with phased compliance. Most operational provisions (decision timeframes, specific denial reasons, public reporting of prior authorization metrics) apply from January 2026; most API requirements apply from January 2027 (Medicaid and CHIP dates are tied to rating periods). Confirm current dates and any enforcement discretion on the CMS page."
+    official_url: "https://www.cms.gov/priorities/key-initiatives/burden-reduction/interoperability/policies-and-regulations/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f"
+    versions:
+      - {label: Final rule announced, date: "2024-01-17", change_summary: "CMS released the final rule."}
+      - {label: Federal Register publication, date: "2024-02-08", change_summary: "Published; effective 8 April 2024."}
+      - {label: Operational provisions, date: "2026-01", change_summary: "Prior authorization decision timeframes and specific denial reasons apply; first public metrics reports due in 2026."}
+      - {label: API provisions, date: "2027-01", change_summary: "Provider Access, Payer-to-Payer, Prior Authorization and enhanced Patient Access APIs due."}
+    details:
+      scope: Prior authorization processes and FHIR-based data exchange for impacted payers; a related electronic prior authorization measure for MIPS eligible clinicians and hospitals.
+      applicability: Medicare Advantage organisations, state Medicaid and CHIP fee-for-service programs, Medicaid and CHIP managed care entities, and QHP issuers on the federally facilitated exchanges. Commercial employer plans are generally not directly covered.
+      key_requirements:
+        - Decide expedited prior authorization requests within 72 hours and standard requests within 7 calendar days (for applicable payers).
+        - Give a specific reason when a prior authorization request is denied.
+        - Publicly report prior authorization metrics annually.
+        - Implement a Prior Authorization API supporting documentation requirements and requests.
+        - Implement a Provider Access API and a Payer-to-Payer API, and add prior authorization information to the Patient Access API.
+      relevant_controls: [identity-lifecycle, multifactor-authentication, vendor-risk-management, logging-monitoring, secure-configuration]
+    sources: [cms-0057-f, fr-cms-0057-f]
+    related: ["journey:prior-authorization", "regulation:cms-interoperability-patient-access-rule", "standard:hl7-fhir", "standard:x12-transactions", "technology:fhir-apis", "payer:medicare-advantage", "payer:medicaid", "payer:aca-marketplace", "org:cms"]
+    last_verified: 2026-12-20
+
+  - slug: tefca
+    name: Trusted Exchange Framework and Common Agreement (TEFCA)
+    category: Interoperability
+    summary: A voluntary nationwide framework, required by the Cures Act, under which designated Qualified Health Information Networks (QHINs) connect to one another so that participants can exchange health information under common rules.
+    issuing_authority: ASTP/ONC (HHS), with The Sequoia Project as Recognized Coordinating Entity
+    jurisdiction: United States (federal)
+    doc_type: program
+    publication_date: "2022-01-18"
+    revision_date: "2024"
+    effective_date: null
+    legal_status: "Operating; participation is voluntary. The first QHINs were designated and exchange went live in December 2023. Common Agreement Version 2.0 (2024) added FHIR-based exchange. Parts of TEFCA governance were codified in regulation in December 2024 (45 CFR Part 172). Check the RCE site for the current list of QHINs and documents."
+    official_url: "https://www.healthit.gov/topic/interoperability/policy/trusted-exchange-framework-and-common-agreement-tefca"
+    versions:
+      - {label: Cures Act requirement, date: "2016-12-13", change_summary: "Section 4003 directed development of a trusted exchange framework and common agreement."}
+      - {label: TEF and Common Agreement Version 1, date: "2022-01-18", change_summary: "Published the framework and agreement and opened QHIN applications."}
+      - {label: First QHINs designated, date: "2023-12", change_summary: "Initial QHINs designated; TEFCA exchange became operational."}
+      - {label: Common Agreement Version 2.0, date: "2024", change_summary: "Added FHIR-based exchange requirements."}
+      - {label: TEFCA provisions codified, date: "2024-12", change_summary: "HTI-2 final rule added QHIN designation and oversight provisions in 45 CFR Part 172."}
+    details:
+      scope: Network-to-network health information exchange for exchange purposes such as treatment, payment, health care operations, public health, government benefits determination and individual access services.
+      applicability: QHINs that sign the Common Agreement, and participants and sub-participants (providers, payers, public health agencies, individual access services) that join through them.
+      key_requirements:
+        - QHINs meet eligibility, governance, technical and security requirements set by the Common Agreement and Standard Operating Procedures.
+        - Participants agree to flow-down terms covering permitted purposes, privacy and security.
+        - QHINs and many participants must meet security requirements and report TEFCA security incidents.
+        - Non-HIPAA entities participating in TEFCA take on privacy and security obligations through the agreement.
+      relevant_controls: [vendor-risk-management, identity-lifecycle, information-sharing, incident-response-plans, encryption]
+    sources: [healthit-tefca, tefca-rce]
+    related: ["regulation:cures-act-information-blocking", "technology:health-information-exchange", "standard:hl7-fhir", "standard:ihe-profiles", "org:sequoia-project", "org:astp-onc", "journey:referral-information-exchange", "journey:public-health-case-reporting"]
+    last_verified: 2026-12-20
+
+  - slug: 42-cfr-part-2
+    name: Confidentiality of Substance Use Disorder Patient Records (42 CFR Part 2)
+    category: Health information privacy
+    summary: Federal rules that give extra confidentiality protection to records from federally assisted substance use disorder treatment programs. A February 2024 final rule aligned Part 2 more closely with HIPAA.
+    issuing_authority: U.S. Department of Health and Human Services (SAMHSA and OCR)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "1975"
+    revision_date: "2024-02-16"
+    effective_date: "2024-04-16"
+    legal_status: "In force. The 2024 final rule took effect 16 April 2024 with a compliance date of 16 February 2026. Enforcement responsibility is being aligned with HIPAA enforcement at HHS OCR; check the HHS OCR and SAMHSA pages for enforcement status."
+    official_url: "https://www.ecfr.gov/current/title-42/chapter-I/subchapter-A/part-2"
+    versions:
+      - {label: Original regulations, date: "1975", change_summary: "Established confidentiality protections for alcohol and drug abuse patient records."}
+      - {label: 2017 and 2018 revisions, date: "2017", change_summary: "Modernised consent and disclosure provisions."}
+      - {label: 2020 revisions, date: "2020", change_summary: "Further eased certain care coordination disclosures."}
+      - {label: CARES Act section 3221, date: "2020-03-27", change_summary: "Directed HHS to align Part 2 with HIPAA for treatment, payment and operations and for penalties and breach notification."}
+      - {label: 2024 final rule, date: "2024-02-16", change_summary: "Implemented CARES Act alignment; effective 16 April 2024, compliance by 16 February 2026."}
+    details:
+      scope: Records that identify a patient as having or having had a substance use disorder, created by federally assisted Part 2 programs, and recipients of those records.
+      applicability: Federally assisted programs that hold themselves out as providing SUD diagnosis, treatment or referral, and lawful holders of Part 2 records.
+      key_requirements:
+        - A single patient consent may cover future uses and disclosures for treatment, payment and health care operations.
+        - HIPAA covered entities and business associates receiving records under such consent may redisclose them as HIPAA permits, with limits.
+        - Records may not be used in civil, criminal, administrative or legislative proceedings against the patient without consent or a court order meeting Part 2 standards.
+        - HIPAA-style breach notification and civil and criminal penalties apply.
+        - Separate protection applies to SUD counseling notes.
+      relevant_controls: [access-reviews, data-loss-prevention, encryption, identity-lifecycle, incident-response-plans]
+    sources: [fr-42-cfr-part-2-2024, ecfr, hhs-hipaa]
+    related: ["regulation:hipaa-privacy-rule", "regulation:hipaa-breach-notification-rule", "condition:opioid-use-disorder", "program:overdose-prevention", "org:samhsa", "org:hhs-ocr"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- CMS participation and care delivery
+  - slug: cms-conditions-of-participation
+    name: Medicare Conditions of Participation for Hospitals (42 CFR Part 482) and related provider requirements
+    category: Health care operations
+    summary: The health and safety standards hospitals and many other provider types must meet to take part in Medicare and Medicaid, covering governance, patient rights, quality improvement, infection control, records and emergency preparedness.
+    issuing_authority: Centers for Medicare & Medicaid Services
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "1966"
+    revision_date: null
+    effective_date: null
+    legal_status: "In force and frequently amended through annual payment rules and stand-alone rules. Compliance is assessed by state survey agencies or by CMS-approved accrediting organisations with deeming authority. Check the current eCFR text."
+    official_url: "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-482"
+    versions:
+      - {label: Medicare begins, date: "1966-07-01", change_summary: "Hospitals had to meet conditions of participation to receive Medicare payment."}
+      - {label: Event notification requirement, date: "2021-05-01", change_summary: "CMS-9115-F added an electronic patient event notification requirement to hospital CoPs."}
+    details:
+      scope: Hospitals (Part 482) and, in other parts of 42 CFR, critical access hospitals, skilled nursing facilities, home health agencies, hospices, dialysis facilities, ambulatory surgical centers and other provider types.
+      applicability: Providers participating in Medicare and Medicaid. Accredited hospitals may be "deemed" to meet the CoPs.
+      key_requirements:
+        - Governing body accountability, medical staff organisation and nursing services.
+        - Patient rights, including privacy, safety and limits on restraint and seclusion.
+        - Quality assessment and performance improvement (QAPI) programs.
+        - Infection prevention and control and antibiotic stewardship.
+        - Medical records that are accurate, promptly completed, confidential and retrievable.
+        - Emergency preparedness programs (42 CFR 482.15 for hospitals).
+      relevant_controls: [cybersecurity-governance, downtime-procedures, contingency-planning, access-reviews]
+    sources: [cms-cop, ecfr]
+    related: ["regulation:cms-emergency-preparedness-rule", "regulation:joint-commission-accreditation", "regulation:ssa-title-xviii-medicare", "facility:general-acute-care-hospital", "facility:critical-access-hospital", "safety:healthcare-associated-infections", "org:cms"]
+    last_verified: 2026-12-20
+
+  - slug: cms-emergency-preparedness-rule
+    name: CMS Emergency Preparedness Rule
+    category: Emergency preparedness
+    summary: Requires Medicare- and Medicaid-participating providers and suppliers to maintain an all-hazards emergency preparedness program, including a risk assessment, plan, policies, communication plan, training and testing.
+    issuing_authority: Centers for Medicare & Medicaid Services
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2016-09-16"
+    revision_date: "2019-09-30"
+    effective_date: "2016-11-15"
+    legal_status: "In force. Implementation was required by 15 November 2017. A 2019 burden-reduction rule changed review and exercise frequencies for many provider types; the requirements also explicitly include emerging infectious diseases in the all-hazards approach."
+    official_url: "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-emergency-preparedness"
+    versions:
+      - {label: Final rule, date: "2016-09-16", change_summary: "Established emergency preparedness requirements across 17 provider and supplier types."}
+      - {label: Implementation date, date: "2017-11-15", change_summary: "Providers required to comply."}
+      - {label: Burden reduction rule, date: "2019-09-30", change_summary: "Moved many program reviews to biennial and adjusted exercise requirements for some providers."}
+    details:
+      scope: All-hazards emergency planning, including natural disasters, infrastructure failures, infectious disease and cyberattacks affecting operations.
+      applicability: Hospitals, critical access hospitals, long-term care facilities, home health agencies, hospices, dialysis facilities, ambulatory surgical centers and other provider and supplier types.
+      key_requirements:
+        - Conduct a facility- and community-based all-hazards risk assessment.
+        - Maintain an emergency plan and policies and procedures, including subsistence needs, evacuation or shelter-in-place, medical documentation and use of volunteers.
+        - Maintain a communication plan coordinating with officials and other providers.
+        - Train staff and test the plan through exercises.
+        - Hospitals, critical access hospitals and long-term care facilities must address emergency and standby power.
+      relevant_controls: [contingency-planning, downtime-procedures, cyber-incident-exercises, incident-response-plans, restoration-testing]
+    sources: [cms-emergency-preparedness, fr-ep-rule-2016, aspr-tracie]
+    related: ["regulation:cms-conditions-of-participation", "regulation:pahpa", "guidance:hospital-incident-command-system", "guidance:healthcare-coalitions", "guidance:ehr-downtime-planning", "program:hospital-preparedness-program", "facility:general-acute-care-hospital", "org:aspr"]
+    last_verified: 2026-12-20
+
+  - slug: emtala
+    name: Emergency Medical Treatment and Labor Act (EMTALA)
+    category: Health care operations
+    summary: Requires Medicare-participating hospitals with emergency departments to provide a medical screening examination to anyone who comes seeking emergency care and to stabilise or appropriately transfer patients with emergency medical conditions, regardless of ability to pay.
+    issuing_authority: U.S. Congress (administered by CMS; civil penalties by HHS-OIG)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1986"
+    revision_date: null
+    effective_date: null
+    legal_status: "In force (42 U.S.C. 1395dd; regulations at 42 CFR 489.24). Obligations continue during cyber incidents and diversions; how a hospital meets them during an outage should be planned in advance."
+    official_url: "https://www.cms.gov/medicare/regulations-guidance/legislation/emergency-medical-treatment-labor-act"
+    versions:
+      - {label: Enacted, date: "1986", change_summary: "Enacted as part of the Consolidated Omnibus Budget Reconciliation Act of 1985 (COBRA), signed in 1986."}
+    details:
+      scope: Individuals who come to a hospital's dedicated emergency department, or elsewhere on hospital property, requesting examination or treatment for a medical condition.
+      applicability: Medicare-participating hospitals with emergency departments, and hospitals with specialised capabilities that must accept appropriate transfers.
+      key_requirements:
+        - Provide an appropriate medical screening examination.
+        - Stabilise an emergency medical condition within the hospital's capability, or transfer appropriately.
+        - Do not delay screening or stabilisation to ask about payment or insurance.
+        - Meet transfer requirements, including receiving hospital acceptance and transfer of records.
+        - Maintain on-call lists and signage.
+      relevant_controls: [downtime-procedures, contingency-planning, incident-response-plans]
+    sources: [cms-emtala, ecfr]
+    related: ["facility:general-acute-care-hospital", "facility:freestanding-emergency-department", "facility:critical-access-hospital", "journey:hospital-admission-discharge", "threat:ehr-outage", "org:cms"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- Medical devices
+  - slug: fdca-524b-cyber-devices
+    name: FD&C Act section 524B - Ensuring Cybersecurity of Devices
+    category: Medical device cybersecurity
+    summary: A statutory requirement, added in 2022, that manufacturers submitting premarket applications for "cyber devices" provide plans and processes for managing cybersecurity, including a software bill of materials.
+    issuing_authority: U.S. Congress (administered by FDA)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2022-12-29"
+    revision_date: null
+    effective_date: "2023-03-29"
+    legal_status: "In force since 29 March 2023. FDA stated it would generally not refuse to accept submissions solely on these grounds before 1 October 2023, after which incomplete cybersecurity information could lead to refusal to accept. FDA's premarket cybersecurity guidance explains how it applies section 524B."
+    official_url: "https://www.congress.gov/bill/117th-congress/house-bill/2617"
+    versions:
+      - {label: Consolidated Appropriations Act, 2023, date: "2022-12-29", change_summary: "Section 3305 of the Food and Drug Omnibus Reform Act added section 524B to the FD&C Act."}
+      - {label: Effective date, date: "2023-03-29", change_summary: "Requirements applied to applicable submissions from this date."}
+      - {label: Refuse-to-accept policy start, date: "2023-10-01", change_summary: "FDA began using refuse-to-accept for submissions lacking required cybersecurity information."}
+    details:
+      scope: Cyber devices - devices that include software, can connect to the internet, and contain characteristics that could be vulnerable to cybersecurity threats.
+      applicability: Sponsors of 510(k), De Novo, PMA, HDE and certain other premarket submissions for cyber devices.
+      key_requirements:
+        - Submit a plan to monitor, identify and address postmarket cybersecurity vulnerabilities and exploits, including coordinated vulnerability disclosure.
+        - Design, develop and maintain processes giving reasonable assurance the device and related systems are cybersecure, and make updates and patches available.
+        - Provide a software bill of materials covering commercial, open-source and off-the-shelf software components.
+        - Meet other requirements FDA may establish by regulation.
+      relevant_controls: [sbom-management, vulnerability-management, patch-management, medical-device-inventory, clinical-engineering-it-collaboration]
+    sources: [fda-device-cybersecurity, fda-premarket-cyber-guidance]
+    related: ["GUIDED_BY regulation:fda-premarket-cybersecurity-guidance", "regulation:fda-postmarket-cybersecurity-guidance", "threat:medical-device-vulnerabilities", "threat:software-supply-chain", "technology:iomt-devices", "control:sbom-management", "org:fda", "course:medical-device-security"]
+    last_verified: 2026-12-20
+
+  - slug: fda-premarket-cybersecurity-guidance
+    name: "FDA guidance: Cybersecurity in Medical Devices - Quality Management System Considerations and Content of Premarket Submissions"
+    category: Medical device cybersecurity
+    summary: FDA's guidance on how manufacturers should design secure devices under the quality system and what cybersecurity documentation to include in premarket submissions, including how FDA applies section 524B.
+    issuing_authority: U.S. Food and Drug Administration (CDRH and CBER)
+    jurisdiction: United States (federal)
+    doc_type: guidance
+    publication_date: "2023-09-27"
+    revision_date: "2026-02"
+    effective_date: null
+    legal_status: "Final guidance; nonbinding but reflects FDA's current thinking. First finalised on 27 September 2023 (replacing the 2014 premarket guidance), updated on 27 June 2025, and superseded again by a February 2026 final version titled 'Quality Management System Considerations' that also addresses section 524B cyber devices. Check the FDA guidance page for the current version."
+    official_url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cybersecurity-medical-devices-quality-system-considerations-and-content-premarket-submissions"
+    versions:
+      - {label: Original premarket guidance, date: "2014-10", change_summary: "First FDA final guidance on premarket cybersecurity content."}
+      - {label: Draft revisions, date: "2018", change_summary: "Draft revision issued; a further draft followed in 2022."}
+      - {label: Final guidance, date: "2023-09-27", change_summary: "Replaced the 2014 guidance with a secure product development framework approach."}
+      - {label: Updated final guidance, date: "2025-06-27", change_summary: "Updated final guidance superseding the 2023 version, adding recommendations on section 524B cyber devices."}
+      - {label: February 2026 final guidance, date: "2026-02", change_summary: "Superseded the June 2025 version; retitled to refer to Quality Management System considerations."}
+    details:
+      scope: Devices with cybersecurity considerations, including software functions; quality system design controls and premarket documentation.
+      applicability: Medical device manufacturers and sponsors of premarket submissions. Health care delivery organisations use the resulting labelling and SBOM information.
+      key_requirements:
+        - Use a secure product development framework across the device lifecycle.
+        - Perform security risk management and threat modelling, distinct from but linked to safety risk management.
+        - Document security architecture and views, and cybersecurity testing including penetration testing.
+        - Provide an SBOM and information about software support and known vulnerabilities.
+        - Provide labelling that helps users operate the device securely, including end-of-support information.
+        - Describe plans for postmarket vulnerability management and updates.
+      relevant_controls: [sbom-management, vulnerability-management, secure-configuration, medical-device-inventory, clinical-engineering-it-collaboration]
+    sources: [fda-premarket-cyber-guidance, fda-device-cybersecurity]
+    related: ["regulation:fdca-524b-cyber-devices", "regulation:fda-postmarket-cybersecurity-guidance", "regulation:iec-80001-1", "technology:infusion-pumps", "technology:patient-monitoring", "threat:medical-device-vulnerabilities", "org:fda"]
+    last_verified: 2026-12-20
+
+  - slug: fda-postmarket-cybersecurity-guidance
+    name: "FDA guidance: Postmarket Management of Cybersecurity in Medical Devices"
+    category: Medical device cybersecurity
+    summary: FDA's guidance on how manufacturers should monitor, assess and remediate cybersecurity vulnerabilities in devices already on the market, including when changes and reports to FDA are needed.
+    issuing_authority: U.S. Food and Drug Administration (CDRH and CBER)
+    jurisdiction: United States (federal)
+    doc_type: guidance
+    publication_date: "2016-12"
+    revision_date: null
+    effective_date: null
+    legal_status: "Final guidance (December 2016); nonbinding but reflects FDA's current thinking. Read together with section 524B and the premarket guidance; check the FDA page for any later revision."
+    official_url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/postmarket-management-cybersecurity-medical-devices"
+    versions:
+      - {label: Draft guidance, date: "2016-01", change_summary: "Draft issued for comment."}
+      - {label: Final guidance, date: "2016-12", change_summary: "Finalised."}
+    details:
+      scope: Marketed medical devices containing software or programmable logic, and software that is a device.
+      applicability: Device manufacturers; informs health care delivery organisations' expectations of vendors.
+      key_requirements:
+        - Maintain a cybersecurity risk management program covering monitoring, vulnerability intake and assessment.
+        - Distinguish controlled from uncontrolled risk to essential clinical performance.
+        - Routine updates and patches to address vulnerabilities generally do not require advance FDA notification.
+        - For uncontrolled risks, remediate and communicate promptly; certain reporting may be avoided if conditions are met, including participation in an information sharing and analysis organisation.
+        - Adopt coordinated vulnerability disclosure.
+      relevant_controls: [vulnerability-management, patch-management, information-sharing, medical-device-inventory, clinical-engineering-it-collaboration]
+    sources: [fda-postmarket-cyber-guidance, fda-device-cybersecurity]
+    related: ["regulation:fdca-524b-cyber-devices", "regulation:fda-premarket-cybersecurity-guidance", "threat:medical-device-vulnerabilities", "threat:legacy-systems", "control:information-sharing", "org:fda", "org:health-isac"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- Financing and coverage law
+  - slug: no-surprises-act
+    name: No Surprises Act
+    category: Health care financing
+    summary: A federal law that protects people with most private health coverage from surprise out-of-network bills for emergency care, certain care at in-network facilities and air ambulance services, and sets up a payment dispute process between providers and plans.
+    issuing_authority: U.S. Congress (administered by HHS/CMS, Labor and Treasury)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2020-12-27"
+    revision_date: null
+    effective_date: "2022-01-01"
+    legal_status: "In force for plan years beginning on or after 1 January 2022 (regulations largely at 45 CFR Part 149 and parallel Labor and Treasury rules). Parts of the independent dispute resolution rules have been litigated and revised; check CMS for current operations."
+    official_url: "https://www.cms.gov/nosurprises"
+    versions:
+      - {label: Enacted, date: "2020-12-27", change_summary: "Division BB, Title I of the Consolidated Appropriations Act, 2021."}
+      - {label: Interim final rules, date: "2021", change_summary: "Departments issued rules on patient protections and the IDR process."}
+      - {label: Protections take effect, date: "2022-01-01", change_summary: "Core consumer protections began to apply."}
+    details:
+      scope: Emergency services, non-emergency services by out-of-network providers at in-network facilities, air ambulance services, and good faith estimates for uninsured or self-pay patients.
+      applicability: Group health plans and health insurers, and providers, facilities and air ambulance providers. Medicare and Medicaid have separate balance-billing protections.
+      key_requirements:
+        - Limit patient cost-sharing for covered surprise bills to in-network amounts.
+        - Prohibit balance billing in covered situations unless valid notice and consent applies where permitted.
+        - Resolve payment disputes between plans and providers through open negotiation and federal independent dispute resolution.
+        - Provide good faith estimates to uninsured or self-pay patients and allow a patient-provider dispute process.
+      relevant_controls: [vendor-risk-management, contingency-planning]
+    sources: [cms-no-surprises, ecfr]
+    related: ["payer:employer-sponsored-insurance", "payer:aca-marketplace", "payer:out-of-pocket", "journey:claims-adjudication-appeals", "journey:outpatient-revenue-cycle", "org:cms", "course:health-insurance-coverage"]
+    last_verified: 2026-12-20
+
+  - slug: affordable-care-act
+    name: Patient Protection and Affordable Care Act (ACA)
+    category: Health care financing
+    summary: The 2010 law that reformed the individual insurance market, created health insurance marketplaces and premium tax credits, allowed states to expand Medicaid and created new payment and quality programs.
+    issuing_authority: U.S. Congress (administered by HHS, Treasury and Labor)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2010-03-23"
+    revision_date: "2010-03-30"
+    effective_date: null
+    legal_status: "In force as amended and as interpreted by the courts. Medicaid expansion is optional for states following the 2012 Supreme Court decision. Enhanced premium tax credits enacted in 2021 and extended in 2022 were scheduled to end after 2025, and later legislation has changed marketplace and Medicaid rules; verify current law."
+    official_url: "https://www.congress.gov/bill/111th-congress/house-bill/3590"
+    versions:
+      - {label: Enacted, date: "2010-03-23", change_summary: "Public Law 111-148."}
+      - {label: Health Care and Education Reconciliation Act, date: "2010-03-30", change_summary: "Amended the ACA."}
+      - {label: NFIB v. Sebelius, date: "2012", change_summary: "Supreme Court upheld the individual mandate as a tax and made Medicaid expansion effectively optional for states."}
+      - {label: Marketplaces and major market reforms, date: "2014-01-01", change_summary: "Marketplace coverage, premium tax credits and guaranteed issue took effect."}
+    details:
+      scope: Private insurance market rules, marketplaces, Medicaid eligibility, Medicare payment reforms, prevention, and administrative simplification provisions.
+      applicability: Health insurers, group health plans, states, and Medicare and Medicaid providers.
+      key_requirements:
+        - Guaranteed issue and limits on rating based on health status in the individual and small-group markets.
+        - Coverage of essential health benefits and preventive services without cost-sharing for most plans.
+        - Health insurance marketplaces with income-based premium tax credits.
+        - Optional Medicaid expansion to adults with income up to 138 percent of the federal poverty level.
+        - Created the Center for Medicare and Medicaid Innovation and the Medicare Shared Savings Program.
+        - Directed adoption of operating rules for HIPAA transactions.
+      relevant_controls: [vendor-risk-management, identity-lifecycle]
+    sources: [cms-marketplace, cms-home]
+    related: ["payer:aca-marketplace", "payer:medicaid", "payer:employer-sponsored-insurance", "regulation:ssa-title-xix-medicaid", "regulation:hipaa-transactions-code-sets", "org:cms", "course:health-insurance-coverage"]
+    last_verified: 2026-12-20
+
+  - slug: ssa-title-xviii-medicare
+    name: Social Security Act Title XVIII (Medicare)
+    category: Health care financing
+    summary: The part of the Social Security Act that establishes Medicare, the federal health insurance program for people 65 and older and for certain younger people with disabilities or end-stage renal disease.
+    issuing_authority: U.S. Congress (administered by CMS)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1965-07-30"
+    revision_date: "2022"
+    effective_date: "1966-07-01"
+    legal_status: "In force and amended frequently. Annual payment rules set Medicare rates and policies. Medicare drug price negotiation under the Inflation Reduction Act of 2022 produced the first negotiated prices effective in 2026."
+    official_url: "https://www.ssa.gov/OP_Home/ssact/title18/1800.htm"
+    versions:
+      - {label: Social Security Amendments of 1965, date: "1965-07-30", change_summary: "Created Medicare Part A (hospital insurance) and Part B (medical insurance)."}
+      - {label: Coverage begins, date: "1966-07-01", change_summary: "Medicare benefits began."}
+      - {label: Disability and ESRD coverage, date: "1972", change_summary: "Extended Medicare to certain people with disabilities and end-stage renal disease."}
+      - {label: Balanced Budget Act, date: "1997", change_summary: "Created Medicare+Choice (later Medicare Advantage, Part C)."}
+      - {label: Medicare Modernization Act, date: "2003-12-08", change_summary: "Created the Part D prescription drug benefit, starting in 2006, and renamed Part C Medicare Advantage."}
+      - {label: Inflation Reduction Act, date: "2022", change_summary: "Authorised Medicare drug price negotiation and Part D redesign."}
+    details:
+      scope: Eligibility, benefits, provider participation and payment for Medicare Parts A, B, C and D.
+      applicability: Beneficiaries, participating providers and suppliers, Medicare Advantage organisations and Part D sponsors.
+      key_requirements:
+        - Providers must meet Conditions of Participation or Coverage to be paid.
+        - Payment systems (for example inpatient and outpatient prospective payment, physician fee schedule) are updated through annual rulemaking.
+        - Medicare Advantage and Part D plans contract with CMS and are subject to program requirements and audits.
+        - Program integrity provisions address fraud, waste and abuse.
+      relevant_controls: [vendor-risk-management, identity-lifecycle, contingency-planning]
+    sources: [cms-history, cms-home]
+    related: ["payer:medicare", "payer:medicare-advantage", "payer:medicare-part-d", "regulation:cms-conditions-of-participation", "journey:medicare-enrollment", "org:cms", "course:us-healthcare-system-101"]
+    last_verified: 2026-12-20
+
+  - slug: ssa-title-xix-medicaid
+    name: Social Security Act Title XIX (Medicaid)
+    category: Health care financing
+    summary: The part of the Social Security Act that establishes Medicaid, a joint federal-state program that pays for health care for eligible low-income people, including long-term services and supports.
+    issuing_authority: U.S. Congress (administered by CMS and the states)
+    jurisdiction: United States (federal and state)
+    doc_type: law
+    publication_date: "1965-07-30"
+    revision_date: "2025"
+    effective_date: null
+    legal_status: "In force and amended frequently. States run their programs under approved state plans and waivers. The 2025 reconciliation law (Public Law 119-21) made significant Medicaid changes phased in from 2026 onward, including eligibility and work-related requirements for some expansion adults; verify specific provisions and dates with CMS and state agencies."
+    official_url: "https://www.ssa.gov/OP_Home/ssact/title19/1900.htm"
+    versions:
+      - {label: Social Security Amendments of 1965, date: "1965-07-30", change_summary: "Created Medicaid."}
+      - {label: CHIP created (Title XXI), date: "1997", change_summary: "The Balanced Budget Act of 1997 created the State Children's Health Insurance Program alongside Medicaid."}
+      - {label: Affordable Care Act expansion, date: "2010-03-23", change_summary: "Created the adult expansion group, optional for states after 2012."}
+      - {label: 2025 reconciliation law, date: "2025-07", change_summary: "Enacted major Medicaid financing and eligibility changes with phased effective dates (verify)."}
+    details:
+      scope: Eligibility, benefits, financing and administration of Medicaid; CHIP is authorised under Title XXI.
+      applicability: States, managed care organisations, participating providers and beneficiaries.
+      key_requirements:
+        - Federal matching funds (FMAP) for state spending under an approved state plan.
+        - Mandatory eligibility groups and benefits, with optional groups and benefits chosen by states.
+        - Section 1115 demonstrations and other waivers allow states to test different approaches.
+        - Managed care plans must meet federal contracting, access and quality rules.
+      relevant_controls: [vendor-risk-management, identity-lifecycle, contingency-planning]
+    sources: [medicaid-gov, cms-history]
+    related: ["payer:medicaid", "payer:chip", "regulation:affordable-care-act", "regulation:cms-interoperability-prior-authorization-rule", "facility:federally-qualified-health-center", "facility:skilled-nursing-facility", "org:cms"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- Preparedness law
+  - slug: pahpa
+    name: Pandemic and All-Hazards Preparedness Act (PAHPA)
+    category: Emergency preparedness
+    summary: The 2006 law, reauthorised in 2013 and 2019, that organised federal public health and medical preparedness, created the HHS preparedness office now known as ASPR and BARDA, and authorised the Hospital Preparedness Program.
+    issuing_authority: U.S. Congress (administered by HHS/ASPR, CDC and others)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2006-12-19"
+    revision_date: "2019-06-24"
+    effective_date: null
+    legal_status: "The statutory provisions remain in the Public Health Service Act, but many authorisations of appropriations under the 2019 reauthorisation expired on 30 September 2023. Some authorities have been extended temporarily in later legislation; whether a full reauthorisation has been enacted should be re-verified."
+    official_url: "https://www.congress.gov/bill/109th-congress/senate-bill/3678"
+    versions:
+      - {label: PAHPA enacted, date: "2006-12-19", change_summary: "Public Law 109-417; created the Assistant Secretary for Preparedness and Response and BARDA."}
+      - {label: PAHPRA reauthorisation, date: "2013-03-13", change_summary: "Pandemic and All-Hazards Preparedness Reauthorization Act."}
+      - {label: PAHPAI reauthorisation, date: "2019-06-24", change_summary: "Pandemic and All-Hazards Preparedness and Advancing Innovation Act."}
+      - {label: Authorisations lapse, date: "2023-09-30", change_summary: "Many authorisations of appropriations expired pending reauthorisation."}
+    details:
+      scope: Federal public health and medical preparedness and response, medical countermeasure development, the Strategic National Stockpile and health care system readiness.
+      applicability: Federal agencies, states, health care coalitions and grant recipients.
+      key_requirements:
+        - Establishes ASPR's leadership role for public health and medical emergencies.
+        - Authorises the Hospital Preparedness Program and Public Health Emergency Preparedness cooperative agreements.
+        - Supports advanced development of medical countermeasures through BARDA.
+        - Supports volunteer registration (ESAR-VHP) and the Medical Reserve Corps.
+      relevant_controls: [contingency-planning, information-sharing, cyber-incident-exercises]
+    sources: [aspr-cip, aspr-tracie]
+    related: ["program:hospital-preparedness-program", "program:strategic-national-stockpile", "regulation:prep-act", "regulation:cms-emergency-preparedness-rule", "guidance:healthcare-coalitions", "guidance:medical-countermeasure-dispensing", "org:aspr"]
+    last_verified: 2026-12-20
+
+  - slug: prep-act
+    name: Public Readiness and Emergency Preparedness (PREP) Act
+    category: Emergency preparedness
+    summary: A 2005 law that lets the HHS Secretary issue declarations giving liability immunity to manufacturers, distributors and qualified persons who make or administer covered medical countermeasures during a public health emergency or credible risk of one.
+    issuing_authority: U.S. Congress (declarations issued by the HHS Secretary; administered with ASPR and HRSA)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2005-12-30"
+    revision_date: null
+    effective_date: null
+    legal_status: "In force. Coverage depends on specific Secretarial declarations and their amendments, which define countermeasures, populations, time periods and covered persons. Check the current declarations on the ASPR site before relying on coverage."
+    official_url: "https://aspr.hhs.gov/legal/PREPact/Pages/default.aspx"
+    versions:
+      - {label: Enacted, date: "2005-12-30", change_summary: "Division C of the Department of Defense Appropriations Act, 2006 (Public Law 109-148)."}
+      - {label: COVID-19 declaration, date: "2020-03", change_summary: "Declaration covering COVID-19 countermeasures, amended many times since."}
+    details:
+      scope: Liability protections for covered countermeasures (drugs, biologics, devices) used under a declaration, and a no-fault compensation program.
+      applicability: Manufacturers, distributors, program planners and qualified persons (for example authorised health professionals) covered by a declaration.
+      key_requirements:
+        - Immunity from most tort claims for losses relating to administration or use of covered countermeasures, except willful misconduct.
+        - Each declaration defines the countermeasures, conditions, populations, geography and effective period.
+        - Eligible injured individuals may seek compensation through the Countermeasures Injury Compensation Program.
+      relevant_controls: [contingency-planning]
+    sources: [aspr-cip]
+    related: ["regulation:pahpa", "program:strategic-national-stockpile", "program:immunization-programs", "guidance:medical-countermeasure-dispensing", "guidance:pandemic-preparedness", "org:aspr", "condition:covid-19"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- Frameworks and voluntary standards
+  - slug: nist-csf-2
+    name: NIST Cybersecurity Framework (CSF) 2.0
+    category: Cybersecurity framework
+    summary: A voluntary framework for managing cybersecurity risk, organised into six functions - Govern, Identify, Protect, Detect, Respond and Recover - widely used by health care organisations and referenced by HHS guidance.
+    issuing_authority: National Institute of Standards and Technology
+    jurisdiction: United States (federal, voluntary; used internationally)
+    doc_type: voluntary_standard
+    publication_date: "2024-02-26"
+    revision_date: null
+    effective_date: null
+    legal_status: Current version (voluntary). CSF 2.0 replaced version 1.1. Adoption of NIST practices can be considered a recognized security practice under Public Law 116-321 in HIPAA enforcement.
+    official_url: "https://www.nist.gov/cyberframework"
+    versions:
+      - {label: Version 1.0, date: "2014-02", change_summary: "Original Framework for Improving Critical Infrastructure Cybersecurity."}
+      - {label: Version 1.1, date: "2018-04", change_summary: "Added supply chain risk management and self-assessment content."}
+      - {label: Version 2.0, date: "2024-02-26", change_summary: "Added the Govern function, broadened scope beyond critical infrastructure and expanded implementation resources."}
+    details:
+      scope: Organisational cybersecurity risk management for any sector or size.
+      applicability: Voluntary. Health care organisations commonly use it to structure programs, map HIPAA Security Rule safeguards and communicate with boards.
+      key_requirements:
+        - Govern - establish cybersecurity strategy, roles, policy, oversight and supply chain risk management.
+        - Identify - understand assets, risks and improvement opportunities.
+        - Protect - safeguards for identity, access, data, platforms and awareness.
+        - Detect - find and analyse possible attacks and compromises.
+        - Respond - act on detected incidents.
+        - Recover - restore assets and operations.
+        - Use Organizational Profiles and Tiers to describe current and target states.
+      relevant_controls: [cybersecurity-governance, risk-analysis, asset-inventory, vendor-risk-management, logging-monitoring, incident-response-plans, restoration-testing]
+    sources: [nist-csf, nist-csf-2-release]
+    related: ["regulation:nist-sp-800-66r2", "regulation:nist-sp-800-61r3", "regulation:hhs-cpgs", "regulation:hicp-405d", "regulation:hipaa-security-rule", "control:cybersecurity-governance", "course:healthcare-cybersecurity-foundations"]
+    last_verified: 2026-12-20
+
+  - slug: nist-sp-800-66r2
+    name: "NIST SP 800-66 Rev. 2: Implementing the HIPAA Security Rule - A Cybersecurity Resource Guide"
+    category: Cybersecurity framework
+    summary: NIST guidance that explains the HIPAA Security Rule standards, offers practical activities for each, and maps them to the NIST Cybersecurity Framework and other NIST resources, with an emphasis on risk assessment and risk management.
+    issuing_authority: National Institute of Standards and Technology (with HHS OCR input)
+    jurisdiction: United States (federal, voluntary)
+    doc_type: guidance
+    publication_date: "2024-02"
+    revision_date: null
+    effective_date: null
+    legal_status: Final (February 2024); voluntary guidance that does not change HIPAA obligations. Replaced Revision 1 (2008).
+    official_url: "https://csrc.nist.gov/pubs/sp/800/66/r2/final"
+    versions:
+      - {label: Original, date: "2005", change_summary: "First NIST introductory resource guide for the Security Rule."}
+      - {label: Revision 1, date: "2008", change_summary: "Updated guide."}
+      - {label: Revision 2, date: "2024-02", change_summary: "Reorganised around risk management with mappings to CSF and SP 800-53 and sample key activities."}
+    details:
+      scope: All HIPAA Security Rule standards and implementation specifications.
+      applicability: Covered entities and business associates, especially those building or maturing a Security Rule program.
+      key_requirements:
+        - Explains a risk assessment and risk management approach tailored to ePHI.
+        - Provides key activities, descriptions and sample questions for each standard.
+        - Maps Security Rule standards to CSF subcategories and SP 800-53 controls.
+        - Lists resources for small and large regulated entities.
+      relevant_controls: [risk-analysis, asset-inventory, access-reviews, contingency-planning, business-associate-agreements, logging-monitoring]
+    sources: [nist-sp-800-66r2-pub]
+    related: ["regulation:hipaa-security-rule", "regulation:nist-csf-2", "control:risk-analysis", "org:hhs-ocr", "course:hipaa-security-rule-essentials"]
+    last_verified: 2026-12-20
+
+  - slug: nist-sp-800-61r3
+    name: "NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management"
+    category: Cybersecurity framework
+    summary: NIST's incident response guidance, rewritten to fit the CSF 2.0 functions so that incident response is part of overall cybersecurity risk management rather than a separate lifecycle.
+    issuing_authority: National Institute of Standards and Technology
+    jurisdiction: United States (federal, voluntary)
+    doc_type: guidance
+    publication_date: "2025-04"
+    revision_date: null
+    effective_date: null
+    legal_status: Final (April 2025); voluntary. Superseded Revision 2 (2012).
+    official_url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+    versions:
+      - {label: Revision 2, date: "2012-08", change_summary: "Computer Security Incident Handling Guide with a four-phase lifecycle."}
+      - {label: Revision 3, date: "2025-04", change_summary: "Recast incident response as a CSF 2.0 Community Profile."}
+    details:
+      scope: Preparing for, detecting, responding to and recovering from cybersecurity incidents.
+      applicability: Any organisation; useful for hospitals integrating cyber incident response with emergency management and downtime operations.
+      key_requirements:
+        - Prepare through governance, roles, policies and lessons learned (Govern, Identify, Protect).
+        - Detect and analyse adverse events and declare incidents.
+        - Respond with containment, eradication, communications and reporting.
+        - Recover operations and verify integrity of restored assets.
+        - Continuously improve based on incidents and exercises.
+      relevant_controls: [incident-response-plans, cyber-incident-exercises, logging-monitoring, endpoint-detection-response, restoration-testing, information-sharing]
+    sources: [nist-sp-800-61r3-pub]
+    related: ["regulation:nist-csf-2", "journey:breach-response", "guidance:cyber-recovery-planning", "threat:ransomware", "control:incident-response-plans", "course:ransomware-resilience-hospitals"]
+    last_verified: 2026-12-20
+
+  - slug: hhs-cpgs
+    name: Healthcare and Public Health Sector Cybersecurity Performance Goals (HHS CPGs)
+    category: Cybersecurity framework
+    summary: Voluntary, health-specific cybersecurity goals published by HHS in January 2024, split into "essential" goals that address common vulnerabilities and "enhanced" goals for more mature programs.
+    issuing_authority: U.S. Department of Health and Human Services (with ASPR and the 405(d) program)
+    jurisdiction: United States (federal, voluntary)
+    doc_type: voluntary_standard
+    publication_date: "2024-01"
+    revision_date: null
+    effective_date: null
+    legal_status: Voluntary. Published January 2024 following the HHS December 2023 healthcare cybersecurity concept paper. Not themselves binding, though HHS has signalled interest in tying parts of them to future requirements; check HHS for any updates.
+    official_url: "https://hhscyber.hhs.gov/performance-goals.html"
+    versions:
+      - {label: HHS concept paper, date: "2023-12", change_summary: "HHS healthcare sector cybersecurity strategy announced plans for health-specific CPGs."}
+      - {label: CPGs released, date: "2024-01", change_summary: "Essential and enhanced goals published."}
+    details:
+      scope: High-impact cybersecurity practices for hospitals and other health organisations, adapted from CISA's cross-sector CPGs.
+      applicability: Voluntary for all HPH sector organisations.
+      key_requirements:
+        - Essential goals include mitigating known vulnerabilities, email security, multifactor authentication, basic cybersecurity training, strong encryption, revoking credentials of departing workforce, basic incident planning, unique credentials, separating user and privileged accounts, and vendor cybersecurity requirements.
+        - Enhanced goals include asset inventory, third-party vulnerability disclosure and incident reporting, cybersecurity testing and mitigation, detecting and responding to relevant threats, network segmentation, centralised log collection, centralised incident planning and configuration management.
+      relevant_controls: [vulnerability-management, email-security, multifactor-authentication, security-awareness-training, encryption, identity-lifecycle, privileged-access-management, vendor-risk-management, asset-inventory, network-segmentation, logging-monitoring, secure-configuration, incident-response-plans]
+    sources: [hhs-cpg, hhs-405d]
+    related: ["regulation:cisa-cpg", "regulation:hicp-405d", "regulation:nist-csf-2", "regulation:hipaa-security-rule-nprm-2025", "org:hhs", "org:aspr", "course:healthcare-cybersecurity-foundations"]
+    last_verified: 2026-12-20
+
+  - slug: hicp-405d
+    name: Health Industry Cybersecurity Practices (HICP) - 405(d) Program
+    category: Cybersecurity framework
+    summary: Voluntary, consensus-based cybersecurity practices for health care organisations developed by HHS and industry under section 405(d) of the Cybersecurity Act of 2015, describing five major threats and ten practices to mitigate them.
+    issuing_authority: U.S. Department of Health and Human Services and the Healthcare and Public Health Sector Coordinating Council (405(d) Task Group)
+    jurisdiction: United States (federal, voluntary)
+    doc_type: voluntary_standard
+    publication_date: "2018-12"
+    revision_date: "2023-04"
+    effective_date: null
+    legal_status: "Voluntary. The 2023 edition is the most recent edition found at review. Practices aligned with 405(d) can be considered recognized security practices under Public Law 116-321 in HIPAA enforcement. Check 405d.hhs.gov for newer editions."
+    official_url: "https://405d.hhs.gov/"
+    versions:
+      - {label: Cybersecurity Act of 2015 section 405(d), date: "2015-12-18", change_summary: "Directed HHS to develop a common set of voluntary, consensus-based cybersecurity guidelines for health care."}
+      - {label: HICP original publication, date: "2018-12", change_summary: "Main document and technical volumes for small and medium/large organisations."}
+      - {label: HICP 2023 edition, date: "2023-04", change_summary: "Updated threats and practices; email phishing broadened to social engineering; governance practice expanded."}
+    details:
+      scope: Cybersecurity practices for health care organisations of all sizes.
+      applicability: Voluntary; Technical Volume 1 addresses small organisations and Technical Volume 2 medium and large organisations.
+      key_requirements:
+        - Threats addressed - social engineering, ransomware, loss or theft of equipment or data, insider accidental or malicious data loss, and attacks against network-connected medical devices.
+        - Practices - email protection, endpoint protection, access management, data protection and loss prevention, asset management, network management, vulnerability management, security operations and incident response, network-connected medical device security, and cybersecurity oversight and governance.
+      relevant_controls: [email-security, endpoint-detection-response, access-reviews, data-loss-prevention, asset-inventory, network-segmentation, vulnerability-management, incident-response-plans, medical-device-inventory, cybersecurity-governance]
+    sources: [hhs-405d]
+    related: ["regulation:hhs-cpgs", "regulation:nist-csf-2", "regulation:hipaa-security-rule", "threat:ransomware", "threat:phishing", "threat:medical-device-vulnerabilities", "org:hhs"]
+    last_verified: 2026-12-20
+
+  - slug: cisa-cpg
+    name: CISA Cross-Sector Cybersecurity Performance Goals
+    category: Cybersecurity framework
+    summary: A voluntary baseline of high-impact cybersecurity practices for all critical infrastructure sectors, which HHS adapted for health care in its sector-specific CPGs.
+    issuing_authority: Cybersecurity and Infrastructure Security Agency
+    jurisdiction: United States (federal, voluntary)
+    doc_type: voluntary_standard
+    publication_date: "2022-10"
+    revision_date: "2023-03"
+    effective_date: null
+    legal_status: "Voluntary. First published October 2022 and updated in March 2023 to align with the NIST CSF functions. CISA has signalled further revisions; check the CISA page for the current version."
+    official_url: "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals"
+    versions:
+      - {label: Initial release, date: "2022-10", change_summary: "Published the cross-sector CPGs."}
+      - {label: Update, date: "2023-03", change_summary: "Reorganised to align with NIST CSF functions."}
+    details:
+      scope: Baseline cybersecurity practices for IT and operational technology across critical infrastructure.
+      applicability: Voluntary for owners and operators in all 16 sectors, especially small and medium organisations.
+      key_requirements:
+        - Account security goals such as multifactor authentication, strong passwords and separating privileged accounts.
+        - Device security goals such as asset inventory, approved hardware and software, and disabling macros.
+        - Data security goals such as encryption and log collection.
+        - Governance and training, vulnerability management, supply chain and response and recovery goals.
+      relevant_controls: [multifactor-authentication, privileged-access-management, asset-inventory, secure-configuration, encryption, logging-monitoring, vulnerability-management, incident-response-plans, offline-backups]
+    sources: [cisa-cpg-source]
+    related: ["regulation:hhs-cpgs", "regulation:nist-csf-2", "org:cisa", "sector:healthcare-and-public-health", "sector:chemical"]
+    last_verified: 2026-12-20
+
+  - slug: circia
+    name: Cyber Incident Reporting for Critical Infrastructure Act of 2022 (CIRCIA)
+    category: Cyber incident reporting
+    summary: A 2022 law directing CISA to issue regulations requiring covered critical infrastructure entities to report substantial cyber incidents within 72 hours and ransom payments within 24 hours. Reporting duties begin only when CISA's final rule takes effect.
+    issuing_authority: U.S. Congress (implemented by CISA)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2022-03-15"
+    revision_date: null
+    effective_date: null
+    legal_status: "Statute enacted; reporting requirements not yet in effect at review. CISA published the proposed rule in April 2024; the final rule missed the statutory October 2025 target and later target dates, and was reported to be under White House review in late 2026. Re-verify on the Federal Register and CISA's CIRCIA page; covered-entity definitions (including for hospitals and other HPH entities) will be set by the final rule."
+    official_url: "https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/cyber-incident-reporting-critical-infrastructure-act-2022-circia"
+    versions:
+      - {label: Enacted, date: "2022-03-15", change_summary: "Division Y of the Consolidated Appropriations Act, 2022."}
+      - {label: Notice of proposed rulemaking, date: "2024-04-04", change_summary: "CISA proposed reporting requirements and sector-based criteria for covered entities, including criteria for certain health care entities."}
+    details:
+      scope: Covered cyber incidents and ransom payments by covered entities in critical infrastructure sectors.
+      applicability: To be defined by the final rule. The proposed rule included size-based criteria and sector-based criteria, with proposed criteria for some hospitals, critical access hospitals and manufacturers of certain drugs and devices.
+      key_requirements:
+        - (Statute) Report covered cyber incidents to CISA within 72 hours of reasonably believing one occurred.
+        - (Statute) Report ransom payments within 24 hours of payment.
+        - (Statute) Submit supplemental reports when substantial new information becomes available.
+        - (Proposed) Preserve data related to the incident and ransom payment for a defined period.
+        - (Statute) Reports receive protections limiting their use in regulatory enforcement and litigation.
+      relevant_controls: [incident-response-plans, logging-monitoring, information-sharing, cyber-incident-exercises]
+    sources: [fr-circia-nprm, federal-register]
+    related: ["journey:breach-response", "regulation:hipaa-breach-notification-rule", "threat:ransomware", "control:information-sharing", "org:cisa", "sector:healthcare-and-public-health"]
+    last_verified: 2026-12-20
+
+  - slug: joint-commission-accreditation
+    name: Joint Commission accreditation standards
+    category: Accreditation
+    summary: Private accreditation standards used by many U.S. hospitals and other health care organisations; accreditation by an approved organisation such as The Joint Commission can be used to show compliance with Medicare Conditions of Participation (deemed status).
+    issuing_authority: The Joint Commission
+    jurisdiction: United States (private accreditor with CMS-approved deeming authority)
+    doc_type: voluntary_standard
+    publication_date: "1951"
+    revision_date: "2026-01"
+    effective_date: null
+    legal_status: "Voluntary accreditation, but widely used for Medicare deemed status. Standards are updated regularly; The Joint Commission announced a restructured accreditation program taking effect from January 2026 (verify details). Standards text is copyrighted and summarised only."
+    official_url: "https://www.jointcommission.org/"
+    versions:
+      - {label: Organisation founded, date: "1951", change_summary: "Joint Commission on Accreditation of Hospitals established."}
+      - {label: Deeming authority, date: "1965", change_summary: "Medicare legislation recognised hospitals accredited by the Joint Commission as meeting most Conditions of Participation."}
+      - {label: Restructured program, date: "2026-01", change_summary: "Updated accreditation framework announced for 2026 (verify)."}
+    details:
+      scope: Hospitals, critical access hospitals, ambulatory care, behavioral health, home care, laboratories, nursing care centers and other settings.
+      applicability: Organisations that choose Joint Commission accreditation or certification.
+      key_requirements:
+        - Unannounced on-site surveys against standards covering leadership, patient care, medication management, infection prevention, environment of care and emergency management.
+        - National Patient Safety Goals addressing priority safety risks.
+        - Sentinel event policy encouraging root cause analysis and action plans.
+        - Information management standards covering confidentiality, integrity and continuity of information, including planning for interruptions.
+      relevant_controls: [downtime-procedures, contingency-planning, cybersecurity-governance, cyber-incident-exercises]
+    sources: [joint-commission-site]
+    related: ["org:joint-commission", "regulation:cms-conditions-of-participation", "safety:root-cause-analysis", "safety:high-reliability-organizations", "facility:general-acute-care-hospital", "guidance:ehr-downtime-planning"]
+    last_verified: 2026-12-20
+
+  - slug: ftc-health-breach-notification-rule
+    name: FTC Health Breach Notification Rule (16 CFR Part 318)
+    category: Health information privacy
+    summary: Requires vendors of personal health records and related entities that are not covered by HIPAA, including many health apps, to notify consumers, the FTC and sometimes the media after a breach of identifiable health information.
+    issuing_authority: Federal Trade Commission
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2009-08-25"
+    revision_date: "2024-05-30"
+    effective_date: "2009-09-24"
+    legal_status: "In force. Amendments published 30 May 2024 took effect 29 July 2024, clarifying coverage of health apps and that unauthorised disclosures (not only security intrusions) can be breaches."
+    official_url: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-318"
+    versions:
+      - {label: Original rule, date: "2009-08-25", change_summary: "Issued under the HITECH Act for non-HIPAA personal health record vendors."}
+      - {label: Policy statement, date: "2021-09", change_summary: "FTC stated that health apps and connected devices can be covered."}
+      - {label: Amended rule, date: "2024-05-30", change_summary: "Clarified definitions, expanded notice methods and content; effective 29 July 2024."}
+    details:
+      scope: Unsecured personally identifiable health information held by vendors of personal health records, PHR related entities and their third-party service providers.
+      applicability: Entities not covered by HIPAA (HIPAA covered entities and business associates follow the HIPAA Breach Notification Rule instead).
+      key_requirements:
+        - Notify affected individuals without unreasonable delay and within 60 calendar days of discovery.
+        - Notify the FTC; for breaches affecting 500 or more people, at the same time as individuals.
+        - Notify media for breaches affecting more than 500 residents of a state or jurisdiction.
+        - Third-party service providers must notify the vendor or PHR related entity.
+        - Violations are treated as unfair or deceptive acts and can lead to civil penalties.
+      relevant_controls: [data-loss-prevention, encryption, incident-response-plans, vendor-risk-management]
+    sources: [fr-ftc-hbnr-2024, ecfr]
+    related: ["regulation:hipaa-breach-notification-rule", "regulation:hitech-act", "technology:digital-therapeutics", "technology:remote-patient-monitoring", "threat:data-exfiltration", "journey:breach-response"]
+    last_verified: 2026-12-20
+
+  - slug: clia
+    name: Clinical Laboratory Improvement Amendments of 1988 (CLIA)
+    category: Laboratory regulation
+    summary: Federal quality standards for laboratories that test human specimens for health assessment, diagnosis, prevention or treatment, administered jointly by CMS, FDA and CDC.
+    issuing_authority: U.S. Congress (administered by CMS, with FDA and CDC)
+    jurisdiction: United States (federal; New York and Washington have CMS-approved exemptions)
+    doc_type: law
+    publication_date: "1988-10-31"
+    revision_date: "2023-12"
+    effective_date: "1992"
+    legal_status: "In force (42 U.S.C. 263a; regulations at 42 CFR Part 493). Updates to personnel and fee rules were finalised in December 2023 with later effective dates. FDA's 2024 rule on laboratory developed tests was vacated by a federal court in 2025, leaving CLIA as the primary federal framework for laboratory testing quality (verify)."
+    official_url: "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-493"
+    versions:
+      - {label: CLIA '88 enacted, date: "1988-10-31", change_summary: "Extended federal laboratory standards to nearly all clinical laboratories."}
+      - {label: Implementing regulations, date: "1992", change_summary: "42 CFR Part 493 published."}
+      - {label: Personnel and fee updates, date: "2023-12", change_summary: "Updated personnel qualifications and user fees (phased effective dates)."}
+    details:
+      scope: Laboratory testing on human specimens for clinical purposes, except research testing not reported for patient care and certain other exceptions.
+      applicability: Hospital laboratories, independent laboratories, physician office laboratories and other testing sites holding a CLIA certificate.
+      key_requirements:
+        - Obtain the appropriate CLIA certificate (waiver, provider-performed microscopy, compliance or accreditation).
+        - Meet requirements based on test complexity (waived, moderate or high), as categorised by FDA.
+        - Enrol in proficiency testing for regulated analytes.
+        - Meet quality control, quality assessment and personnel requirements.
+        - Undergo inspections by CMS-contracted state agencies or approved accreditors.
+      relevant_controls: [contingency-planning, downtime-procedures, vendor-risk-management, restoration-testing]
+    sources: [cms-clia, cdc-clia, ecfr]
+    related: ["facility:clinical-laboratory", "technology:laboratory-information-systems", "segment:clinical-laboratories", "program:laboratory-response-network", "incident:synnovis-2024", "org:cms", "org:cdc", "org:fda"]
+    last_verified: 2026-12-20
+
+  - slug: iec-80001-1
+    name: "IEC 80001-1:2021 - Application of risk management for IT-networks incorporating medical devices"
+    category: Medical device cybersecurity
+    summary: An international standard that sets out how health care delivery organisations and their partners should manage safety, effectiveness and security risks when implementing and using connected medical devices and health software on IT networks.
+    issuing_authority: International Electrotechnical Commission and International Organization for Standardization (ISO/TC 215 and IEC/SC 62A)
+    jurisdiction: International (voluntary)
+    doc_type: voluntary_standard
+    publication_date: "2021-09"
+    revision_date: null
+    effective_date: null
+    legal_status: "Published voluntary standard (Edition 2, 2021), replacing the 2010 first edition. Not a U.S. legal requirement. Standard text is copyrighted and summarised only."
+    official_url: "https://www.iso.org/standard/72026.html"
+    versions:
+      - {label: First edition, date: "2010", change_summary: "Defined roles and responsibilities for risk management of medical IT networks."}
+      - {label: Second edition, date: "2021-09", change_summary: "Restructured around organisational risk management principles and broadened to connected health software."}
+    details:
+      scope: Risk management across the lifecycle of health IT infrastructure that incorporates medical devices and health software.
+      applicability: Health care delivery organisations (top management, clinical engineering, IT) and medical device and health software manufacturers and IT suppliers.
+      key_requirements:
+        - Top management establishes policy, responsibilities and resources for risk management of connected devices.
+        - Manage risks to safety, effectiveness and security when integrating devices into networks and when making changes.
+        - Share responsibilities and information between the organisation, manufacturers and IT providers.
+        - Monitor, review and communicate residual risks over the lifecycle.
+      relevant_controls: [clinical-engineering-it-collaboration, medical-device-inventory, network-segmentation, risk-analysis, vendor-risk-management]
+    sources: [iso-iec-80001-1]
+    related: ["regulation:fda-premarket-cybersecurity-guidance", "regulation:fda-postmarket-cybersecurity-guidance", "technology:iomt-devices", "threat:medical-device-vulnerabilities", "control:clinical-engineering-it-collaboration", "org:aami"]
+    last_verified: 2026-12-20

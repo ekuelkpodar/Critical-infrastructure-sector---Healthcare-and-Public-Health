@@ -1,0 +1,256 @@
+# Segment profiles for the Healthcare and Public Health (Sector 12) atlas. Educational, industry-level
+# descriptions. No statistics are stated here: quantitative figures are served from statistical_observations
+# with provenance. `naics` lists the NAICS 2022 codes that best correspond; several segments also include
+# activity that NAICS classifies elsewhere, so statistics for these codes are approximations of a segment.
+table: segments
+items:
+  - slug: hospitals-health-systems
+    name: Hospitals and Health Systems
+    category: Care delivery
+    naics: ["622", "6221", "6222", "6223"]
+    summary: Hospitals provide emergency, inpatient and complex outpatient care, and most now belong to health systems that also own physician groups, clinics and post-acute services.
+    details:
+      what_it_is: General medical and surgical hospitals, psychiatric and substance use hospitals, and specialty hospitals such as children's, rehabilitation and long-term care hospitals, together with the multi-hospital and integrated delivery systems that own and operate them. Statistically, hospitals are classified in NAICS 622; the physician practices, ambulatory centres and home health agencies that health systems own are classified elsewhere in NAICS 621 and 623.
+      why_it_matters: Hospitals are where the most serious and time-critical care happens, they anchor regional emergency response, and they are among the largest employers in many communities. A disruption at a hospital - whether from a cyberattack, a power loss or a surge of patients - can force ambulance diversion and ripple to every neighbouring facility.
+      major_service_lines: [Emergency medicine and trauma, Cardiovascular care, Oncology, Orthopaedics and surgery, Women's and infants' services, Neurosciences and stroke, Critical care, Behavioural health, Imaging and laboratory services]
+      value_chain:
+        - "Inputs: workforce, medicines, devices and supplies, utilities, IT and data services"
+        - "Access: emergency medical services, referrals, transfers and scheduled admissions"
+        - "Care delivery: emergency, inpatient, surgical and outpatient services"
+        - "Transitions: discharge to home, home health, skilled nursing or rehabilitation"
+        - "Revenue cycle: documentation, coding, claims and payment from public and private payers"
+      key_actors: [Not-for-profit community hospitals, Investor-owned hospitals, "Government hospitals (federal, state and local)", Academic medical centres, Multi-hospital health systems, Group purchasing organisations, Accrediting bodies and state survey agencies]
+      trends: [Consolidation into larger health systems, Shift of procedures from inpatient to outpatient settings, Hospital-at-home and remote monitoring programmes, Workforce shortages and use of contract labour, Rising attention to cybersecurity after large ransomware incidents, Value-based payment arrangements]
+      resilience: Hospital resilience depends on tested downtime and recovery procedures, backup utilities, diversified supply chains, surge and incident command plans and mutual aid through healthcare coalitions. The Medicare emergency preparedness rule requires participating hospitals to maintain emergency plans, policies, communications plans and training and testing programmes.
+      sections:
+        - "What a health system is :: A health system is an organisation that owns or manages several care settings - typically one or more hospitals plus physician groups, outpatient centres and sometimes a health plan. Systems aim to coordinate care across settings and share services such as IT, purchasing and revenue cycle, which also concentrates operational and cyber risk."
+        - "How hospitals are paid :: Medicare pays most general hospitals a predetermined amount per inpatient stay based on diagnosis-related groups, and pays outpatient services through a separate prospective system. Critical access hospitals, children's hospitals and certain specialty hospitals use different methods. Commercial insurers negotiate rates with each hospital or system, and Medicaid payment varies by state."
+        - "Hospitals as critical infrastructure :: Hospitals depend on electricity, water, communications, transportation and information technology. Federal sector partners treat a hospital outage as a community-level event because emergency patients must be redirected and neighbouring facilities absorb the load."
+    sources: [cms-home, aspr-cip, cisa-hph-sector, census-naics, applied-insight-editorial]
+    related: ["facility:general-acute-care-hospital", "facility:critical-access-hospital", "category:direct-patient-care", "REGULATED_BY regulation:cms-conditions-of-participation", "REGULATED_BY regulation:cms-emergency-preparedness-rule", "course:hospital-operations", "industry:622"]
+    last_verified: 2026-12-20
+
+  - slug: outpatient-ambulatory
+    name: Outpatient and Ambulatory Care
+    category: Care delivery
+    naics: ["621", "6211", "6212", "6213", "6214", "6219"]
+    summary: Care that patients receive without being admitted to a hospital, from physician offices and health centres to surgery centres, urgent care and dialysis.
+    details:
+      what_it_is: Offices of physicians, dentists and other practitioners, outpatient care centres such as community health centres, ambulatory surgical centres, freestanding emergency and urgent care centres, dialysis centres and outpatient mental health centres. Most of this activity is classified in NAICS 621, Ambulatory Health Care Services, which also includes laboratories, home health and ambulance services treated as separate segments here.
+      why_it_matters: Most health care encounters happen in outpatient settings. Primary care is the main route to prevention and chronic disease management, and outpatient clinicians generate the referrals, prescriptions and orders that drive activity in hospitals, laboratories and pharmacies.
+      major_service_lines: [Primary care, Specialty consultations, Ambulatory surgery and endoscopy, Urgent and walk-in care, Dental care, Behavioural health, Dialysis, Physical and occupational therapy]
+      value_chain:
+        - "Access: scheduling, eligibility checks and referrals"
+        - "Visit: assessment, diagnosis, procedures and orders"
+        - "Ancillary services: laboratory, imaging and pharmacy"
+        - "Follow-up: results, referrals and care management"
+        - "Revenue cycle: coding, claims through clearinghouses and patient billing"
+      key_actors: [Independent physician practices, Health-system-owned medical groups, Federally qualified health centres and look-alikes, Ambulatory surgical centre operators, Urgent care operators, Dialysis organisations, Management services organisations]
+      trends: [Employment of physicians by health systems and other owners, Growth of ambulatory surgery, Telehealth and virtual-first care, Team-based primary care and behavioural health integration, Value-based contracts and care management]
+      resilience: Outpatient providers are often small organisations that depend heavily on vendors for EHR, practice management and claims processing. Their resilience relies on cash reserves, alternative claims routes, downtime workflows and strong basic security controls.
+      sections:
+        - "Why outpatient care keeps growing :: Advances in anaesthesia, minimally invasive surgery and imaging allow many procedures that once required admission to be done the same day. Payers encourage lower-cost settings, and patients often prefer them."
+        - "Small practices and shared dependencies :: Many practices rely on the same few EHR vendors and clearinghouses. A disruption at one shared service provider can interrupt scheduling, prescribing and payment for thousands of practices at once, which makes third-party risk a sector-level concern."
+    sources: [cms-home, census-naics, hhs-hipaa, applied-insight-editorial]
+    related: ["facility:physician-office", "facility:federally-qualified-health-center", "facility:ambulatory-surgical-center", "facility:urgent-care-center", "journey:outpatient-revenue-cycle", "industry:621", "category:direct-patient-care"]
+    last_verified: 2026-12-20
+
+  - slug: post-acute-long-term-care
+    name: Post-Acute and Long-Term Care
+    category: Care delivery
+    naics: ["623", "6231", "6232", "6233", "6239", "6216"]
+    summary: Services that help people recover after a hospital stay or live with long-term illness and disability, including skilled nursing, home health, hospice, rehabilitation and residential care.
+    details:
+      what_it_is: Skilled nursing and nursing facilities, home health agencies, hospices, inpatient rehabilitation facilities, long-term care hospitals, assisted living and other residential care. NAICS classifies nursing and residential care in 623 and home health in 6216; inpatient rehabilitation facilities and long-term care hospitals are hospitals classified in 622.
+      why_it_matters: An ageing population and rising rates of chronic disease increase the need for post-acute and long-term care. These settings care for some of the most medically and socially vulnerable people, and they free hospital beds by receiving patients at discharge.
+      major_service_lines: [Short-term skilled nursing and rehabilitation, Long-term custodial care, Memory care, Home health nursing and therapy, Hospice and palliative care, Assisted living, Residential care for intellectual and developmental disabilities]
+      value_chain:
+        - "Referral: hospital discharge planning and physician orders"
+        - "Authorisation: eligibility, coverage criteria and prior authorisation"
+        - "Care delivery: facility-based or home-based services"
+        - "Assessment and quality reporting: standardised assessments and public quality measures"
+        - "Payment: Medicare, Medicaid, private pay and long-term care insurance"
+      key_actors: [Nursing facility operators, Home health and hospice agencies, Rehabilitation hospital operators, Assisted living operators, State survey agencies, Long-term care ombudsman programmes, Medicaid home and community-based services programmes]
+      trends: [Shift toward home- and community-based services, Workforce shortages, Hospital-at-home and remote monitoring, Medicare Advantage growth and prior authorisation, Increased focus on emergency preparedness after heat and storm events]
+      resilience: Residents and home-care patients are highly vulnerable to power loss, heat, cold and infectious outbreaks. Evacuation is risky, so facilities must plan for sheltering in place with backup power and supplies, and home health agencies must know which patients depend on electricity.
+      sections:
+        - "Medicare versus Medicaid roles :: Medicare covers short-term post-acute care such as skilled nursing after a qualifying hospital stay and intermittent home health for homebound patients. Medicaid is the main public payer for long-term care, both in nursing facilities and through home and community-based services."
+        - "Transitions of care :: Handoffs between hospitals and post-acute settings are a common source of medication errors and lost information. Electronic exchange of discharge summaries, medication lists and care plans reduces these risks."
+    sources: [cms-home, ecfr, census-naics, aspr-cip, applied-insight-editorial]
+    related: ["facility:skilled-nursing-facility", "facility:home-health-agency", "facility:hospice", "facility:inpatient-rehabilitation-facility", "facility:long-term-care-hospital", "industry:623", "PAYS_FOR payer:medicaid"]
+    last_verified: 2026-12-20
+
+  - slug: health-insurance
+    name: Health Insurance and Payers
+    category: Financing
+    naics: ["524114"]
+    summary: Organisations that pool risk and pay for care, including commercial insurers, managed care organisations, government programmes and the administrators who process their claims.
+    details:
+      what_it_is: Commercial health insurers, health maintenance organisations, Medicare Advantage and Part D plan sponsors, Medicaid managed care organisations, third-party administrators for self-funded employer plans, pharmacy benefit managers and the government programmes they work with. Private carriers are classified in NAICS 524114, Direct Health and Medical Insurance Carriers; government programme administration and third-party administrators are classified elsewhere.
+      why_it_matters: Payers determine which services are covered, how much providers are paid and what patients owe. Payment flows keep providers solvent, so a disruption in claims processing can threaten the financial stability of hospitals, practices and pharmacies.
+      major_service_lines: [Group and individual health insurance, Medicare Advantage and Part D, Medicaid managed care, Administrative services for self-funded plans, Pharmacy benefit management, Care management and utilisation management]
+      value_chain:
+        - "Enrolment and premium collection"
+        - "Network contracting with providers"
+        - "Eligibility verification and prior authorisation"
+        - "Claims adjudication and payment through standard electronic transactions"
+        - "Appeals, program integrity and quality reporting"
+      key_actors: [Commercial insurers, Non-profit health plans, Medicaid managed care organisations, Third-party administrators, Pharmacy benefit managers, Clearinghouses, State insurance regulators, CMS]
+      trends: [Growth of Medicare Advantage and Medicaid managed care, Electronic prior authorisation and payer APIs required by federal rules, Price transparency requirements, Value-based contracts, Use of analytics and AI in utilisation management]
+      resilience: Payers and their intermediaries process standard X12 and NCPDP transactions on behalf of large parts of the system, creating concentration risk. Contingency plans include alternative clearinghouse connections, advance payment arrangements and manual processing procedures.
+      sections:
+        - "Fully insured versus self-funded :: In a fully insured plan the insurer bears the risk of claims costs. In a self-funded plan the employer bears the risk and hires an administrator, often an insurer, to process claims. The distinction matters because they fall under different regulators."
+        - "Standard transactions :: HIPAA requires health plans, clearinghouses and providers that bill electronically to use adopted standards for eligibility, claims, remittance, claim status, enrolment and prior authorisation, which is why the X12 and NCPDP formats are used throughout the industry."
+    sources: [cms-home, cms-nhe, hhs-hipaa, census-naics, applied-insight-editorial]
+    related: ["category:health-plans-payers", "payer:medicare-advantage", "payer:medicaid", "payer:employer-sponsored-insurance", "journey:claims-adjudication-appeals", "standard:x12-transactions", "industry:524114"]
+    last_verified: 2026-12-20
+
+  - slug: medical-technology
+    name: Medical Technology
+    category: Products and supply
+    naics: ["3391", "339112", "339113", "334510", "423450"]
+    summary: The manufacturers and distributors of medical devices, from simple supplies to imaging systems, infusion pumps, implants and software.
+    details:
+      what_it_is: Makers of surgical and medical instruments, surgical appliances and supplies, electromedical and imaging equipment, implants and diagnostic devices, together with medical equipment wholesalers. NAICS classifies most device manufacturing in 3391 and 334510 and wholesale distribution in 423450; in vitro diagnostic reagents and software as a medical device are classified in other industries.
+      why_it_matters: Almost every clinical process uses medical devices. Many are now networked, which brings benefits such as integration with the EHR but also cybersecurity risk. Shortages of devices or sterile supplies can delay procedures and change clinical practice.
+      major_service_lines: [Surgical instruments and supplies, Imaging equipment, Patient monitoring, Infusion and medication delivery devices, Implantable devices, In vitro diagnostics, Personal protective equipment, Software as a medical device]
+      value_chain:
+        - "Research, design and clinical evaluation"
+        - "FDA premarket review, including cybersecurity information for cyber devices"
+        - "Manufacturing, sterilisation and packaging"
+        - "Distribution through manufacturers and wholesalers to providers"
+        - "Installation, maintenance, postmarket surveillance and end of support"
+      key_actors: [Device manufacturers, Contract manufacturers and sterilisers, Medical-surgical distributors, Group purchasing organisations, Hospital clinical engineering departments, FDA]
+      trends: [Connected and software-driven devices, Cybersecurity requirements for devices under section 524B of the FD&C Act, Software bills of materials, AI-enabled devices, Supply chain diversification after recent shortages]
+      resilience: Device supply depends on global supply chains and a limited number of sterilisation and component sources. Device cybersecurity depends on manufacturers providing patches and SBOMs and on hospitals maintaining accurate device inventories and segmenting networks.
+      sections:
+        - "Device cybersecurity responsibilities :: Manufacturers are responsible for designing secure devices and supporting them with updates; health care delivery organisations are responsible for how devices are deployed, segmented and maintained. Since 2023, premarket submissions for cyber devices must include cybersecurity information such as a software bill of materials and a plan for addressing vulnerabilities."
+        - "Lifecycle and legacy devices :: Medical devices often remain in use far longer than typical IT equipment. When an operating system or component reaches end of support, compensating controls such as segmentation and monitoring become important until the device can be replaced."
+    sources: [census-naics, fda-device-cybersecurity, aspr-cip, applied-insight-editorial]
+    related: ["category:medical-materials", "technology:iomt-devices", "technology:infusion-pumps", "threat:medical-device-vulnerabilities", "REGULATED_BY regulation:fdca-524b-cyber-devices", "control:medical-device-inventory", "industry:3391"]
+    last_verified: 2026-12-20
+
+  - slug: pharmaceutical-supply
+    name: Pharmaceutical Supply Chain
+    category: Products and supply
+    naics: ["3254", "325412", "424210", "456110"]
+    summary: The chain that develops, manufactures, distributes and dispenses medicines, from drug makers through wholesalers and pharmacy benefit managers to hospital and community pharmacies.
+    details:
+      what_it_is: Pharmaceutical and medicine manufacturers (NAICS 3254), drug wholesalers (NAICS 424210), and pharmacies and drug retailers (NAICS 456110), together with active pharmaceutical ingredient suppliers, repackagers, pharmacy benefit managers and specialty pharmacies.
+      why_it_matters: Medicines are central to modern care. Shortages of sterile injectables, oncology drugs and other essential medicines can delay treatment, and the distribution system is concentrated, so disruption at a single manufacturer or distributor can have national effects.
+      major_service_lines: [Brand and generic drug manufacturing, Sterile injectables, Biologics and vaccines, Wholesale distribution, Specialty pharmacy, Community and hospital pharmacy, Pharmacy benefit management]
+      value_chain:
+        - "Active ingredient and excipient production, often overseas"
+        - "Finished dose manufacturing under current good manufacturing practice"
+        - "Wholesale distribution with track-and-trace requirements"
+        - "Dispensing by hospital, community, mail-order and specialty pharmacies"
+        - "Payment through pharmacy benefit managers and health plans"
+      key_actors: [Brand and generic manufacturers, Active ingredient suppliers, Wholesale distributors, Pharmacy benefit managers, Chain and independent pharmacies, Group purchasing organisations, FDA, DEA, State boards of pharmacy]
+      trends: [Persistent shortages of low-margin generic drugs, Interest in domestic and diversified manufacturing, Drug supply chain traceability requirements, Specialty and biologic medicines, Pharmacy closures in some communities]
+      resilience: Resilience depends on multiple qualified suppliers, inventory buffers for critical drugs, transparency about manufacturing locations, and federal tools such as the Strategic National Stockpile. Hospitals manage shortages with therapeutic substitution, conservation and allocation protocols.
+      sections:
+        - "Why generic drugs run short :: Many essential generic drugs are sold at low prices by few manufacturers. When a plant has a quality problem or closes, others may not have spare capacity, and shortages can persist."
+        - "Cyber and operational dependencies :: Wholesalers, pharmacy claims switches and pharmacy information systems are digital chokepoints. An outage at a single processor can stop pharmacies from verifying coverage and billing claims."
+    sources: [census-naics, aspr-cip, cms-home, applied-insight-editorial]
+    related: ["category:laboratories-blood-pharmaceuticals", "category:medical-supply-distribution", "facility:retail-pharmacy", "payer:medicare-part-d", "incident:oncology-drug-shortage-2023", "guidance:drug-device-supply-resilience", "industry:3254"]
+    last_verified: 2026-12-20
+
+  - slug: health-information-technology
+    name: Health Information Technology
+    category: Information and data
+    naics: ["62"]
+    summary: The software, networks and data services that record, exchange and analyse health information, including EHRs, health information exchanges, clearinghouses and cloud services.
+    details:
+      what_it_is: Electronic health record and practice management vendors, revenue cycle and clearinghouse services, health information exchanges and networks, telehealth platforms, cloud hosting and analytics providers. NAICS has no dedicated health IT industry - most vendors are classified in software publishing, computer systems design or data processing - so the code listed here is the broad health care sector they serve.
+      why_it_matters: Clinical care, billing and public health reporting depend on health IT. Interoperability lets information follow the patient, and federal policy promotes it through certification, information blocking rules and the Trusted Exchange Framework and Common Agreement. Concentration in a few vendors means that outages and cyberattacks can have sector-wide effects.
+      major_service_lines: [Electronic health records, Practice management and revenue cycle software, Clearinghouses, Health information exchange, Patient engagement and portals, Telehealth, Analytics and AI, Cloud infrastructure]
+      value_chain:
+        - "Software development and ONC certification"
+        - "Implementation and integration with devices and other systems"
+        - "Operation, hosting and managed services"
+        - "Data exchange through standards such as HL7, FHIR and X12"
+        - "Analytics, reporting and secondary use"
+      key_actors: [EHR developers, Clearinghouses, Health information exchanges and networks, Cloud service providers, Managed service providers, Standards development organisations, ASTP/ONC, HHS OCR]
+      trends: [FHIR APIs required by federal rules, TEFCA-based nationwide exchange, AI documentation and decision support, Cloud migration, Increased focus on third-party and concentration risk]
+      resilience: Health IT resilience depends on secure configuration, MFA, backups that are isolated from production, tested restoration, and alternative workflows when a vendor is unavailable. Business associate agreements allocate some security responsibilities.
+      sections:
+        - "Interoperability building blocks :: Content standards such as USCDI define what data elements should be exchangeable, vocabulary standards such as SNOMED CT and LOINC give them consistent meaning, and transport standards such as FHIR APIs and Direct messaging move them between systems."
+        - "Concentration risk :: When many providers depend on the same EHR host, clearinghouse or cloud region, a single incident can disrupt care and payments across the country. Sector guidance encourages mapping these dependencies and planning alternatives."
+    sources: [healthit-gov, hhs-hipaa, census-naics, applied-insight-editorial]
+    related: ["category:health-information-technology-subsector", "technology:ehr-systems", "technology:healthcare-clearinghouses", "standard:hl7-fhir", "regulation:tefca", "guidance:third-party-concentration-risk", "course:interoperability-fhir"]
+    last_verified: 2026-12-20
+
+  - slug: public-health-system
+    name: Public Health System
+    category: Population health
+    naics: ["923120"]
+    summary: The governmental public health agencies and their partners that protect whole populations through surveillance, prevention, laboratory services and emergency preparedness.
+    details:
+      what_it_is: Federal agencies such as CDC, state, local, tribal and territorial health departments, public health laboratories, and the community partners they work with. Government administration of public health programmes is classified in NAICS 923120.
+      why_it_matters: Public health detects outbreaks, runs immunisation programmes, monitors chronic disease and injury, ensures safe food and water, and leads the health response in disasters. Much of this work is invisible until it fails.
+      major_service_lines: [Disease surveillance, Immunisation, Public health laboratory testing, Maternal and child health, Chronic disease and injury prevention, Environmental health, Vital statistics, Emergency preparedness]
+      value_chain:
+        - "Data collection: case reports, laboratory results, syndromic data, surveys and vital records"
+        - "Analysis and epidemiology"
+        - "Intervention: vaccination, investigation, education and policy"
+        - "Communication with clinicians and the public"
+        - "Evaluation and programme improvement"
+      key_actors: [CDC and other HHS agencies, State and territorial health departments, Local and tribal health departments, Public health laboratories, Healthcare providers that report data, Community organisations, Professional associations]
+      trends: [Public health data modernisation, Electronic case reporting, Wastewater surveillance, Workforce rebuilding, Attention to health equity and social determinants]
+      resilience: Public health capacity depends on stable funding, trained staff, modern data systems and trusted communication with communities. Surge plans and partnerships with healthcare coalitions help health departments respond to outbreaks and disasters.
+      sections:
+        - "Legal authority :: Most public health powers, such as disease reporting requirements and quarantine, come from state and local law. Federal agencies provide funding, guidance, laboratory and technical support, and lead on matters that cross state or national borders."
+        - "From reporting to action :: Clinicians and laboratories report notifiable conditions to health departments, which investigate, link cases and take control measures. Aggregated, de-identified data are shared with CDC through national surveillance systems."
+    sources: [cdc-home, aspr-cip, census-naics, applied-insight-editorial]
+    related: ["category:public-health", "facility:public-health-department", "program:nndss", "program:immunization-programs", "journey:public-health-case-reporting", "org:cdc", "industry:923120"]
+    last_verified: 2026-12-20
+
+  - slug: clinical-laboratories
+    name: Clinical Laboratories and Diagnostics
+    category: Diagnostics
+    naics: ["6215", "621511", "621512"]
+    summary: Medical and diagnostic laboratories and imaging centres that provide the test results behind most clinical decisions.
+    details:
+      what_it_is: Hospital laboratories, independent reference laboratories, physician office laboratories, public health laboratories, blood establishments and diagnostic imaging centres. Independent medical laboratories and imaging centres are classified in NAICS 6215; hospital laboratories are counted with hospitals and public health laboratories with government.
+      why_it_matters: Laboratory results inform a large share of clinical decisions and are the foundation of disease surveillance. Laboratories were central to the response to recent infectious disease emergencies.
+      major_service_lines: [Routine clinical chemistry and haematology, Microbiology and infectious disease testing, Molecular and genetic testing, Anatomic pathology, Blood banking and transfusion, Diagnostic imaging]
+      value_chain:
+        - "Test ordering and specimen collection"
+        - "Transport and accessioning"
+        - "Analysis on instruments connected to the laboratory information system"
+        - "Result reporting to clinicians, patients and public health"
+        - "Billing and quality assurance"
+      key_actors: [Hospital laboratories, Independent reference laboratories, Public health laboratories, Physician office laboratories, Imaging centres, Instrument and reagent manufacturers, CMS CLIA programme and accrediting bodies]
+      trends: [Molecular and genomic testing, Point-of-care and at-home testing, Automation and digital pathology, Laboratory consolidation, Structured result reporting using LOINC and FHIR]
+      resilience: Laboratory outages delay diagnosis, surgery and transfusion. Resilience measures include backup laboratory arrangements, reagent buffers, downtime result reporting procedures and segmentation of analysers and middleware.
+      sections:
+        - "CLIA certification :: Every laboratory that tests human specimens for clinical purposes must be CLIA certified. Waived tests have minimal requirements, while moderate- and high-complexity testing requires personnel qualifications, quality control and proficiency testing."
+        - "Laboratories in surveillance :: Electronic laboratory reporting sends notifiable results directly to public health agencies, which speeds outbreak detection."
+    sources: [cms-home, cdc-home, census-naics, applied-insight-editorial]
+    related: ["facility:clinical-laboratory", "facility:blood-establishment", "category:laboratories-blood-pharmaceuticals", "REGULATED_BY regulation:clia", "standard:loinc", "incident:synnovis-2024", "industry:6215"]
+    last_verified: 2026-12-20
+
+  - slug: telehealth
+    name: Telehealth and Virtual Care
+    category: Information and data
+    naics: ["621", "6211"]
+    summary: Health care delivered at a distance using video, audio, messaging and remote monitoring, by traditional providers and virtual-first companies.
+    details:
+      what_it_is: Synchronous video and audio visits, asynchronous store-and-forward consultations, secure messaging, remote patient monitoring and hospital-at-home programmes. Telehealth is a mode of delivery rather than a separate industry, so it is counted with the providers that offer it, mainly in NAICS 621.
+      why_it_matters: Telehealth extends access to specialists and behavioural health in rural and underserved areas, supports continuity during emergencies, and enables monitoring of chronic conditions at home. Its use expanded rapidly during the COVID-19 public health emergency.
+      major_service_lines: [Virtual primary and urgent care, Telebehavioural health, Telestroke and other specialty consultations, Remote patient monitoring, Tele-ICU, Hospital-at-home]
+      value_chain:
+        - "Scheduling and identity verification"
+        - "Virtual visit or remote data collection"
+        - "Documentation in the EHR and prescribing"
+        - "Coordination with in-person services"
+        - "Billing under payer-specific telehealth rules"
+      key_actors: [Health systems and medical groups, Virtual-first care providers, Telehealth platform vendors, Remote monitoring device makers, Payers, State licensing boards, CMS]
+      trends: [Permanent and temporary Medicare telehealth flexibilities, Interstate licensure compacts, Integration with remote monitoring and AI, Audio-only care for patients without broadband, Privacy and security of consumer apps]
+      resilience: Telehealth depends on broadband and cellular networks and on cloud platforms. It can provide continuity when facilities are disrupted, but providers need fallback options when platforms or networks fail.
+      sections:
+        - "Policy and payment :: Medicare telehealth coverage has historically been limited by geography and originating-site rules; many restrictions were waived during the public health emergency and extended by Congress for set periods. Commercial and Medicaid coverage varies by plan and state."
+        - "Security and privacy :: Telehealth platforms used by HIPAA-covered providers must protect PHI. Identity verification, encryption, secure configuration and business associate agreements with vendors are basic requirements."
+    sources: [cms-home, healthit-gov, hhs-hipaa, applied-insight-editorial]
+    related: ["technology:telehealth-platforms", "technology:remote-patient-monitoring", "technology:hospital-at-home", "segment:outpatient-ambulatory", "facility:critical-access-hospital", "sector:communications"]
+    last_verified: 2026-12-20

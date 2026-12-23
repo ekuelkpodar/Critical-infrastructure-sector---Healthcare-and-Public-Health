@@ -1,0 +1,159 @@
+# Editorial mapping decisions. Change review_status to 'proposed' to withhold a mapping from public output.
+description: Reviewed mappings from Atlas conditions to MONDO classes. The seed loader publishes a mapping only when review_status is 'reviewed'
+  AND the MONDO label matches the ontology release AND the class is not obsolete. Supporting evidence is Disease Intelligence Graph's ICD-10-to-MONDO
+  SSSOM file at the pinned commit.
+mappings:
+- subject: condition:diabetes-mellitus
+  object_id: MONDO:0005015
+  object_label: diabetes mellitus
+  predicate_id: skos:exactMatch
+  mapping_justification: semapv:ManualMappingCuration
+  review_status: reviewed
+  reviewer: Applied Insight editorial (AI-assisted curation; labels checked against EBI OLS)
+  review_date: '2026-12-20'
+  comment: Parent class covering type 1 (E10) and type 2 (E11); DIG's SSSOM maps E10 and E11 to the subtypes.
+- subject: condition:coronary-heart-disease
+  object_id: MONDO:0005010
+  object_label: coronary artery disorder
+  predicate_id: skos:closeMatch
+  mapping_justification: semapv:ManualMappingCuration
+  review_status: reviewed
+  reviewer: Applied Insight editorial (AI-assisted curation; labels checked against EBI OLS)
+  review_date: '2026-12-20'
+  comment: BRFSS asks about angina or coronary heart disease; MONDO's class is coronary artery disorder (I20-I25 family).
+- subject: condition:stroke
+  object_id: MONDO:0005098
+  object_label: stroke disorder
+  predicate_id: skos:exactMatch
+  mapping_justification: semapv:ManualMappingCuration
+  review_status: reviewed
+  reviewer: Applied Insight editorial (AI-assisted curation; labels checked against EBI OLS)
+  review_date: '2026-12-20'
+  comment: Covers haemorrhagic (I60-I62) and ischaemic (I63) stroke; DIG's SSSOM maps I63 to cerebral infarction, a subclass.
+- subject: condition:hypertension
+  object_id: MONDO:0005044
+  object_label: hypertensive disorder
+  predicate_id: skos:closeMatch
+  mapping_justification: semapv:ManualMappingCuration
+  review_status: reviewed
+  reviewer: Applied Insight editorial (AI-assisted curation; labels checked against EBI OLS)
+  review_date: '2026-12-20'
+  comment: MONDO's class also includes non-essential hypertension subtypes; the Atlas condition is essential and hypertensive disease (I10-I15).
+- subject: condition:copd
+  object_id: MONDO:0005002
+  object_label: chronic obstructive pulmonary disease
+  predicate_id: skos:exactMatch
+  mapping_justification: semapv:ManualMappingCuration
+  review_status: reviewed
+  reviewer: Applied Insight editorial (AI-assisted curation; labels checked against EBI OLS)
+  review_date: '2026-12-20'
+  comment: null
+- subject: condition:asthma
+  object_id: MONDO:0004979
+  object_label: asthma
+  predicate_id: skos:exactMatch
+  mapping_justification: semapv:ManualMappingCuration
+  review_status: reviewed
+  reviewer: Applied Insight editorial (AI-assisted curation; labels checked against EBI OLS)
+  review_date: '2026-12-20'
+  comment: Matches DIG's SSSOM cross-reference for J45.
+- subject: condition:chronic-kidney-disease
+  object_id: MONDO:0005300
+  object_label: chronic kidney disease
+  predicate_id: skos:exactMatch
+  mapping_justification: semapv:ManualMappingCuration
+  review_status: reviewed
+  reviewer: Applied Insight editorial (AI-assisted curation; labels checked against EBI OLS)
+  review_date: '2026-12-20'
+  comment: Matches DIG's SSSOM cross-reference for N18.
+- subject: condition:depression
+  object_id: MONDO:0002050
+  object_label: depressive disorder
+  predicate_id: skos:exactMatch
+  mapping_justification: semapv:ManualMappingCuration
+  review_status: reviewed
+  reviewer: Applied Insight editorial (AI-assisted curation; labels checked against EBI OLS)
+  review_date: '2026-12-20'
+  comment: Matches DIG's SSSOM cross-reference for F32.
+- subject: condition:obesity
+  object_id: MONDO:0011122
+  object_label: obesity disorder
+  predicate_id: skos:exactMatch
+  mapping_justification: semapv:ManualMappingCuration
+  review_status: reviewed
+  reviewer: Applied Insight editorial (AI-assisted curation; labels checked against EBI OLS)
+  review_date: '2026-12-20'
+  comment: null
+- subject: condition:arthritis
+  object_id: MONDO:0005578
+  object_label: arthritic joint disease
+  predicate_id: skos:closeMatch
+  mapping_justification: semapv:ManualMappingCuration
+  review_status: reviewed
+  reviewer: Applied Insight editorial (AI-assisted curation; labels checked against EBI OLS)
+  review_date: '2026-12-20'
+  comment: BRFSS 'arthritis' is a broad umbrella (more than 100 conditions); MONDO's arthritic joint disease is the closest umbrella class.
+- subject: condition:alzheimer-disease
+  object_id: MONDO:0004975
+  object_label: Alzheimer disease
+  predicate_id: skos:exactMatch
+  mapping_justification: semapv:ManualMappingCuration
+  review_status: reviewed
+  reviewer: Applied Insight editorial (AI-assisted curation; labels checked against EBI OLS)
+  review_date: '2026-12-20'
+  comment: Matches DIG's SSSOM cross-reference for G30.
+- subject: condition:influenza
+  object_id: MONDO:0005812
+  object_label: influenza
+  predicate_id: skos:exactMatch
+  mapping_justification: semapv:ManualMappingCuration
+  review_status: reviewed
+  reviewer: Applied Insight editorial (AI-assisted curation; labels checked against EBI OLS)
+  review_date: '2026-12-20'
+  comment: null
+- subject: condition:covid-19
+  object_id: MONDO:0100096
+  object_label: COVID-19
+  predicate_id: skos:exactMatch
+  mapping_justification: semapv:ManualMappingCuration
+  review_status: reviewed
+  reviewer: Applied Insight editorial (AI-assisted curation; labels checked against EBI OLS)
+  review_date: '2026-12-20'
+  comment: null
+- subject: condition:measles
+  object_id: MONDO:0004619
+  object_label: measles
+  predicate_id: skos:exactMatch
+  mapping_justification: semapv:ManualMappingCuration
+  review_status: reviewed
+  reviewer: Applied Insight editorial (AI-assisted curation; labels checked against EBI OLS)
+  review_date: '2026-12-20'
+  comment: Matches DIG's SSSOM cross-reference for B05.
+- subject: condition:tuberculosis
+  object_id: MONDO:0018076
+  object_label: tuberculosis
+  predicate_id: skos:exactMatch
+  mapping_justification: semapv:ManualMappingCuration
+  review_status: reviewed
+  reviewer: Applied Insight editorial (AI-assisted curation; labels checked against EBI OLS)
+  review_date: '2026-12-20'
+  comment: Parent class; DIG's SSSOM maps A15-A19 to site-specific subclasses.
+- subject: condition:hiv-infection
+  object_id: MONDO:0005109
+  object_label: HIV infectious disease
+  predicate_id: skos:exactMatch
+  mapping_justification: semapv:ManualMappingCuration
+  review_status: reviewed
+  reviewer: Applied Insight editorial (AI-assisted curation; labels checked against EBI OLS)
+  review_date: '2026-12-20'
+  comment: null
+- subject: condition:opioid-use-disorder
+  object_id: MONDO:0005530
+  object_label: opiate dependence
+  predicate_id: skos:closeMatch
+  mapping_justification: semapv:ManualMappingCuration
+  review_status: reviewed
+  reviewer: Applied Insight editorial (AI-assisted curation; labels checked against EBI OLS)
+  review_date: '2026-12-20'
+  comment: MONDO has no class labelled opioid use disorder; opiate dependence (DSM-IV term) is the closest and is one of DIG's SSSOM targets for
+    F11.

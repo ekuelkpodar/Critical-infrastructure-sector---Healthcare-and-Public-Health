@@ -1,0 +1,2956 @@
+{
+  "checked": "2026-12-20",
+  "counts": {
+    "blocked": 6,
+    "reachable": 233
+  },
+  "results": {
+    "http://web.archive.org/web/20250314122847/https://about.ascension.org/cybersecurity-event": {
+      "detail": "refused an automated client",
+      "files": [
+        "data/seeds/content/incidents.yaml"
+      ],
+      "outcome": "blocked",
+      "publisher": "Ascension",
+      "slugs": [
+        "ascension-cyber-event"
+      ],
+      "status": 403,
+      "wayback": null
+    },
+    "https://405d.hhs.gov/": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://hhscyber.hhs.gov",
+      "outcome": "reachable",
+      "publisher": "U.S. Department of Health and Human Services",
+      "slugs": [
+        "hhs-405d"
+      ],
+      "status": 200
+    },
+    "https://about.hse.ie/publications/conti-cyber-attack-on-the-hse-independent-post-incident-review/": {
+      "files": [
+        "data/seeds/content/incidents.yaml"
+      ],
+      "final_url": "https://about.hse.ie/publications/conti-cyber-attack-on-the-hse-independent-post-incident-review/",
+      "outcome": "reachable",
+      "publisher": "Health Service Executive (Ireland)",
+      "slugs": [
+        "hse-conti-pir"
+      ],
+      "status": 200
+    },
+    "https://aspr.hhs.gov/HealthCareReadiness/HPP/Pages/default.aspx": {
+      "files": [
+        "data/seeds/content/guidance.yaml"
+      ],
+      "final_url": "https://www.aspr.gov/readiness-response/healthcare-readiness/hpp",
+      "outcome": "reachable",
+      "publisher": "Administration for Strategic Preparedness and Response (HHS)",
+      "slugs": [
+        "aspr-hpp"
+      ],
+      "status": 200
+    },
+    "https://aspr.hhs.gov/cip/Pages/default.aspx": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://www.aspr.gov/readiness-response/healthcare-readiness/cip",
+      "outcome": "reachable",
+      "publisher": "Administration for Strategic Preparedness and Response (HHS)",
+      "slugs": [
+        "aspr-cip"
+      ],
+      "status": 200
+    },
+    "https://asprtracie.hhs.gov/": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://asprtracie.hhs.gov/",
+      "outcome": "reachable",
+      "publisher": "Administration for Strategic Preparedness and Response (HHS)",
+      "slugs": [
+        "aspr-tracie"
+      ],
+      "status": 200
+    },
+    "https://asprtracie.hhs.gov/cmsrule": {
+      "files": [
+        "data/seeds/content/guidance.yaml"
+      ],
+      "final_url": "https://asprtracie.hhs.gov/cmsrule",
+      "outcome": "reachable",
+      "publisher": "ASPR TRACIE",
+      "slugs": [
+        "tracie-cms-ep-rule"
+      ],
+      "status": 200
+    },
+    "https://asprtracie.hhs.gov/hcc-resources": {
+      "files": [
+        "data/seeds/content/guidance.yaml"
+      ],
+      "final_url": "https://asprtracie.hhs.gov/hcc-resources",
+      "outcome": "reachable",
+      "publisher": "ASPR TRACIE",
+      "slugs": [
+        "tracie-hcc-resources"
+      ],
+      "status": 200
+    },
+    "https://asprtracie.hhs.gov/technical-resources/topic-collection": {
+      "files": [
+        "data/seeds/content/guidance.yaml"
+      ],
+      "final_url": "https://asprtracie.hhs.gov/technical-resources/topic-collection",
+      "outcome": "reachable",
+      "publisher": "ASPR TRACIE",
+      "slugs": [
+        "tracie-topic-collections"
+      ],
+      "status": 200
+    },
+    "https://cds-hooks.hl7.org/": {
+      "files": [
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://cds-hooks.hl7.org/",
+      "outcome": "reachable",
+      "publisher": "Health Level Seven International",
+      "slugs": [
+        "cds-hooks-spec"
+      ],
+      "status": 200
+    },
+    "https://csrc.nist.gov/pubs/sp/800/61/r3/final": {
+      "files": [
+        "data/seeds/content/controls.yaml",
+        "data/seeds/content/regulations.yaml",
+        "data/seeds/content/threats.yaml"
+      ],
+      "final_url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "outcome": "reachable",
+      "publisher": "National Institute of Standards and Technology",
+      "slugs": [
+        "nist-sp-800-61r3-pub"
+      ],
+      "status": 200
+    },
+    "https://csrc.nist.gov/pubs/sp/800/66/r2/final": {
+      "files": [
+        "data/seeds/content/controls.yaml",
+        "data/seeds/content/courses.yaml",
+        "data/seeds/content/regulations.yaml",
+        "data/seeds/content/threats.yaml"
+      ],
+      "final_url": "https://csrc.nist.gov/pubs/sp/800/66/r2/final",
+      "outcome": "reachable",
+      "publisher": "National Institute of Standards and Technology",
+      "slugs": [
+        "nist-sp-800-66r2-pub"
+      ],
+      "status": 200
+    },
+    "https://data.cms.gov/provider-data/": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://data.cms.gov/provider-data/",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-provider-data"
+      ],
+      "status": 200
+    },
+    "https://emsa.ca.gov/disaster-medical-services-division-hospital-incident-command-system-resources/": {
+      "files": [
+        "data/seeds/content/guidance.yaml"
+      ],
+      "final_url": "https://www.emsa.ca.gov/disaster-medical-services-division-hospital-incident-command-system-resources/",
+      "outcome": "reachable",
+      "publisher": "California Emergency Medical Services Authority",
+      "slugs": [
+        "emsa-hics"
+      ],
+      "status": 200
+    },
+    "https://findahealthcenter.hrsa.gov/": {
+      "files": [
+        "data/seeds/content/facility_types.yaml"
+      ],
+      "final_url": "https://findahealthcenter.hrsa.gov/",
+      "outcome": "reachable",
+      "publisher": "Health Resources and Services Administration",
+      "slugs": [
+        "hrsa-find-a-health-center"
+      ],
+      "status": 200
+    },
+    "https://github.com/ekuelkpodar/Disease-Intelligence-Graph": {
+      "detail": "refused an automated client",
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "outcome": "blocked",
+      "publisher": "Applied Insight (Ekue Kpodar)",
+      "slugs": [
+        "disease-intelligence-graph"
+      ],
+      "status": 403,
+      "wayback": null
+    },
+    "https://health-isac.org/": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://health-isac.org/",
+      "outcome": "reachable",
+      "publisher": "Health Information Sharing and Analysis Center",
+      "slugs": [
+        "health-isac"
+      ],
+      "status": 200
+    },
+    "https://healthsectorcouncil.org/": {
+      "files": [
+        "data/seeds/content/courses.yaml"
+      ],
+      "final_url": "https://healthsectorcouncil.org/",
+      "outcome": "reachable",
+      "publisher": "Health Sector Coordinating Council",
+      "slugs": [
+        "hscc"
+      ],
+      "status": 200
+    },
+    "https://hhscyber.hhs.gov/performance-goals.html": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://hhscyber.hhs.gov/performance-goals.html",
+      "outcome": "reachable",
+      "publisher": "U.S. Department of Health and Human Services",
+      "slugs": [
+        "hhs-cpg"
+      ],
+      "status": 200
+    },
+    "https://hl7.org/cda/": {
+      "files": [
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://hl7.org/cda/",
+      "outcome": "reachable",
+      "publisher": "Health Level Seven International",
+      "slugs": [
+        "hl7-cda-hub"
+      ],
+      "status": 200
+    },
+    "https://hl7.org/fhir/": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://hl7.org/fhir/",
+      "outcome": "reachable",
+      "publisher": "Health Level Seven International",
+      "slugs": [
+        "hl7-fhir-spec"
+      ],
+      "status": 200
+    },
+    "https://hl7.org/fhir/R4/": {
+      "files": [
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://hl7.org/fhir/R4/",
+      "outcome": "reachable",
+      "publisher": "Health Level Seven International",
+      "slugs": [
+        "hl7-fhir-r4"
+      ],
+      "status": 200
+    },
+    "https://hl7.org/fhir/smart-app-launch/": {
+      "files": [
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://hl7.org/fhir/smart-app-launch/",
+      "outcome": "reachable",
+      "publisher": "Health Level Seven International",
+      "slugs": [
+        "hl7-smart-app-launch"
+      ],
+      "status": 200
+    },
+    "https://hl7.org/fhir/us/core/": {
+      "files": [
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://hl7.org/fhir/us/core/",
+      "outcome": "reachable",
+      "publisher": "Health Level Seven International",
+      "slugs": [
+        "hl7-us-core"
+      ],
+      "status": 200
+    },
+    "https://hl7.org/fhir/uv/bulkdata/": {
+      "files": [
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://hl7.org/fhir/uv/bulkdata/",
+      "outcome": "reachable",
+      "publisher": "Health Level Seven International",
+      "slugs": [
+        "hl7-bulk-data"
+      ],
+      "status": 200
+    },
+    "https://hl7.org/fhir/uv/v2mappings/": {
+      "files": [
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://hl7.org/fhir/uv/v2mappings/",
+      "outcome": "reachable",
+      "publisher": "Health Level Seven International",
+      "slugs": [
+        "hl7-v2-to-fhir-ig"
+      ],
+      "status": 200
+    },
+    "https://icd.who.int/browse10/2019/en": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://icd.who.int/browse10/2019/en",
+      "outcome": "reachable",
+      "publisher": "World Health Organization",
+      "slugs": [
+        "who-icd10-browser"
+      ],
+      "status": 200
+    },
+    "https://jointcommission.org/standards/r3-report/r3-report-issue-30-workplace-violence-prevention-standards/": {
+      "detail": "refused an automated client",
+      "files": [
+        "data/seeds/content/guidance.yaml"
+      ],
+      "outcome": "blocked",
+      "publisher": "The Joint Commission",
+      "slugs": [
+        "jc-wpv-r3"
+      ],
+      "status": 403,
+      "wayback": {
+        "status": "200",
+        "timestamp": "20250605193902",
+        "url": "http://web.archive.org/web/20250605193902/https://www.jointcommission.org/standards/r3-report/r3-report-issue-30-workplace-violence-prevention-standards/"
+      }
+    },
+    "https://mapping-commons.github.io/sssom/": {
+      "files": [
+        "data/seeds/content/courses.yaml"
+      ],
+      "final_url": "https://mapping-commons.github.io/sssom/",
+      "outcome": "reachable",
+      "publisher": "Mapping Commons",
+      "slugs": [
+        "sssom-spec"
+      ],
+      "status": 200
+    },
+    "https://mondo.monarchinitiative.org/": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://mondo.monarchinitiative.org/",
+      "outcome": "reachable",
+      "publisher": "Monarch Initiative",
+      "slugs": [
+        "mondo"
+      ],
+      "status": 200
+    },
+    "https://nap.nationalacademies.org/catalog/12749/guidance-for-establishing-crisis-standards-of-care-for-use-in-disaster-situations": {
+      "files": [
+        "data/seeds/content/guidance.yaml"
+      ],
+      "final_url": "https://www.nationalacademies.org/publications/12749",
+      "outcome": "reachable",
+      "publisher": "National Academies of Sciences",
+      "slugs": [
+        "nasem-csc-2009"
+      ],
+      "status": 200
+    },
+    "https://nap.nationalacademies.org/catalog/13351/crisis-standards-of-care-a-systems-framework-for-catastrophic-disaster-response": {
+      "files": [
+        "data/seeds/content/guidance.yaml"
+      ],
+      "final_url": "https://www.nationalacademies.org/publications/13351",
+      "outcome": "reachable",
+      "publisher": "National Academies of Sciences",
+      "slugs": [
+        "nasem-csc-2012"
+      ],
+      "status": 200
+    },
+    "https://nppes.cms.hhs.gov/": {
+      "files": [
+        "data/seeds/content/journeys.yaml",
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://nppes.cms.hhs.gov/",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-nppes"
+      ],
+      "status": 200
+    },
+    "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://ocrportal.hhs.gov/ocr/breach/breach_frontpage.jsf?faces-redirect=true",
+      "outcome": "reachable",
+      "publisher": "HHS Office for Civil Rights",
+      "slugs": [
+        "hhs-ocr-breach-portal"
+      ],
+      "status": 200
+    },
+    "https://openalex.org/": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://openalex.org/",
+      "outcome": "reachable",
+      "publisher": "OurResearch",
+      "slugs": [
+        "openalex"
+      ],
+      "status": 200
+    },
+    "https://pecos.cms.hhs.gov/": {
+      "files": [
+        "data/seeds/content/journeys.yaml"
+      ],
+      "final_url": "https://pecos.cms.hhs.gov/pecos/login.do",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-pecos"
+      ],
+      "status": 200
+    },
+    "https://psnet.ahrq.gov/": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://psnet.ahrq.gov/",
+      "outcome": "reachable",
+      "publisher": "Agency for Healthcare Research and Quality",
+      "slugs": [
+        "ahrq-psnet"
+      ],
+      "status": 200
+    },
+    "https://psnet.ahrq.gov/primer/alert-fatigue": {
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "final_url": "https://psnet.ahrq.gov/primer/alert-fatigue",
+      "outcome": "reachable",
+      "publisher": "Agency for Healthcare Research and Quality",
+      "slugs": [
+        "psnet-alert-fatigue"
+      ],
+      "status": 200
+    },
+    "https://psnet.ahrq.gov/primer/checklists": {
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "final_url": "https://psnet.ahrq.gov/primer/checklists",
+      "outcome": "reachable",
+      "publisher": "Agency for Healthcare Research and Quality",
+      "slugs": [
+        "psnet-checklists"
+      ],
+      "status": 200
+    },
+    "https://psnet.ahrq.gov/primer/culture-safety": {
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "final_url": "https://psnet.ahrq.gov/primer/culture-safety",
+      "outcome": "reachable",
+      "publisher": "Agency for Healthcare Research and Quality",
+      "slugs": [
+        "psnet-culture-of-safety"
+      ],
+      "status": 200
+    },
+    "https://psnet.ahrq.gov/primer/diagnostic-errors": {
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "final_url": "https://psnet.ahrq.gov/primer/diagnostic-errors",
+      "outcome": "reachable",
+      "publisher": "Agency for Healthcare Research and Quality",
+      "slugs": [
+        "psnet-diagnostic-errors"
+      ],
+      "status": 200
+    },
+    "https://psnet.ahrq.gov/primer/falls": {
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "final_url": "https://psnet.ahrq.gov/primer/falls",
+      "outcome": "reachable",
+      "publisher": "Agency for Healthcare Research and Quality",
+      "slugs": [
+        "psnet-falls"
+      ],
+      "status": 200
+    },
+    "https://psnet.ahrq.gov/primer/health-care-associated-infections": {
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "final_url": "https://psnet.ahrq.gov/primer/health-care-associated-infections",
+      "outcome": "reachable",
+      "publisher": "Agency for Healthcare Research and Quality",
+      "slugs": [
+        "psnet-hai"
+      ],
+      "status": 200
+    },
+    "https://psnet.ahrq.gov/primer/high-reliability": {
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "final_url": "https://psnet.ahrq.gov/primer/high-reliability",
+      "outcome": "reachable",
+      "publisher": "Agency for Healthcare Research and Quality",
+      "slugs": [
+        "psnet-high-reliability"
+      ],
+      "status": 200
+    },
+    "https://psnet.ahrq.gov/primer/medication-errors-and-adverse-drug-events": {
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "final_url": "https://psnet.ahrq.gov/primer/medication-errors-and-adverse-drug-events",
+      "outcome": "reachable",
+      "publisher": "Agency for Healthcare Research and Quality",
+      "slugs": [
+        "psnet-medication-errors"
+      ],
+      "status": 200
+    },
+    "https://psnet.ahrq.gov/primer/reporting-patient-safety-events": {
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "final_url": "https://psnet.ahrq.gov/primer/reporting-patient-safety-events",
+      "outcome": "reachable",
+      "publisher": "Agency for Healthcare Research and Quality",
+      "slugs": [
+        "psnet-reporting"
+      ],
+      "status": 200
+    },
+    "https://psnet.ahrq.gov/primer/root-cause-analysis": {
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "final_url": "https://psnet.ahrq.gov/primer/root-cause-analysis",
+      "outcome": "reachable",
+      "publisher": "Agency for Healthcare Research and Quality",
+      "slugs": [
+        "psnet-rca"
+      ],
+      "status": 200
+    },
+    "https://psnet.ahrq.gov/primer/systems-approach": {
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "final_url": "https://psnet.ahrq.gov/primer/systems-approach",
+      "outcome": "reachable",
+      "publisher": "Agency for Healthcare Research and Quality",
+      "slugs": [
+        "psnet-systems-approach"
+      ],
+      "status": 200
+    },
+    "https://psnet.ahrq.gov/primer/wrong-site-wrong-procedure-and-wrong-patient-surgery": {
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "final_url": "https://psnet.ahrq.gov/primer/wrong-site-wrong-procedure-and-wrong-patient-surgery",
+      "outcome": "reachable",
+      "publisher": "Agency for Healthcare Research and Quality",
+      "slugs": [
+        "psnet-wrong-site-surgery"
+      ],
+      "status": 200
+    },
+    "https://qualitynet.cms.gov/acute-hospital-care-at-home": {
+      "files": [
+        "data/seeds/content/technologies.yaml"
+      ],
+      "final_url": "https://qualitynet.cms.gov/acute-hospital-care-at-home",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services (QualityNet)",
+      "slugs": [
+        "cms-hospital-at-home"
+      ],
+      "status": 200
+    },
+    "https://rce.sequoiaproject.org/": {
+      "files": [
+        "data/seeds/content/regulations.yaml",
+        "data/seeds/content/technologies.yaml"
+      ],
+      "final_url": "https://rce.sequoiaproject.org/",
+      "outcome": "reachable",
+      "publisher": "The Sequoia Project",
+      "slugs": [
+        "sequoia-rce",
+        "tefca-rce"
+      ],
+      "status": 200
+    },
+    "https://sequoiaproject.org/": {
+      "files": [
+        "data/seeds/content/organizations.yaml"
+      ],
+      "final_url": "https://sequoiaproject.org/",
+      "outcome": "reachable",
+      "publisher": "The Sequoia Project",
+      "slugs": [
+        "sequoia-home"
+      ],
+      "status": 200
+    },
+    "https://smarthealthit.org/": {
+      "files": [
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://smarthealthit.org/",
+      "outcome": "reachable",
+      "publisher": "SMART Health IT (Boston Children's Hospital Computational Health Informatics Program)",
+      "slugs": [
+        "smart-health-it"
+      ],
+      "status": 200
+    },
+    "https://standards.ieee.org/": {
+      "files": [
+        "data/seeds/content/organizations.yaml",
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://standards.ieee.org/",
+      "outcome": "reachable",
+      "publisher": "IEEE",
+      "slugs": [
+        "ieee-sa-home",
+        "ieee-standards"
+      ],
+      "status": 200
+    },
+    "https://synnoviscyberupdate.co.uk/": {
+      "files": [
+        "data/seeds/content/incidents.yaml"
+      ],
+      "final_url": "https://synnoviscyberupdate.co.uk/",
+      "outcome": "reachable",
+      "publisher": "Synnovis Group LLP",
+      "slugs": [
+        "synnovis-cyber-update"
+      ],
+      "status": 200
+    },
+    "https://uhs.com/news/statement-from-universal-health-services/": {
+      "files": [
+        "data/seeds/content/incidents.yaml"
+      ],
+      "final_url": "https://uhs.com/news/statement-from-universal-health-services/",
+      "outcome": "reachable",
+      "publisher": "Universal Health Services",
+      "slugs": [
+        "uhs-statement-2020"
+      ],
+      "status": 200
+    },
+    "https://www.aami.org/": {
+      "files": [
+        "data/seeds/content/organizations.yaml"
+      ],
+      "final_url": "https://aami.org/",
+      "outcome": "reachable",
+      "publisher": "AAMI",
+      "slugs": [
+        "aami-home"
+      ],
+      "status": 200
+    },
+    "https://www.aha.org/": {
+      "files": [
+        "data/seeds/content/organizations.yaml"
+      ],
+      "final_url": "https://www.aha.org/",
+      "outcome": "reachable",
+      "publisher": "American Hospital Association",
+      "slugs": [
+        "aha-home"
+      ],
+      "status": 200
+    },
+    "https://www.ahrq.gov/": {
+      "files": [
+        "data/seeds/content/organizations.yaml"
+      ],
+      "final_url": "https://www.ahrq.gov/",
+      "outcome": "reachable",
+      "publisher": "Agency for Healthcare Research and Quality",
+      "slugs": [
+        "ahrq-home"
+      ],
+      "status": 200
+    },
+    "https://www.ama-assn.org/": {
+      "files": [
+        "data/seeds/content/organizations.yaml"
+      ],
+      "final_url": "https://www.ama-assn.org/",
+      "outcome": "reachable",
+      "publisher": "American Medical Association",
+      "slugs": [
+        "ama-home"
+      ],
+      "status": 200
+    },
+    "https://www.ama-assn.org/practice-management/cpt": {
+      "files": [
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://www.ama-assn.org/practice-management/cpt",
+      "outcome": "reachable",
+      "publisher": "American Medical Association",
+      "slugs": [
+        "ama-cpt"
+      ],
+      "status": 200
+    },
+    "https://www.aphl.org/": {
+      "files": [
+        "data/seeds/content/organizations.yaml"
+      ],
+      "final_url": "https://aphl.org/",
+      "outcome": "reachable",
+      "publisher": "APHL",
+      "slugs": [
+        "aphl-home"
+      ],
+      "status": 200
+    },
+    "https://www.aphl.org/programs/informatics/Pages/aims_platform.aspx": {
+      "files": [
+        "data/seeds/content/journeys.yaml"
+      ],
+      "final_url": "https://aphl.org/focus-areas/informatics/aims-platform/overview",
+      "outcome": "reachable",
+      "publisher": "Association of Public Health Laboratories",
+      "slugs": [
+        "aphl-aims"
+      ],
+      "status": 200
+    },
+    "https://www.astho.org/": {
+      "files": [
+        "data/seeds/content/organizations.yaml"
+      ],
+      "final_url": "https://www.astho.org/",
+      "outcome": "reachable",
+      "publisher": "ASTHO",
+      "slugs": [
+        "astho-home"
+      ],
+      "status": 200
+    },
+    "https://www.bls.gov/developers/": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://www.bls.gov/developers/",
+      "outcome": "reachable",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "slugs": [
+        "bls-api"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-home"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/alzheimers-dementia/index.html": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/alzheimers-dementia/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-alzheimers"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/arthritis/index.html": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/arthritis/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-arthritis"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/asthma/index.html": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/asthma/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-asthma"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/brfss/index.html": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/brfss/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-brfss"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/clean-hands/hcp/clinical-safety/index.html": {
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/clean-hands/hcp/clinical-safety/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-hand-hygiene-hcp"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/clia/index.html": {
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/clia/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-clia"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/copd/index.html": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/copd/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-copd"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/covid/index.html": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/covid/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-covid"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/diabetes/index.html": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/diabetes/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-diabetes"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/ecr/index.html": {
+      "files": [
+        "data/seeds/content/journeys.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/ecr/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-ecr"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/flu/index.html": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/flu/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-flu"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/fluview/index.html": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/fluview/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-fluview"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/healthcare-associated-infections/bulletins/shortage-of-iv-and-peritoneal-dialysis-solutions.html": {
+      "files": [
+        "data/seeds/content/incidents.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/healthcare-associated-infections/bulletins/shortage-of-iv-and-peritoneal-dialysis-solutions.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-han-iv-pd-shortage"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/healthcare-associated-infections/index.html": {
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/healthcare-associated-infections/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-hai"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/heart-disease/index.html": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/heart-disease/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-heart-disease"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/high-blood-pressure/index.html": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/high-blood-pressure/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-high-blood-pressure"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/hiv/index.html": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/hiv/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-hiv"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/iis/about/index.html": {
+      "files": [
+        "data/seeds/content/programs.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/iis/about/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-iis"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/injury/index.html": {
+      "files": [
+        "data/seeds/content/programs.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/injury/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-injury"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/kidney-disease/index.html": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/kidney-disease/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-kidney-disease"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/laboratory-response-network/php/about/index.html": {
+      "files": [
+        "data/seeds/content/programs.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/laboratory-response-network/php/about/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-lrn"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/maternal-infant-health/index.html": {
+      "files": [
+        "data/seeds/content/programs.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/maternal-infant-health/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-maternal-infant-health"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/measles/index.html": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/measles/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-measles"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/mental-health/index.html": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/mental-health/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-mental-health"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6346a11.htm": {
+      "files": [
+        "data/seeds/content/incidents.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6346a11.htm",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-mmwr-dallas-ebola"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6405a2.htm": {
+      "files": [
+        "data/seeds/content/incidents.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6405a2.htm",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-mmwr-dallas-ebola-contacts"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/nccdphp/index.html": {
+      "files": [
+        "data/seeds/content/programs.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/nccdphp/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-nccdphp"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/nceh/index.html": {
+      "files": [
+        "data/seeds/content/programs.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/nceh/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-nceh"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/nchs/icd/icd-10-cm/index.html": {
+      "files": [
+        "data/seeds/content/conditions.yaml",
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/nchs/icd/icd-10-cm/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention, National Center for Health Statistics",
+      "slugs": [
+        "cdc-icd-10-cm"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/nchs/index.html": {
+      "files": [
+        "data/seeds/content/courses.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/nchs/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-nchs"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/nchs/nvss/index.htm": {
+      "files": [
+        "data/seeds/content/programs.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/nchs/nvss/index.htm",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention, National Center for Health Statistics",
+      "slugs": [
+        "cdc-nvss"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/nhsn/index.html": {
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/nhsn/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-nhsn"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/nndss/about/index.html": {
+      "files": [
+        "data/seeds/content/programs.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/nndss/about/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-nndss"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/nndss/index.html": {
+      "files": [
+        "data/seeds/content/courses.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/nndss/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-nndss-home"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/nssp/index.html": {
+      "files": [
+        "data/seeds/content/programs.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/nssp/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-nssp"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/nwss/index.html": {
+      "files": [
+        "data/seeds/content/programs.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/nwss/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-nwss"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/obesity/index.html": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/obesity/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-obesity"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/overdose-prevention/index.html": {
+      "files": [
+        "data/seeds/content/conditions.yaml",
+        "data/seeds/content/programs.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/overdose-prevention/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-overdose",
+        "cdc-overdose-prevention"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/pandemic-flu/index.html": {
+      "files": [
+        "data/seeds/content/guidance.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/pandemic-flu/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-pandemic-flu"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/public-health-gateway/php/about/index.html": {
+      "files": [
+        "data/seeds/content/courses.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/public-health-gateway/php/about/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-public-health-gateway"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/sepsis/hcp/core-elements/index.html": {
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/sepsis/hcp/core-elements/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-sepsis-core-elements"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/stroke/index.html": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/stroke/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-stroke"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/surveillance/data-modernization/index.html": {
+      "files": [
+        "data/seeds/content/programs.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/surveillance/data-modernization/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-dmi"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/tb/index.html": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/tb/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-tb"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/tobacco/index.html": {
+      "files": [
+        "data/seeds/content/programs.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/tobacco/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-tobacco"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/vaccines-for-children/index.html": {
+      "files": [
+        "data/seeds/content/programs.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/vaccines-for-children/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-vfc"
+      ],
+      "status": 200
+    },
+    "https://www.cdc.gov/vaccines/index.html": {
+      "files": [
+        "data/seeds/content/programs.yaml"
+      ],
+      "final_url": "https://www.cdc.gov/vaccines/index.html",
+      "outcome": "reachable",
+      "publisher": "Centers for Disease Control and Prevention",
+      "slugs": [
+        "cdc-vaccines"
+      ],
+      "status": 200
+    },
+    "https://www.census.gov/naics/": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://www.census.gov/naics/",
+      "outcome": "reachable",
+      "publisher": "U.S. Census Bureau",
+      "slugs": [
+        "census-naics"
+      ],
+      "status": 200
+    },
+    "https://www.census.gov/programs-surveys/cbp.html": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://www.census.gov/programs-surveys/cbp.html",
+      "outcome": "reachable",
+      "publisher": "U.S. Census Bureau",
+      "slugs": [
+        "census-cbp"
+      ],
+      "status": 200
+    },
+    "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals",
+      "outcome": "reachable",
+      "publisher": "Cybersecurity and Infrastructure Security Agency",
+      "slugs": [
+        "cisa-cpg-source"
+      ],
+      "status": 200
+    },
+    "https://www.cisa.gov/news-events/alerts/2024/07/19/widespread-it-outage-due-crowdstrike-update": {
+      "files": [
+        "data/seeds/content/incidents.yaml"
+      ],
+      "final_url": "https://www.cisa.gov/news-events/alerts/2024/07/19/widespread-it-outage-due-crowdstrike-update",
+      "outcome": "reachable",
+      "publisher": "Cybersecurity and Infrastructure Security Agency",
+      "slugs": [
+        "cisa-crowdstrike-alert"
+      ],
+      "status": 200
+    },
+    "https://www.cisa.gov/stopransomware": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://www.cisa.gov/stopransomware",
+      "outcome": "reachable",
+      "publisher": "Cybersecurity and Infrastructure Security Agency",
+      "slugs": [
+        "cisa-stopransomware"
+      ],
+      "status": 200
+    },
+    "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors",
+      "outcome": "reachable",
+      "publisher": "Cybersecurity and Infrastructure Security Agency",
+      "slugs": [
+        "cisa-sectors"
+      ],
+      "status": 200
+    },
+    "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/healthcare-and-public-health-sector": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/healthcare-and-public-health-sector",
+      "outcome": "reachable",
+      "publisher": "Cybersecurity and Infrastructure Security Agency",
+      "slugs": [
+        "cisa-hph-sector"
+      ],
+      "status": 200
+    },
+    "https://www.cisa.gov/topics/physical-security/active-shooter-preparedness": {
+      "files": [
+        "data/seeds/content/guidance.yaml"
+      ],
+      "final_url": "https://www.cisa.gov/topics/physical-security/active-shooter-preparedness",
+      "outcome": "reachable",
+      "publisher": "Cybersecurity and Infrastructure Security Agency",
+      "slugs": [
+        "cisa-active-shooter"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://www.cms.gov/",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-home"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/about-cms/who-we-are/history": {
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://www.cms.gov/about-cms/who-we-are/history",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-history"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services, Office of the Actuary",
+      "slugs": [
+        "cms-nhe"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/marketplace": {
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://www.cms.gov/marketplace/in-person-assisters/information-partners",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-marketplace"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/medicare/appeals-grievances/fee-for-service": {
+      "files": [
+        "data/seeds/content/journeys.yaml"
+      ],
+      "final_url": "https://www.cms.gov/medicare/appeals-grievances/fee-for-service",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-ffs-appeals"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/medicare/coding-billing/electronic-billing": {
+      "files": [
+        "data/seeds/content/journeys.yaml"
+      ],
+      "final_url": "https://www.cms.gov/medicare/coding-billing/electronic-billing",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-electronic-billing"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/medicare/coding-billing/healthcare-common-procedure-system": {
+      "files": [
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://www.cms.gov/medicare/coding-billing/healthcare-common-procedure-system",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-hcpcs"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/medicare/coding-billing/icd-10-codes": {
+      "files": [
+        "data/seeds/content/regulations.yaml",
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://www.cms.gov/medicare/coding-billing/icd-10-codes",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-icd-10"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/medicare/e-health/eprescribing": {
+      "files": [
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://www.cms.gov/medicare/regulations-guidance/electronic-prescribing",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-eprescribing"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/medicare/enrollment-renewal/providers-suppliers": {
+      "files": [
+        "data/seeds/content/journeys.yaml"
+      ],
+      "final_url": "https://www.cms.gov/medicare/enrollment-renewal/providers-suppliers",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-provider-enrollment"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/critical-access-hospitals": {
+      "files": [
+        "data/seeds/content/facility_types.yaml"
+      ],
+      "final_url": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/critical-access-hospitals",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-critical-access-hospitals"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/medicare/health-safety-standards/conditions-coverage-participation": {
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://www.cms.gov/medicare/health-safety-standards/conditions-coverage-participation",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-cop"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/medicare/health-safety-standards/guidance-for-laws-regulations/hospitals": {
+      "files": [
+        "data/seeds/content/facility_types.yaml"
+      ],
+      "final_url": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/hospitals",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-hospital-guidance"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-emergency-preparedness": {
+      "files": [
+        "data/seeds/content/courses.yaml",
+        "data/seeds/content/guidance.yaml",
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-emergency-preparedness",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-emergency-preparedness",
+        "cms-ep-rule-page"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/medicare/payment/prospective-payment-systems": {
+      "files": [
+        "data/seeds/content/courses.yaml"
+      ],
+      "final_url": "https://www.cms.gov/medicare/payment/prospective-payment-systems",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-pps"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/medicare/quality/clinical-laboratory-improvement-amendments": {
+      "files": [
+        "data/seeds/content/facility_types.yaml",
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://www.cms.gov/medicare/quality/clinical-laboratory-improvement-amendments",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-clia"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/medicare/regulations-guidance/administrative-simplification": {
+      "files": [
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://www.cms.gov/priorities/key-initiatives/burden-reduction/administrative-simplification",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-admin-simplification-medicare"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/medicare/regulations-guidance/legislation/emergency-medical-treatment-labor-act": {
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://www.cms.gov/medicare/regulations-guidance/legislation/emergency-medical-treatment-labor-act",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-emtala"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/medicare/regulations-guidance/promoting-interoperability-programs": {
+      "files": [
+        "data/seeds/content/courses.yaml"
+      ],
+      "final_url": "https://www.cms.gov/medicare/regulations-guidance/promoting-interoperability-programs",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-promoting-interoperability"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/nosurprises": {
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://www.cms.gov/nosurprises",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-no-surprises"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/priorities/key-initiatives/burden-reduction/administrative-simplification": {
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://www.cms.gov/priorities/key-initiatives/burden-reduction/administrative-simplification",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-admin-simplification"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/priorities/key-initiatives/burden-reduction/administrative-simplification/hipaa": {
+      "files": [
+        "data/seeds/content/journeys.yaml"
+      ],
+      "final_url": "https://www.cms.gov/priorities/key-initiatives/burden-reduction/administrative-simplification/hipaa",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-admin-simplification-hipaa"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/priorities/key-initiatives/burden-reduction/interoperability": {
+      "files": [
+        "data/seeds/content/technologies.yaml"
+      ],
+      "final_url": "https://www.cms.gov/initiatives/burden-reduction/overview/interoperability",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-interoperability"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/priorities/key-initiatives/burden-reduction/interoperability/policies-and-regulations/cms-interoperability-and-patient-access-final-rule-cms-9115-f": {
+      "files": [
+        "data/seeds/content/journeys.yaml",
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://www.cms.gov/initiatives/burden-reduction/overview/interoperability/policies-regulations/cms-interoperability-patient-access-final-rule-cms-9115-f",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-9115-f",
+        "cms-patient-access-rule-page"
+      ],
+      "status": 200
+    },
+    "https://www.cms.gov/priorities/key-initiatives/burden-reduction/interoperability/policies-and-regulations/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f": {
+      "files": [
+        "data/seeds/content/journeys.yaml",
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://www.cms.gov/initiatives/burden-reduction/overview/interoperability/policies-regulations/cms-interoperability-prior-authorization-final-rule-cms-0057-f",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "cms-0057-f",
+        "cms-prior-auth-rule-page"
+      ],
+      "status": 200
+    },
+    "https://www.deadiversion.usdoj.gov/": {
+      "files": [
+        "data/seeds/content/guidance.yaml"
+      ],
+      "final_url": "https://www.deadiversion.usdoj.gov/",
+      "outcome": "reachable",
+      "publisher": "Drug Enforcement Administration",
+      "slugs": [
+        "dea-diversion"
+      ],
+      "status": 200
+    },
+    "https://www.deadiversion.usdoj.gov/ecomm/e_rx/": {
+      "files": [
+        "data/seeds/content/journeys.yaml"
+      ],
+      "final_url": "https://www.deadiversion.usdoj.gov/ecomm/e_rx/",
+      "outcome": "reachable",
+      "publisher": "Drug Enforcement Administration, Diversion Control Division",
+      "slugs": [
+        "dea-epcs"
+      ],
+      "status": 200
+    },
+    "https://www.dicomstandard.org/": {
+      "files": [
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://www.dicomstandard.org/",
+      "outcome": "reachable",
+      "publisher": "National Electrical Manufacturers Association (NEMA) / DICOM Standards Committee",
+      "slugs": [
+        "dicom-standard"
+      ],
+      "status": 200
+    },
+    "https://www.dol.gov/agencies/owcp": {
+      "files": [
+        "data/seeds/content/payers.yaml"
+      ],
+      "final_url": "https://www.dol.gov/agencies/owcp",
+      "outcome": "reachable",
+      "publisher": "U.S. Department of Labor",
+      "slugs": [
+        "dol-owcp"
+      ],
+      "status": 200
+    },
+    "https://www.ebi.ac.uk/ols4/": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://www.ebi.ac.uk/ols4/",
+      "outcome": "reachable",
+      "publisher": "EMBL-EBI",
+      "slugs": [
+        "ebi-ols"
+      ],
+      "status": 200
+    },
+    "https://www.ecfr.gov/": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://unblock.federalregister.gov",
+      "outcome": "reachable",
+      "publisher": "Office of the Federal Register (NARA)",
+      "slugs": [
+        "ecfr"
+      ],
+      "status": 200
+    },
+    "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-482": {
+      "files": [
+        "data/seeds/content/journeys.yaml"
+      ],
+      "final_url": "https://unblock.federalregister.gov",
+      "outcome": "reachable",
+      "publisher": "Office of the Federal Register (NARA)",
+      "slugs": [
+        "ecfr-42-cfr-482"
+      ],
+      "status": 200
+    },
+    "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D": {
+      "files": [
+        "data/seeds/content/journeys.yaml"
+      ],
+      "final_url": "https://unblock.federalregister.gov",
+      "outcome": "reachable",
+      "publisher": "Office of the Federal Register (NARA)",
+      "slugs": [
+        "ecfr-hipaa-breach"
+      ],
+      "status": 200
+    },
+    "https://www.epa.gov/hazardous-air-pollutants-ethylene-oxide": {
+      "files": [
+        "data/seeds/content/courses.yaml"
+      ],
+      "final_url": "https://www.epa.gov/ethylene-oxide",
+      "outcome": "reachable",
+      "publisher": "U.S. Environmental Protection Agency",
+      "slugs": [
+        "epa-ethylene-oxide"
+      ],
+      "status": 200
+    },
+    "https://www.fda.gov/": {
+      "files": [
+        "data/seeds/content/organizations.yaml"
+      ],
+      "final_url": "https://www.fda.gov/",
+      "outcome": "reachable",
+      "publisher": "U.S. Food and Drug Administration",
+      "slugs": [
+        "fda-home"
+      ],
+      "status": 200
+    },
+    "https://www.fda.gov/drugs/drug-safety-and-availability/drug-shortages": {
+      "files": [
+        "data/seeds/content/courses.yaml",
+        "data/seeds/content/guidance.yaml",
+        "data/seeds/content/incidents.yaml"
+      ],
+      "final_url": "https://www.fda.gov/drugs/drug-safety-and-availability/drug-shortages",
+      "outcome": "reachable",
+      "publisher": "U.S. Food and Drug Administration",
+      "slugs": [
+        "fda-drug-shortages"
+      ],
+      "status": 200
+    },
+    "https://www.fda.gov/drugs/drug-supply-chain-integrity/drug-supply-chain-security-act-dscsa": {
+      "files": [
+        "data/seeds/content/courses.yaml"
+      ],
+      "final_url": "https://www.fda.gov/drugs/drug-supply-chain-integrity/drug-supply-chain-security-act-dscsa",
+      "outcome": "reachable",
+      "publisher": "U.S. Food and Drug Administration",
+      "slugs": [
+        "fda-dscsa"
+      ],
+      "status": 200
+    },
+    "https://www.fda.gov/media/172528/download": {
+      "files": [
+        "data/seeds/content/incidents.yaml"
+      ],
+      "final_url": "https://www.fda.gov/media/172528/download",
+      "outcome": "reachable",
+      "publisher": "U.S. Food and Drug Administration (letter from Fresenius Kabi USA)",
+      "slugs": [
+        "fda-cisplatin-importation-letter"
+      ],
+      "status": 200
+    },
+    "https://www.fda.gov/medical-devices/digital-health-center-excellence": {
+      "files": [
+        "data/seeds/content/technologies.yaml"
+      ],
+      "final_url": "https://www.fda.gov/medical-devices/digital-health-center-excellence",
+      "outcome": "reachable",
+      "publisher": "U.S. Food and Drug Administration",
+      "slugs": [
+        "fda-digital-health-coe"
+      ],
+      "status": 200
+    },
+    "https://www.fda.gov/medical-devices/digital-health-center-excellence/cybersecurity": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://www.fda.gov/medical-devices/medical-device-cybersecurity",
+      "outcome": "reachable",
+      "publisher": "U.S. Food and Drug Administration",
+      "slugs": [
+        "fda-device-cybersecurity"
+      ],
+      "status": 200
+    },
+    "https://www.fda.gov/medical-devices/digital-health-center-excellence/device-software-functions-including-mobile-medical-applications": {
+      "files": [
+        "data/seeds/content/technologies.yaml"
+      ],
+      "final_url": "https://www.fda.gov/medical-devices/digital-health-center-excellence/device-software-functions-including-mobile-medical-applications",
+      "outcome": "reachable",
+      "publisher": "U.S. Food and Drug Administration",
+      "slugs": [
+        "fda-device-software-functions"
+      ],
+      "status": 200
+    },
+    "https://www.fda.gov/medical-devices/general-hospital-devices-and-supplies/sterilization-medical-devices": {
+      "files": [
+        "data/seeds/content/courses.yaml"
+      ],
+      "final_url": "https://www.fda.gov/medical-devices/general-hospital-devices-and-supplies/sterilization-medical-devices",
+      "outcome": "reachable",
+      "publisher": "U.S. Food and Drug Administration",
+      "slugs": [
+        "fda-device-sterilization"
+      ],
+      "status": 200
+    },
+    "https://www.fda.gov/medical-devices/medical-device-safety/medical-device-reporting-mdr-how-report-medical-device-problems": {
+      "files": [
+        "data/seeds/content/technologies.yaml"
+      ],
+      "final_url": "https://www.fda.gov/medical-devices/medical-device-safety/medical-device-reporting-mdr-how-report-medical-device-problems",
+      "outcome": "reachable",
+      "publisher": "U.S. Food and Drug Administration",
+      "slugs": [
+        "fda-mdr"
+      ],
+      "status": 200
+    },
+    "https://www.fda.gov/medical-devices/medical-device-safety/medical-device-supply-chain-and-shortages": {
+      "files": [
+        "data/seeds/content/courses.yaml"
+      ],
+      "final_url": "https://www.fda.gov/medical-devices/medical-device-safety/medical-device-supply-chain-and-shortages",
+      "outcome": "reachable",
+      "publisher": "U.S. Food and Drug Administration",
+      "slugs": [
+        "fda-device-supply-chain"
+      ],
+      "status": 200
+    },
+    "https://www.fda.gov/medical-devices/overview-device-regulation/classify-your-medical-device": {
+      "files": [
+        "data/seeds/content/technologies.yaml"
+      ],
+      "final_url": "https://www.fda.gov/medical-devices/overview-device-regulation/classify-your-medical-device",
+      "outcome": "reachable",
+      "publisher": "U.S. Food and Drug Administration",
+      "slugs": [
+        "fda-classify-device"
+      ],
+      "status": 200
+    },
+    "https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices": {
+      "files": [
+        "data/seeds/content/technologies.yaml"
+      ],
+      "final_url": "https://www.fda.gov/medical-devices/super-intelligence-enabled-medical-devices/list-super-intelligence-enabled-medical-devices",
+      "outcome": "reachable",
+      "publisher": "U.S. Food and Drug Administration",
+      "slugs": [
+        "fda-ai-enabled-devices"
+      ],
+      "status": 200
+    },
+    "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cybersecurity-medical-devices-quality-system-considerations-and-content-premarket-submissions": {
+      "files": [
+        "data/seeds/content/controls.yaml",
+        "data/seeds/content/regulations.yaml",
+        "data/seeds/content/technologies.yaml"
+      ],
+      "final_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cybersecurity-medical-devices-quality-management-system-considerations-and-content-premarket",
+      "outcome": "reachable",
+      "publisher": "U.S. Food and Drug Administration",
+      "slugs": [
+        "fda-premarket-cyber-guidance",
+        "fda-premarket-guidance-doc"
+      ],
+      "status": 200
+    },
+    "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/postmarket-management-cybersecurity-medical-devices": {
+      "files": [
+        "data/seeds/content/controls.yaml",
+        "data/seeds/content/regulations.yaml",
+        "data/seeds/content/threats.yaml"
+      ],
+      "final_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/postmarket-management-cybersecurity-medical-devices",
+      "outcome": "reachable",
+      "publisher": "U.S. Food and Drug Administration",
+      "slugs": [
+        "fda-postmarket-cyber-guidance",
+        "fda-postmarket-guidance-doc"
+      ],
+      "status": 200
+    },
+    "https://www.fda.gov/vaccines-blood-biologics/blood-blood-products": {
+      "files": [
+        "data/seeds/content/courses.yaml",
+        "data/seeds/content/facility_types.yaml"
+      ],
+      "final_url": "https://www.fda.gov/vaccines-blood-biologics/blood-blood-products",
+      "outcome": "reachable",
+      "publisher": "U.S. Food and Drug Administration",
+      "slugs": [
+        "fda-blood-products"
+      ],
+      "status": 200
+    },
+    "https://www.federalregister.gov/": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://unblock.federalregister.gov",
+      "outcome": "reachable",
+      "publisher": "Office of the Federal Register (NARA)",
+      "slugs": [
+        "federal-register"
+      ],
+      "status": 200
+    },
+    "https://www.federalregister.gov/documents/2016/09/16/2016-21404/medicare-and-medicaid-programs-emergency-preparedness-requirements-for-medicare-and-medicaid-participating-providers-and": {
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://unblock.federalregister.gov",
+      "outcome": "reachable",
+      "publisher": "Federal Register / Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "fr-ep-rule-2016"
+      ],
+      "status": 200
+    },
+    "https://www.federalregister.gov/documents/2020/05/01/2020-05050/medicare-and-medicaid-programs-patient-protection-and-affordable-care-act-interoperability-and": {
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://unblock.federalregister.gov",
+      "outcome": "reachable",
+      "publisher": "Federal Register / Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "fr-cms-9115-f"
+      ],
+      "status": 200
+    },
+    "https://www.federalregister.gov/documents/2024/01/09/2023-28857/health-data-technology-and-interoperability-certification-program-updates-algorithm-transparency-and": {
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://unblock.federalregister.gov",
+      "outcome": "reachable",
+      "publisher": "Federal Register / ONC",
+      "slugs": [
+        "fr-hti-1"
+      ],
+      "status": 200
+    },
+    "https://www.federalregister.gov/documents/2024/02/08/2024-00895/medicare-and-medicaid-programs-patient-protection-and-affordable-care-act-advancing-interoperability": {
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://unblock.federalregister.gov",
+      "outcome": "reachable",
+      "publisher": "Federal Register / Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "fr-cms-0057-f"
+      ],
+      "status": 200
+    },
+    "https://www.federalregister.gov/documents/2024/02/16/2024-02544/confidentiality-of-substance-use-disorder-sud-patient-records": {
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://unblock.federalregister.gov",
+      "outcome": "reachable",
+      "publisher": "Federal Register / HHS",
+      "slugs": [
+        "fr-42-cfr-part-2-2024"
+      ],
+      "status": 200
+    },
+    "https://www.federalregister.gov/documents/2024/04/04/2024-06526/cyber-incident-reporting-for-critical-infrastructure-act-circia-reporting-requirements": {
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://unblock.federalregister.gov",
+      "outcome": "reachable",
+      "publisher": "Federal Register / Cybersecurity and Infrastructure Security Agency",
+      "slugs": [
+        "fr-circia-nprm"
+      ],
+      "status": 200
+    },
+    "https://www.federalregister.gov/documents/2024/05/30/2024-10855/health-breach-notification-rule": {
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://unblock.federalregister.gov",
+      "outcome": "reachable",
+      "publisher": "Federal Register / Federal Trade Commission",
+      "slugs": [
+        "fr-ftc-hbnr-2024"
+      ],
+      "status": 200
+    },
+    "https://www.federalregister.gov/documents/2025/01/06/2024-30983/hipaa-security-rule-to-strengthen-the-cybersecurity-of-electronic-protected-health-information": {
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://unblock.federalregister.gov",
+      "outcome": "reachable",
+      "publisher": "Federal Register / HHS Office for Civil Rights",
+      "slugs": [
+        "fr-hipaa-security-nprm-2025"
+      ],
+      "status": 200
+    },
+    "https://www.fema.gov/emergency-managers/nims": {
+      "files": [
+        "data/seeds/content/guidance.yaml"
+      ],
+      "final_url": "https://www.fema.gov/emergency-managers/nims",
+      "outcome": "reachable",
+      "publisher": "Federal Emergency Management Agency",
+      "slugs": [
+        "fema-nims"
+      ],
+      "status": 200
+    },
+    "https://www.health.mil/": {
+      "files": [
+        "data/seeds/content/organizations.yaml"
+      ],
+      "final_url": "https://www.health.mil/",
+      "outcome": "reachable",
+      "publisher": "Defense Health Agency",
+      "slugs": [
+        "health-mil"
+      ],
+      "status": 200
+    },
+    "https://www.healthcare.gov/": {
+      "files": [
+        "data/seeds/content/courses.yaml",
+        "data/seeds/content/payers.yaml"
+      ],
+      "final_url": "https://www.healthcare.gov/",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "healthcare-gov"
+      ],
+      "status": 200
+    },
+    "https://www.healthcare.gov/glossary/federally-qualified-health-center-fqhc/": {
+      "files": [
+        "data/seeds/content/facility_types.yaml"
+      ],
+      "final_url": "https://www.healthcare.gov/glossary/federally-qualified-health-center-fqhc/",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services (HealthCare.gov)",
+      "slugs": [
+        "healthcare-gov-fqhc"
+      ],
+      "status": 200
+    },
+    "https://www.healthit.gov/": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://healthit.gov/",
+      "outcome": "reachable",
+      "publisher": "Assistant Secretary for Technology Policy / Office of the National Coordinator for Health IT",
+      "slugs": [
+        "healthit-gov"
+      ],
+      "status": 200
+    },
+    "https://www.healthit.gov/hti5": {
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://healthit.gov/regulations/hti-rules/hti-5-final-rule/",
+      "outcome": "reachable",
+      "publisher": "Assistant Secretary for Technology Policy / ONC",
+      "slugs": [
+        "healthit-hti-5"
+      ],
+      "status": 200
+    },
+    "https://www.healthit.gov/isp/": {
+      "files": [
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://isp.healthit.gov",
+      "outcome": "reachable",
+      "publisher": "Assistant Secretary for Technology Policy / Office of the National Coordinator for Health IT",
+      "slugs": [
+        "healthit-isp"
+      ],
+      "status": 200
+    },
+    "https://www.healthit.gov/isp/united-states-core-data-interoperability-uscdi": {
+      "files": [
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://isp.healthit.gov/united-states-core-data-interoperability-uscdi",
+      "outcome": "reachable",
+      "publisher": "Assistant Secretary for Technology Policy / Office of the National Coordinator for Health IT",
+      "slugs": [
+        "healthit-uscdi"
+      ],
+      "status": 200
+    },
+    "https://www.healthit.gov/test-method/standardized-api-patient-and-population-services": {
+      "files": [
+        "data/seeds/content/technologies.yaml"
+      ],
+      "final_url": "https://healthit.gov/test-method/standardized-api-for-patient-and-population-services-acb-atl/",
+      "outcome": "reachable",
+      "publisher": "Assistant Secretary for Technology Policy / Office of the National Coordinator for Health IT",
+      "slugs": [
+        "healthit-onc-api-criterion"
+      ],
+      "status": 200
+    },
+    "https://www.healthit.gov/topic/certification-ehrs/certification-program-regulations": {
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://healthit.gov/certification-health-it/certification-program-regulations/",
+      "outcome": "reachable",
+      "publisher": "Assistant Secretary for Technology Policy / ONC",
+      "slugs": [
+        "healthit-certification-regulations"
+      ],
+      "status": 200
+    },
+    "https://www.healthit.gov/topic/information-blocking": {
+      "files": [
+        "data/seeds/content/journeys.yaml",
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://healthit.gov/information-blocking/",
+      "outcome": "reachable",
+      "publisher": "Assistant Secretary for Technology Policy / ONC",
+      "slugs": [
+        "healthit-information-blocking",
+        "onc-information-blocking"
+      ],
+      "status": 200
+    },
+    "https://www.healthit.gov/topic/interoperability/policy/trusted-exchange-framework-and-common-agreement-tefca": {
+      "files": [
+        "data/seeds/content/journeys.yaml",
+        "data/seeds/content/regulations.yaml",
+        "data/seeds/content/technologies.yaml"
+      ],
+      "final_url": "https://healthit.gov/policy/tefca/",
+      "outcome": "reachable",
+      "publisher": "Assistant Secretary for Technology Policy / ONC",
+      "slugs": [
+        "healthit-tefca",
+        "onc-tefca"
+      ],
+      "status": 200
+    },
+    "https://www.healthit.gov/topic/oncs-cures-act-final-rule": {
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://healthit.gov/regulations/cures-act-final-rule/",
+      "outcome": "reachable",
+      "publisher": "Assistant Secretary for Technology Policy / ONC",
+      "slugs": [
+        "healthit-cures-final-rule"
+      ],
+      "status": 200
+    },
+    "https://www.healthit.gov/topic/privacy-security-and-hipaa/security-risk-assessment-tool": {
+      "files": [
+        "data/seeds/content/controls.yaml"
+      ],
+      "final_url": "https://healthit.gov/privacy-security/security-risk-assessment-tool/",
+      "outcome": "reachable",
+      "publisher": "Assistant Secretary for Technology Policy / Office of the National Coordinator for Health IT (with HHS OCR)",
+      "slugs": [
+        "onc-sra-tool"
+      ],
+      "status": 200
+    },
+    "https://www.healthit.gov/topic/safety/safer-guides": {
+      "files": [
+        "data/seeds/content/controls.yaml",
+        "data/seeds/content/guidance.yaml",
+        "data/seeds/content/safety.yaml",
+        "data/seeds/content/technologies.yaml",
+        "data/seeds/content/threats.yaml"
+      ],
+      "final_url": "https://healthit.gov/clinical-quality-and-safety/safer-guides/",
+      "outcome": "reachable",
+      "publisher": "Assistant Secretary for Technology Policy / Office of the National Coordinator for Health IT",
+      "slugs": [
+        "healthit-safer-guides",
+        "onc-safer-guides"
+      ],
+      "status": 200
+    },
+    "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/anthem/index.html": {
+      "files": [
+        "data/seeds/content/incidents.yaml"
+      ],
+      "final_url": "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/anthem/index.html",
+      "outcome": "reachable",
+      "publisher": "HHS Office for Civil Rights",
+      "slugs": [
+        "hhs-ocr-anthem"
+      ],
+      "status": 200
+    },
+    "https://www.hhs.gov/hipaa/for-professionals/index.html": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://www.hhs.gov/hipaa/for-professionals/index.html",
+      "outcome": "reachable",
+      "publisher": "HHS Office for Civil Rights",
+      "slugs": [
+        "hhs-hipaa"
+      ],
+      "status": 200
+    },
+    "https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-frequently-asked-questions/index.html": {
+      "files": [
+        "data/seeds/content/incidents.yaml"
+      ],
+      "final_url": "https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-frequently-asked-questions/index.html",
+      "outcome": "reachable",
+      "publisher": "HHS Office for Civil Rights",
+      "slugs": [
+        "hhs-ocr-change-healthcare-faq"
+      ],
+      "status": 200
+    },
+    "https://www.hl7.org/": {
+      "files": [
+        "data/seeds/content/organizations.yaml"
+      ],
+      "final_url": "https://www.hl7.org/",
+      "outcome": "reachable",
+      "publisher": "Health Level Seven International",
+      "slugs": [
+        "hl7-home"
+      ],
+      "status": 200
+    },
+    "https://www.ic3.gov/": {
+      "files": [
+        "data/seeds/content/threats.yaml"
+      ],
+      "final_url": "https://www.ic3.gov/",
+      "outcome": "reachable",
+      "publisher": "Federal Bureau of Investigation",
+      "slugs": [
+        "fbi-ic3"
+      ],
+      "status": 200
+    },
+    "https://www.ihe.net/": {
+      "files": [
+        "data/seeds/content/organizations.yaml"
+      ],
+      "final_url": "https://www.ihe.net/",
+      "outcome": "reachable",
+      "publisher": "IHE International",
+      "slugs": [
+        "ihe-home"
+      ],
+      "status": 200
+    },
+    "https://www.ihe.net/resources/profiles/": {
+      "files": [
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://www.ihe.net/resources/profiles/",
+      "outcome": "reachable",
+      "publisher": "IHE International",
+      "slugs": [
+        "ihe-profiles-source"
+      ],
+      "status": 200
+    },
+    "https://www.ismp.org/": {
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "final_url": "https://home.ecri.org/pages/ismp",
+      "outcome": "reachable",
+      "publisher": "Institute for Safe Medication Practices",
+      "slugs": [
+        "ismp"
+      ],
+      "status": 200
+    },
+    "https://www.iso.org/standard/72026.html": {
+      "detail": "refused an automated client",
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "outcome": "blocked",
+      "publisher": "ISO / IEC",
+      "slugs": [
+        "iso-iec-80001-1"
+      ],
+      "status": 403,
+      "wayback": {
+        "status": "200",
+        "timestamp": "20261115054058",
+        "url": "http://web.archive.org/web/20261115054058/https://www.iso.org/standard/72026.html"
+      }
+    },
+    "https://www.jointcommission.org/": {
+      "detail": "refused an automated client",
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "outcome": "blocked",
+      "publisher": "The Joint Commission",
+      "slugs": [
+        "joint-commission-site"
+      ],
+      "status": 403,
+      "wayback": {
+        "status": "200",
+        "timestamp": "20250726103554",
+        "url": "http://web.archive.org/web/20250726103554/https://www.jointcommission.org/"
+      }
+    },
+    "https://www.jointcommission.org/en-us/standards/national-patient-safety-goals": {
+      "detail": "refused an automated client",
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "outcome": "blocked",
+      "publisher": "The Joint Commission",
+      "slugs": [
+        "jc-npsg"
+      ],
+      "status": 403,
+      "wayback": {
+        "status": "200",
+        "timestamp": "20260519075345",
+        "url": "http://web.archive.org/web/20260519075345/https://www.jointcommission.org/en-us/standards/national-patient-safety-goals"
+      }
+    },
+    "https://www.medicaid.gov/": {
+      "files": [
+        "data/seeds/content/courses.yaml",
+        "data/seeds/content/payers.yaml",
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://www.medicaid.gov/",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "medicaid-gov"
+      ],
+      "status": 200
+    },
+    "https://www.medicaid.gov/chip": {
+      "files": [
+        "data/seeds/content/payers.yaml"
+      ],
+      "final_url": "https://www.medicaid.gov/chip",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "medicaid-gov-chip"
+      ],
+      "status": 200
+    },
+    "https://www.medicare.gov/": {
+      "files": [
+        "data/seeds/content/courses.yaml"
+      ],
+      "final_url": "https://www.medicare.gov/",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "medicare-gov-home"
+      ],
+      "status": 200
+    },
+    "https://www.medicare.gov/basics/get-started-with-medicare": {
+      "files": [
+        "data/seeds/content/payers.yaml"
+      ],
+      "final_url": "https://www.medicare.gov/basics/get-started-with-medicare",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "medicare-gov"
+      ],
+      "status": 200
+    },
+    "https://www.medicare.gov/drug-coverage-part-d": {
+      "files": [
+        "data/seeds/content/payers.yaml"
+      ],
+      "final_url": "https://www.medicare.gov/health-drug-plans/part-d",
+      "outcome": "reachable",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "slugs": [
+        "medicare-gov-part-d"
+      ],
+      "status": 200
+    },
+    "https://www.missingkids.org/": {
+      "files": [
+        "data/seeds/content/guidance.yaml"
+      ],
+      "final_url": "https://www.missingkids.org/home",
+      "outcome": "reachable",
+      "publisher": "National Center for Missing & Exploited Children",
+      "slugs": [
+        "ncmec"
+      ],
+      "status": 200
+    },
+    "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/": {
+      "files": [
+        "data/seeds/content/incidents.yaml"
+      ],
+      "final_url": "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/",
+      "outcome": "reachable",
+      "publisher": "National Audit Office (UK)",
+      "slugs": [
+        "nao-wannacry"
+      ],
+      "status": 200
+    },
+    "https://www.ncpdp.org/": {
+      "files": [
+        "data/seeds/content/journeys.yaml",
+        "data/seeds/content/organizations.yaml",
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://www.ncpdp.org/",
+      "outcome": "reachable",
+      "publisher": "NCPDP",
+      "slugs": [
+        "ncpdp-home",
+        "ncpdp-org"
+      ],
+      "status": 200
+    },
+    "https://www.nhlbi.nih.gov/health/copd": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.nhlbi.nih.gov/health/copd",
+      "outcome": "reachable",
+      "publisher": "National Heart, Lung, and Blood Institute",
+      "slugs": [
+        "nhlbi-copd"
+      ],
+      "status": 200
+    },
+    "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd",
+      "outcome": "reachable",
+      "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases",
+      "slugs": [
+        "niddk-ckd"
+      ],
+      "status": 200
+    },
+    "https://www.nih.gov/": {
+      "files": [
+        "data/seeds/content/organizations.yaml"
+      ],
+      "final_url": "https://www.nih.gov/",
+      "outcome": "reachable",
+      "publisher": "National Institutes of Health",
+      "slugs": [
+        "nih-home"
+      ],
+      "status": 200
+    },
+    "https://www.nimh.nih.gov/health/topics/depression": {
+      "files": [
+        "data/seeds/content/conditions.yaml"
+      ],
+      "final_url": "https://www.nimh.nih.gov/health/topics/depression",
+      "outcome": "reachable",
+      "publisher": "National Institute of Mental Health",
+      "slugs": [
+        "nimh-depression"
+      ],
+      "status": 200
+    },
+    "https://www.nist.gov/cyberframework": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://www.nist.gov/cyberframework",
+      "outcome": "reachable",
+      "publisher": "National Institute of Standards and Technology",
+      "slugs": [
+        "nist-csf"
+      ],
+      "status": 200
+    },
+    "https://www.nist.gov/itl/ai-risk-management-framework": {
+      "files": [
+        "data/seeds/content/technologies.yaml"
+      ],
+      "final_url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "outcome": "reachable",
+      "publisher": "National Institute of Standards and Technology",
+      "slugs": [
+        "nist-ai-rmf"
+      ],
+      "status": 200
+    },
+    "https://www.nist.gov/news-events/news/2024/02/nist-releases-version-20-landmark-cybersecurity-framework": {
+      "files": [
+        "data/seeds/content/regulations.yaml"
+      ],
+      "final_url": "https://www.nist.gov/news-events/news/2024/02/nist-releases-version-20-landmark-cybersecurity-framework",
+      "outcome": "reachable",
+      "publisher": "National Institute of Standards and Technology",
+      "slugs": [
+        "nist-csf-2-release"
+      ],
+      "status": 200
+    },
+    "https://www.nlm.nih.gov/": {
+      "files": [
+        "data/seeds/content/organizations.yaml"
+      ],
+      "final_url": "https://www.nlm.nih.gov/",
+      "outcome": "reachable",
+      "publisher": "National Institutes of Health",
+      "slugs": [
+        "nlm-home"
+      ],
+      "status": 200
+    },
+    "https://www.nlm.nih.gov/healthit/snomedct/index.html": {
+      "files": [
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://www.nlm.nih.gov/healthit/snomedct/index.html",
+      "outcome": "reachable",
+      "publisher": "National Library of Medicine",
+      "slugs": [
+        "nlm-snomedct"
+      ],
+      "status": 200
+    },
+    "https://www.nlm.nih.gov/research/umls/index.html": {
+      "files": [
+        "data/seeds/content/courses.yaml",
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://www.nlm.nih.gov/research/umls/index.html",
+      "outcome": "reachable",
+      "publisher": "National Library of Medicine",
+      "slugs": [
+        "nlm-umls"
+      ],
+      "status": 200
+    },
+    "https://www.nlm.nih.gov/research/umls/loinc_main.html": {
+      "files": [
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://www.nlm.nih.gov/research/umls/loinc_main.html",
+      "outcome": "reachable",
+      "publisher": "National Library of Medicine",
+      "slugs": [
+        "nlm-loinc"
+      ],
+      "status": 200
+    },
+    "https://www.nlm.nih.gov/research/umls/rxnorm/index.html": {
+      "files": [
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://www.nlm.nih.gov/research/umls/rxnorm/index.html",
+      "outcome": "reachable",
+      "publisher": "National Library of Medicine",
+      "slugs": [
+        "nlm-rxnorm"
+      ],
+      "status": 200
+    },
+    "https://www.ntia.gov/page/software-bill-materials": {
+      "files": [
+        "data/seeds/content/technologies.yaml"
+      ],
+      "final_url": "https://www.ntia.gov/page/software-bill-materials",
+      "outcome": "reachable",
+      "publisher": "National Telecommunications and Information Administration",
+      "slugs": [
+        "ntia-sbom"
+      ],
+      "status": 200
+    },
+    "https://www.osha.gov/healthcare/workplace-violence": {
+      "files": [
+        "data/seeds/content/guidance.yaml"
+      ],
+      "final_url": "https://www.osha.gov/healthcare/workplace-violence",
+      "outcome": "reachable",
+      "publisher": "Occupational Safety and Health Administration",
+      "slugs": [
+        "osha-healthcare-wpv"
+      ],
+      "status": 200
+    },
+    "https://www.osha.gov/sites/default/files/publications/osha3148.pdf": {
+      "files": [
+        "data/seeds/content/guidance.yaml"
+      ],
+      "final_url": "https://www.osha.gov/sites/default/files/publications/OSHA3148.pdf",
+      "outcome": "reachable",
+      "publisher": "Occupational Safety and Health Administration",
+      "slugs": [
+        "osha-3148"
+      ],
+      "status": 200
+    },
+    "https://www.regenstrief.org/": {
+      "files": [
+        "data/seeds/content/organizations.yaml",
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://www.regenstrief.org/",
+      "outcome": "reachable",
+      "publisher": "Regenstrief Institute",
+      "slugs": [
+        "regenstrief",
+        "regenstrief-home"
+      ],
+      "status": 200
+    },
+    "https://www.samhsa.gov/": {
+      "files": [
+        "data/seeds/content/organizations.yaml",
+        "data/seeds/content/programs.yaml"
+      ],
+      "final_url": "https://www.samhsa.gov/",
+      "outcome": "reachable",
+      "publisher": "Substance Abuse and Mental Health Services Administration",
+      "slugs": [
+        "samhsa-home",
+        "samhsa-home-programs"
+      ],
+      "status": 200
+    },
+    "https://www.snomed.org/": {
+      "files": [
+        "data/seeds/content/organizations.yaml",
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://www.snomed.org/",
+      "outcome": "reachable",
+      "publisher": "SNOMED International",
+      "slugs": [
+        "snomed-home",
+        "snomed-international-site"
+      ],
+      "status": 200
+    },
+    "https://www.tricare.mil/": {
+      "files": [
+        "data/seeds/content/payers.yaml"
+      ],
+      "final_url": "https://www.tricare.mil/",
+      "outcome": "reachable",
+      "publisher": "Defense Health Agency",
+      "slugs": [
+        "tricare-mil"
+      ],
+      "status": 200
+    },
+    "https://www.va.gov/health-care/": {
+      "files": [
+        "data/seeds/content/payers.yaml"
+      ],
+      "final_url": "https://www.va.gov/health-care/",
+      "outcome": "reachable",
+      "publisher": "U.S. Department of Veterans Affairs",
+      "slugs": [
+        "va-health-care"
+      ],
+      "status": 200
+    },
+    "https://www.va.gov/health/": {
+      "files": [
+        "data/seeds/content/organizations.yaml"
+      ],
+      "final_url": "https://department.va.gov/vha/",
+      "outcome": "reachable",
+      "publisher": "U.S. Department of Veterans Affairs",
+      "slugs": [
+        "va-health"
+      ],
+      "status": 200
+    },
+    "https://www.who.int/": {
+      "files": [
+        "data/seeds/content/organizations.yaml"
+      ],
+      "final_url": "https://www.who.int/",
+      "outcome": "reachable",
+      "publisher": "World Health Organization",
+      "slugs": [
+        "who-home"
+      ],
+      "status": 200
+    },
+    "https://www.who.int/standards/classifications/classification-of-diseases": {
+      "files": [
+        "data/seeds/sources.yaml"
+      ],
+      "final_url": "https://www.who.int/standards/classifications/classification-of-diseases",
+      "outcome": "reachable",
+      "publisher": "World Health Organization",
+      "slugs": [
+        "who-icd"
+      ],
+      "status": 200
+    },
+    "https://www.who.int/teams/integrated-health-services/infection-prevention-control/hand-hygiene": {
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "final_url": "https://www.who.int/teams/integrated-health-services/infection-prevention-control/hand-hygiene",
+      "outcome": "reachable",
+      "publisher": "World Health Organization",
+      "slugs": [
+        "who-hand-hygiene"
+      ],
+      "status": 200
+    },
+    "https://www.who.int/teams/integrated-health-services/patient-safety/research/safe-surgery/tool-and-resources": {
+      "files": [
+        "data/seeds/content/safety.yaml"
+      ],
+      "final_url": "https://www.who.int/teams/integrated-health-services/patient-safety/research/safe-surgery/tool-and-resources",
+      "outcome": "reachable",
+      "publisher": "World Health Organization",
+      "slugs": [
+        "who-safe-surgery"
+      ],
+      "status": 200
+    },
+    "https://x12.org/": {
+      "files": [
+        "data/seeds/content/journeys.yaml",
+        "data/seeds/content/organizations.yaml",
+        "data/seeds/content/standards.yaml"
+      ],
+      "final_url": "https://x12.org/",
+      "outcome": "reachable",
+      "publisher": "X12 Incorporated",
+      "slugs": [
+        "x12-home",
+        "x12-org"
+      ],
+      "status": 200
+    }
+  }
+}

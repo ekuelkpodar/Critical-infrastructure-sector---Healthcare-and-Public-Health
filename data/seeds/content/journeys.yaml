@@ -1,0 +1,1048 @@
+# Interactive healthcare administrative journeys. Each journey is a sequence of steps used by the
+# /journeys stepper. Process descriptions are educational simplifications of real U.S. administrative
+# workflows; payer contracts, state law and organisational policy add detail not shown here.
+table: admin_journeys
+sources:
+  - {slug: cms-prior-auth-rule-page, name: "CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F)", publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/priorities/key-initiatives/burden-reduction/interoperability/policies-and-regulations/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-patient-access-rule-page, name: "CMS Interoperability and Patient Access Final Rule (CMS-9115-F)", publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/priorities/key-initiatives/burden-reduction/interoperability/policies-and-regulations/cms-interoperability-and-patient-access-final-rule-cms-9115-f", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-pecos, name: "Provider Enrollment, Chain, and Ownership System (PECOS)", publisher: Centers for Medicare & Medicaid Services, url: "https://pecos.cms.hhs.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-nppes, name: National Plan and Provider Enumeration System (NPPES), publisher: Centers for Medicare & Medicaid Services, url: "https://nppes.cms.hhs.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-provider-enrollment, name: "Medicare Enrollment for Providers and Suppliers", publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/medicare/enrollment-renewal/providers-suppliers", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-ffs-appeals, name: "Original Medicare (Fee-for-Service) Appeals", publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/medicare/appeals-grievances/fee-for-service", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-admin-simplification-hipaa, name: "HIPAA Administrative Simplification", publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/priorities/key-initiatives/burden-reduction/administrative-simplification/hipaa", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-electronic-billing, name: "Electronic Billing and EDI Transactions (Medicare)", publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/medicare/coding-billing/electronic-billing", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-ecr, name: Electronic Case Reporting (eCR), publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/ecr/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: aphl-aims, name: APHL Informatics Messaging Services (AIMS) Platform, publisher: Association of Public Health Laboratories, url: "https://www.aphl.org/programs/informatics/Pages/aims_platform.aspx", license: Public web pages, access_method: manual}
+  - {slug: x12-org, name: X12, publisher: X12 Incorporated, url: "https://x12.org/", license: "Public web pages; standards licensed by X12", access_method: manual}
+  - {slug: ncpdp-org, name: National Council for Prescription Drug Programs, publisher: NCPDP, url: "https://www.ncpdp.org/", license: "Public web pages; standards licensed by NCPDP", access_method: manual}
+  - {slug: dea-epcs, name: Electronic Prescriptions for Controlled Substances, publisher: "Drug Enforcement Administration, Diversion Control Division", url: "https://www.deadiversion.usdoj.gov/ecomm/e_rx/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ecfr-hipaa-breach, name: "45 CFR Part 164 Subpart D - Notification in the Case of Breach of Unsecured Protected Health Information", publisher: Office of the Federal Register (NARA), url: "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ecfr-42-cfr-482, name: "42 CFR Part 482 - Conditions of Participation for Hospitals", publisher: Office of the Federal Register (NARA), url: "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-482", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: onc-information-blocking, name: Information Blocking, publisher: Assistant Secretary for Technology Policy / ONC, url: "https://www.healthit.gov/topic/information-blocking", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: onc-tefca, name: "Trusted Exchange Framework and Common Agreement (TEFCA)", publisher: Assistant Secretary for Technology Policy / ONC, url: "https://www.healthit.gov/topic/interoperability/policy/trusted-exchange-framework-and-common-agreement-tefca", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ---------------------------------------------------------------- 1
+  - slug: outpatient-revenue-cycle
+    name: Outpatient visit revenue cycle
+    category: Revenue cycle
+    summary: Follows a single clinic visit from the appointment request to the final patient balance, showing how scheduling, insurance checks, coding, claims and payment posting connect.
+    details:
+      purpose: Show how a routine physician office or hospital outpatient visit becomes a paid claim, and where data, people and systems hand work to each other.
+      actors: [Patient, Scheduler and front-desk staff, Clinician, Medical coder, Billing staff, Clearinghouse, Health plan, Patient financial services]
+      outcome: The visit is documented, coded and paid by the health plan, any patient responsibility is billed clearly, and the encounter record is complete for quality reporting.
+      common_failure_points:
+        - Incorrect or outdated insurance details captured at scheduling
+        - Missing prior authorization or referral for services that require one
+        - Documentation that does not support the codes billed
+        - Claim edits failing because of demographic or provider identifier mismatches
+        - Denials that are never worked or appealed
+      resilience_considerations: A clearinghouse, practice management system or revenue cycle vendor outage can stop claims and cash flow for weeks, as sector-wide events have shown. Organisations should know which vendors carry their transactions, keep an alternate submission route (including payer portals and paper as a last resort), and plan cash reserves and advance-payment options for prolonged disruption.
+    steps:
+      - slug: schedule-and-preregister
+        title: Scheduling and pre-registration
+        actor: Scheduler
+        description: The patient requests an appointment. Staff record demographics, the reason for the visit, the referring clinician if any, and insurance details, and check whether the service needs a referral or prior authorization.
+        systems: [practice-management-systems, patient-portals]
+        standards: [npi]
+        regulations: [hipaa-privacy-rule]
+        risks: [phishing, help-desk-social-engineering]
+        controls: [identity-lifecycle, security-awareness-training]
+        data_exchanged: Patient demographics, insurance member identifiers, appointment details
+        typical_issues: [Duplicate patient records created at registration, Insurance card captured incorrectly]
+      - slug: eligibility-verification
+        title: Eligibility and benefits verification
+        actor: Front-desk staff
+        description: The practice management system sends an X12 270 eligibility inquiry, usually through a clearinghouse, and receives an X12 271 response showing whether coverage is active and the patient's copayment, coinsurance and deductible status.
+        systems: [practice-management-systems, healthcare-clearinghouses]
+        standards: [x12-transactions]
+        regulations: [hipaa-transactions-code-sets]
+        risks: [third-party-compromise]
+        controls: [vendor-risk-management, business-associate-agreements]
+        data_exchanged: "X12 270 inquiry and 271 response: coverage status, plan, cost-sharing"
+        typical_issues: [Payer returns incomplete benefit detail, Coverage terminated but card still presented]
+      - slug: estimate-and-financial-counselling
+        title: Cost estimate and financial counselling
+        actor: Patient financial services
+        description: Staff estimate what the patient will owe. For uninsured or self-pay patients, the No Surprises Act requires a good-faith estimate when a service is scheduled (within one business day if scheduled at least three business days ahead, or within three business days if scheduled at least ten business days ahead).
+        systems: [revenue-cycle-systems, patient-portals]
+        standards: [cpt, hcpcs]
+        regulations: [no-surprises-act]
+        risks: [data-exfiltration]
+        controls: [encryption, access-reviews]
+        data_exchanged: Expected services and codes, expected charges, patient responsibility estimate
+        typical_issues: [Estimates that miss co-provider charges, Patients unaware of out-of-network status]
+      - slug: check-in-and-visit
+        title: Check-in and clinical visit
+        actor: Clinician
+        description: The patient checks in, identity and insurance are confirmed, copayment is collected, and the clinician documents the history, examination, assessment and plan in the electronic health record.
+        systems: [ehr-systems, practice-management-systems, clinical-decision-support]
+        standards: [snomed-ct, loinc, rxnorm]
+        regulations: [hipaa-privacy-rule, hipaa-security-rule]
+        risks: [ehr-outage, credential-compromise]
+        controls: [multifactor-authentication, downtime-procedures]
+        data_exchanged: Clinical documentation, orders, medication list, problem list
+        typical_issues: [Incomplete documentation, EHR downtime forcing paper charting]
+      - slug: charge-capture-and-coding
+        title: Charge capture and coding
+        actor: Medical coder
+        description: Services are captured as charges and translated into procedure codes (CPT and HCPCS) and diagnosis codes (ICD-10-CM) that the documentation supports.
+        systems: [ehr-systems, revenue-cycle-systems, ai-clinical-documentation]
+        standards: [cpt, hcpcs, icd-10-cm]
+        regulations: [hipaa-transactions-code-sets]
+        risks: [insider-misuse]
+        controls: [access-reviews, logging-monitoring]
+        data_exchanged: Procedure codes, diagnosis codes, modifiers, units, rendering and billing provider NPIs
+        typical_issues: [Missed charges, Coding not supported by documentation, Outdated code sets]
+      - slug: claim-submission
+        title: Claim scrubbing and submission
+        actor: Billing staff
+        description: The claim is checked against payer and coding edits, then sent as an X12 837P professional claim (or 837I for institutional outpatient services) to the payer, usually through a clearinghouse. The sender receives a 999 acknowledgment and a 277CA claim acknowledgment.
+        systems: [revenue-cycle-systems, healthcare-clearinghouses]
+        standards: [x12-transactions, npi]
+        regulations: [hipaa-transactions-code-sets]
+        risks: [third-party-compromise, ransomware]
+        controls: [vendor-risk-management, contingency-planning]
+        data_exchanged: "X12 837P/837I claim; 999 and 277CA acknowledgments"
+        typical_issues: [Front-end rejections for invalid identifiers, Clearinghouse outage halting submissions]
+      - slug: claim-status-and-follow-up
+        title: Claim status and follow-up
+        actor: Billing staff
+        description: Staff track unpaid claims with X12 276 claim status inquiries and 277 responses, and correct or resubmit claims that are pending or rejected.
+        systems: [revenue-cycle-systems, healthcare-clearinghouses]
+        standards: [x12-transactions]
+        regulations: [hipaa-transactions-code-sets]
+        risks: [third-party-compromise]
+        controls: [information-sharing]
+        data_exchanged: "X12 276 status inquiry and 277 status response"
+        typical_issues: [Claims lost between systems, Timely filing limits missed]
+      - slug: remittance-and-posting
+        title: Remittance and payment posting
+        actor: Patient financial services
+        description: The payer sends an X12 835 electronic remittance advice explaining what was paid, adjusted or denied using claim adjustment reason codes, and funds arrive by electronic funds transfer. Payments are posted to the patient account.
+        systems: [revenue-cycle-systems]
+        standards: [x12-transactions]
+        regulations: [hipaa-transactions-code-sets]
+        risks: [business-email-compromise]
+        controls: [help-desk-verification, email-security]
+        data_exchanged: "X12 835 remittance advice; EFT payment trace"
+        typical_issues: [Remittance and payment cannot be matched, Fraudulent requests to change bank account details]
+      - slug: patient-billing
+        title: Patient statement and resolution
+        actor: Patient financial services
+        description: Remaining patient responsibility is billed. Denied claims are worked or appealed, and accounts are resolved through payment, payment plans or financial assistance policies.
+        systems: [revenue-cycle-systems, patient-portals]
+        standards: []
+        regulations: [no-surprises-act, hipaa-privacy-rule]
+        risks: [phishing]
+        controls: [email-security, security-awareness-training]
+        data_exchanged: Patient statement, payment card or bank data handled by payment processors
+        typical_issues: [Confusing statements, Patients targeted by fake billing messages]
+    sources: [cms-electronic-billing, cms-admin-simplification-hipaa, x12-org, cms-home, applied-insight-editorial]
+    related: ["journey:claims-adjudication-appeals", "journey:prior-authorization", "segment:outpatient-ambulatory", "facility:physician-office", "REGULATED_BY regulation:hipaa-transactions-code-sets", "REGULATED_BY regulation:no-surprises-act", "technology:revenue-cycle-systems", "technology:healthcare-clearinghouses", "standard:x12-transactions", "guidance:revenue-cycle-continuity", "incident:change-healthcare-2024"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- 2
+  - slug: hospital-admission-discharge
+    name: Hospital admission to discharge
+    category: Clinical operations
+    summary: Follows an inpatient stay from arrival in the emergency department through admission, treatment, discharge planning and the institutional claim.
+    details:
+      purpose: Show the administrative and clinical handoffs in a hospital stay and the federal requirements that shape them.
+      actors: [Patient and family, Emergency department staff, Patient access and registration, Utilization review nurse, Attending physician, Case manager and social worker, Health information management, Post-acute provider, Health plan]
+      outcome: The patient receives appropriate care, is discharged safely with a plan that follows them to the next setting, and the stay is documented, coded and billed accurately.
+      common_failure_points:
+        - Wrong patient status (inpatient versus outpatient observation) assigned
+        - Incomplete discharge planning or medication reconciliation
+        - Notifications to the patient's other care team members not sent
+        - Documentation gaps that delay final coding and billing
+      resilience_considerations: Admission, bed management and discharge rely on the EHR, ADT feeds and many interfaces. Hospitals need tested downtime procedures (paper registration, downtime forms, read-only record copies), a plan for diverting or holding patients if systems fail, and a structured recovery that back-loads records entered on paper.
+    steps:
+      - slug: arrival-and-screening
+        title: Arrival and medical screening
+        actor: Emergency department staff
+        description: Under EMTALA, a hospital with an emergency department must provide a medical screening examination and stabilising treatment to anyone who requests it, regardless of ability to pay. Insurance questions must not delay screening or stabilisation.
+        systems: [ehr-systems, patient-monitoring]
+        standards: [hl7-v2]
+        regulations: [emtala, cms-conditions-of-participation]
+        risks: [ehr-outage, ransomware]
+        controls: [downtime-procedures, incident-response-plans]
+        data_exchanged: Triage assessment, vital signs, initial orders
+        typical_issues: [Registration steps placed before screening, Downtime slows triage documentation]
+      - slug: registration-and-eligibility
+        title: Registration and eligibility
+        actor: Patient access and registration
+        description: Staff confirm identity, collect demographics and insurance, run an X12 270/271 eligibility check and, for Medicare patients, complete Medicare Secondary Payer questions to determine which payer is primary.
+        systems: [ehr-systems, revenue-cycle-systems, healthcare-clearinghouses]
+        standards: [x12-transactions]
+        regulations: [hipaa-transactions-code-sets, hipaa-privacy-rule]
+        risks: [credential-compromise]
+        controls: [identity-lifecycle, multifactor-authentication]
+        data_exchanged: "Demographics, insurance information, X12 270/271"
+        typical_issues: [Patient identity mismatches, Primary payer determined incorrectly]
+      - slug: admission-decision-and-status
+        title: Admission decision and patient status
+        actor: Attending physician
+        description: The physician orders inpatient admission or outpatient observation. Utilization review checks the order against medical necessity criteria and, for Medicare, the two-midnight benchmark. Observation patients receive the Medicare Outpatient Observation Notice.
+        systems: [ehr-systems, clinical-decision-support]
+        standards: [icd-10-cm]
+        regulations: [ssa-title-xviii-medicare, cms-conditions-of-participation]
+        risks: [ehr-outage]
+        controls: [downtime-procedures]
+        data_exchanged: Admission order, status determination, payer notification
+        typical_issues: [Status changes late in the stay, Missing payer notification of admission]
+      - slug: adt-and-bed-management
+        title: ADT events and bed management
+        actor: Patient access and registration
+        description: Admission, transfer and discharge events are recorded in the ADT system and broadcast as HL7 version 2 ADT messages to laboratory, pharmacy, imaging, dietary and other departmental systems.
+        systems: [ehr-systems, laboratory-information-systems, pharmacy-information-systems, real-time-location-systems]
+        standards: [hl7-v2]
+        regulations: [hipaa-security-rule]
+        risks: [legacy-systems, ehr-outage]
+        controls: [network-segmentation, logging-monitoring]
+        data_exchanged: HL7 v2 ADT messages
+        typical_issues: [Interface queues backing up, Departmental systems out of sync with patient location]
+      - slug: inpatient-care-and-documentation
+        title: Inpatient care and documentation
+        actor: Clinical care team
+        description: Clinicians order and document care, medications are dispensed and administered with barcode checks, and devices stream data to the record.
+        systems: [ehr-systems, pharmacy-information-systems, medication-dispensing-cabinets, infusion-pumps, patient-monitoring]
+        standards: [rxnorm, loinc, snomed-ct, ieee-11073]
+        regulations: [cms-conditions-of-participation, hipaa-security-rule]
+        risks: [medical-device-vulnerabilities, ehr-outage]
+        controls: [medical-device-inventory, clinical-engineering-it-collaboration]
+        data_exchanged: Orders, medication administration records, device data, clinical notes
+        typical_issues: [Alarm fatigue, Device integration failures]
+      - slug: discharge-planning
+        title: Discharge planning
+        actor: Case manager
+        description: The hospital's discharge planning process, required by the Conditions of Participation, identifies post-discharge needs, offers patients choices of post-acute providers, and reconciles medications. Medicare inpatients receive the Important Message from Medicare about their discharge appeal rights.
+        systems: [ehr-systems, health-information-exchange]
+        standards: [hl7-cda, hl7-fhir, uscdi]
+        regulations: [cms-conditions-of-participation, ssa-title-xviii-medicare]
+        risks: [data-exfiltration]
+        controls: [encryption, access-reviews]
+        data_exchanged: Discharge summary, medication list, referrals to post-acute care
+        typical_issues: [Post-acute placement delays, Incomplete medication reconciliation]
+      - slug: event-notifications
+        title: Admission, discharge and transfer notifications
+        actor: Health information exchange
+        description: Hospitals that use electronic records must send electronic patient event notifications at admission, discharge and transfer to the patient's established primary care practitioner, other identified providers and post-acute providers, a Condition of Participation added by the CMS Interoperability and Patient Access rule.
+        systems: [health-information-exchange, ehr-systems]
+        standards: [hl7-v2, direct-secure-messaging]
+        regulations: [cms-interoperability-patient-access-rule, cms-conditions-of-participation]
+        risks: [third-party-compromise]
+        controls: [business-associate-agreements, vendor-risk-management]
+        data_exchanged: ADT event notifications with basic patient and encounter information
+        typical_issues: [Recipient not identified, Notifications sent to outdated addresses]
+      - slug: coding-and-institutional-claim
+        title: Final coding and institutional claim
+        actor: Health information management
+        description: Coders assign ICD-10-CM diagnosis and ICD-10-PCS procedure codes, which group the stay (for Medicare, into an MS-DRG), and billing submits an X12 837I institutional claim.
+        systems: [revenue-cycle-systems, healthcare-clearinghouses]
+        standards: [icd-10-cm, icd-10-pcs, x12-transactions]
+        regulations: [hipaa-transactions-code-sets, ssa-title-xviii-medicare]
+        risks: [third-party-compromise]
+        controls: [contingency-planning]
+        data_exchanged: "X12 837I claim with diagnosis, procedure and revenue codes"
+        typical_issues: [Discharge not final-billed because documentation is incomplete, Clinical documentation queries unresolved]
+    sources: [ecfr-42-cfr-482, cms-patient-access-rule-page, cms-home, applied-insight-editorial]
+    related: ["facility:general-acute-care-hospital", "facility:critical-access-hospital", "segment:hospitals-health-systems", "REGULATED_BY regulation:emtala", "REGULATED_BY regulation:cms-conditions-of-participation", "REGULATED_BY regulation:cms-interoperability-patient-access-rule", "technology:ehr-systems", "standard:hl7-v2", "guidance:ehr-downtime-planning", "safety:medication-safety", "journey:referral-information-exchange"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- 3
+  - slug: prior-authorization
+    name: Prior authorization
+    category: Revenue cycle
+    summary: Follows a request for a health plan's approval before a service, from checking whether approval is needed to the payer's decision, including the newer FHIR-based Prior Authorization API.
+    details:
+      purpose: Explain how prior authorization works today, why it is a source of delay and administrative burden, and how federal rules are moving it toward electronic, API-based exchange.
+      actors: [Ordering clinician, Prior authorization staff, Rendering provider, Health plan utilization management, Patient]
+      outcome: The payer issues a timely, documented decision; approved services proceed and denials include a specific reason that can be addressed or appealed.
+      common_failure_points:
+        - Not knowing whether a service requires authorization
+        - Missing clinical documentation in the request
+        - Approval obtained for the wrong code, site or date range
+        - Fax and portal workflows that lose requests
+      resilience_considerations: Many requests still travel through payer portals, fax and clearinghouses. When these are unavailable, care can be delayed. Payers and providers should agree on contingency submission channels and emergency waivers, and providers should track pending authorizations outside a single system.
+    steps:
+      - slug: determine-requirement
+        title: Determine whether authorization is required
+        actor: Ordering clinician
+        description: When an order is placed, the EHR or staff check payer rules. Under CMS-0057-F, impacted payers are building FHIR-based coverage requirements discovery so that EHRs can ask, in the workflow, whether authorization and documentation are required (HL7 Da Vinci Coverage Requirements Discovery is the recommended implementation guide).
+        systems: [ehr-systems, fhir-apis, clinical-decision-support]
+        standards: [hl7-fhir, cds-hooks, cpt]
+        regulations: [cms-interoperability-prior-authorization-rule]
+        risks: [third-party-compromise]
+        controls: [vendor-risk-management]
+        data_exchanged: Order details, payer and plan identifiers, coverage rules
+        typical_issues: [Payer rules change frequently, Rules differ by plan product]
+      - slug: gather-documentation
+        title: Gather documentation
+        actor: Prior authorization staff
+        description: Staff or the EHR assemble the clinical information the payer requires. FHIR-based documentation templates (Da Vinci Documentation Templates and Rules) can pre-populate questionnaires from the record.
+        systems: [ehr-systems, fhir-apis]
+        standards: [hl7-fhir, smart-on-fhir, uscdi]
+        regulations: [hipaa-privacy-rule]
+        risks: [data-exfiltration]
+        controls: [encryption, access-reviews]
+        data_exchanged: Clinical notes, test results, prior treatments
+        typical_issues: [Requests returned for missing information, Over-sharing of unrelated records]
+      - slug: submit-request
+        title: Submit the request
+        actor: Prior authorization staff
+        description: The request is submitted as an X12 278 request (the HIPAA standard), through a payer portal, by fax or, increasingly, through the payer's FHIR Prior Authorization API (Da Vinci Prior Authorization Support). CMS has announced enforcement discretion so that payers implementing the FHIR API may use it without also sending an X12 278.
+        systems: [practice-management-systems, healthcare-clearinghouses, fhir-apis]
+        standards: [x12-transactions, hl7-fhir]
+        regulations: [cms-interoperability-prior-authorization-rule, hipaa-transactions-code-sets]
+        risks: [phishing, third-party-compromise]
+        controls: [multifactor-authentication, vendor-risk-management]
+        data_exchanged: "X12 278 request or FHIR Claim (preauthorization) bundle"
+        typical_issues: [Portal credentials shared among staff, Duplicate submissions across channels]
+      - slug: payer-review
+        title: Payer review
+        actor: Health plan utilization management
+        description: The payer reviews the request against coverage policy and medical necessity criteria. Under CMS-0057-F, impacted payers (Medicare Advantage, Medicaid and CHIP fee-for-service and managed care, and qualified health plans on the federal exchanges) must decide expedited requests within 72 hours and standard requests within seven calendar days, starting in 2026.
+        systems: [cloud-hosting, predictive-analytics]
+        standards: [icd-10-cm, cpt]
+        regulations: [cms-interoperability-prior-authorization-rule]
+        risks: [cloud-misconfiguration]
+        controls: [cloud-security-posture]
+        data_exchanged: Request, clinical documentation, review notes
+        typical_issues: [Peer-to-peer review scheduling delays, Opaque use of automated decision tools]
+      - slug: decision-and-response
+        title: Decision and response
+        actor: Health plan utilization management
+        description: The payer returns approval, partial approval, pend or denial (X12 278 response or FHIR ClaimResponse). Impacted payers must give a specific reason for denials and publicly report prior authorization metrics.
+        systems: [fhir-apis, practice-management-systems]
+        standards: [x12-transactions, hl7-fhir]
+        regulations: [cms-interoperability-prior-authorization-rule]
+        risks: [third-party-compromise]
+        controls: [logging-monitoring]
+        data_exchanged: "Authorization number, approved services and dates, or denial reason"
+        typical_issues: [Authorization number not linked to the claim, Decision not communicated to the patient]
+      - slug: schedule-and-deliver
+        title: Schedule and deliver the service
+        actor: Rendering provider
+        description: The service is scheduled within the approved dates and site. The authorization number is attached to the claim so that it is not denied for lack of authorization.
+        systems: [practice-management-systems, ehr-systems]
+        standards: [x12-transactions]
+        regulations: [hipaa-transactions-code-sets]
+        risks: [ehr-outage]
+        controls: [downtime-procedures]
+        data_exchanged: Authorization reference on the claim
+        typical_issues: [Service changes during the procedure requiring a new authorization]
+      - slug: appeal-if-denied
+        title: Reconsideration and appeal
+        actor: Ordering clinician
+        description: Denials can be discussed in a peer-to-peer review and appealed through the plan's process; Medicare Advantage, Medicaid managed care and marketplace plans each have defined appeal and external review rights.
+        systems: [ehr-systems]
+        standards: [hl7-fhir]
+        regulations: [affordable-care-act, ssa-title-xviii-medicare]
+        risks: []
+        controls: []
+        data_exchanged: Appeal letter and supporting documentation
+        typical_issues: [Appeal deadlines missed, Care delayed while appeal is pending]
+    sources: [cms-prior-auth-rule-page, x12-org, hl7-fhir-spec, applied-insight-editorial]
+    related: ["REGULATED_BY regulation:cms-interoperability-prior-authorization-rule", "REGULATED_BY regulation:hipaa-transactions-code-sets", "standard:x12-transactions", "standard:hl7-fhir", "standard:cds-hooks", "technology:fhir-apis", "payer:medicare-advantage", "payer:medicaid", "payer:aca-marketplace", "journey:outpatient-revenue-cycle", "journey:claims-adjudication-appeals"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- 4
+  - slug: claims-adjudication-appeals
+    name: Claims adjudication and appeals
+    category: Revenue cycle
+    summary: Follows a claim from the payer's front-end edits through adjudication, payment, denial and the five levels of Original Medicare appeal.
+    details:
+      purpose: Explain what happens to a claim inside the payer, how denials are communicated, and how providers and patients can appeal.
+      actors: [Provider billing office, Clearinghouse, Payer claims system, Medicare Administrative Contractor, Qualified Independent Contractor, Office of Medicare Hearings and Appeals, Patient]
+      outcome: Claims are paid correctly and promptly; incorrect denials are overturned through a predictable, documented appeal process.
+      common_failure_points:
+        - Front-end rejections never corrected because they are not visible as denials
+        - Denial codes that are not mapped to actionable work queues
+        - Appeal filing windows missed
+        - Payment and remittance data that cannot be reconciled
+      resilience_considerations: Claim adjudication depends on payer platforms, clearinghouses and banking networks. A prolonged outage at a dominant intermediary can stop payments sector-wide. Providers should model cash flow under delayed payment; payers and government can use advance or accelerated payment programmes as a bridge.
+    steps:
+      - slug: front-end-edits
+        title: Front-end acceptance
+        actor: Payer claims system
+        description: The claim is checked for structure and required data. The submitter receives an X12 999 implementation acknowledgment and an X12 277CA claim acknowledgment showing whether the claim was accepted into adjudication.
+        systems: [healthcare-clearinghouses, revenue-cycle-systems]
+        standards: [x12-transactions, npi]
+        regulations: [hipaa-transactions-code-sets]
+        risks: [third-party-compromise]
+        controls: [vendor-risk-management]
+        data_exchanged: "X12 837, 999, 277CA"
+        typical_issues: [Rejected claims treated as never sent, Invalid NPI or taxonomy combinations]
+      - slug: adjudication
+        title: Adjudication
+        actor: Payer claims system
+        description: The payer checks eligibility, benefits, authorization, coding edits (for Medicare, including National Correct Coding Initiative edits), medical policy and pricing, and decides what to pay.
+        systems: [cloud-hosting, predictive-analytics]
+        standards: [cpt, hcpcs, icd-10-cm, icd-10-pcs]
+        regulations: [ssa-title-xviii-medicare, ssa-title-xix-medicaid]
+        risks: [ransomware, cloud-misconfiguration]
+        controls: [offline-backups, cloud-security-posture]
+        data_exchanged: Claim data, member benefits, fee schedules
+        typical_issues: [Pends for medical records review, Coordination of benefits errors]
+      - slug: payment-and-remittance
+        title: Payment and remittance
+        actor: Payer claims system
+        description: The payer issues payment by electronic funds transfer and an X12 835 remittance advice that uses claim adjustment reason codes and remittance advice remark codes to explain each adjustment.
+        systems: [revenue-cycle-systems]
+        standards: [x12-transactions]
+        regulations: [hipaa-transactions-code-sets]
+        risks: [business-email-compromise]
+        controls: [help-desk-verification]
+        data_exchanged: "X12 835 and EFT"
+        typical_issues: [Payment diverted by fraudulent bank change requests, Bundled payments hard to allocate]
+      - slug: claim-status
+        title: Claim status inquiries
+        actor: Provider billing office
+        description: For claims not yet paid, the provider sends X12 276 inquiries and receives 277 responses showing where the claim stands.
+        systems: [revenue-cycle-systems, healthcare-clearinghouses]
+        standards: [x12-transactions]
+        regulations: [hipaa-transactions-code-sets]
+        risks: [third-party-compromise]
+        controls: [information-sharing]
+        data_exchanged: "X12 276/277"
+        typical_issues: [Generic status codes that do not explain delays]
+      - slug: denial-management
+        title: Denial analysis and correction
+        actor: Provider billing office
+        description: Denials are categorised (eligibility, authorization, coding, medical necessity, timely filing), corrected and resubmitted where appropriate, or prepared for appeal. Root causes are fed back to registration and documentation teams.
+        systems: [revenue-cycle-systems, predictive-analytics]
+        standards: [x12-transactions]
+        regulations: [hipaa-privacy-rule]
+        risks: [insider-misuse]
+        controls: [access-reviews]
+        data_exchanged: Denial codes, corrected claims, supporting records
+        typical_issues: [Same denial repeating because root cause is not fixed]
+      - slug: medicare-redetermination-reconsideration
+        title: Medicare redetermination and reconsideration
+        actor: Medicare Administrative Contractor
+        description: In Original Medicare, the first appeal level is a redetermination by the Medicare Administrative Contractor (requested within 120 days of the initial determination). The second level is a reconsideration by a Qualified Independent Contractor (requested within 180 days of the redetermination).
+        systems: [revenue-cycle-systems]
+        standards: []
+        regulations: [ssa-title-xviii-medicare]
+        risks: [phishing]
+        controls: [email-security]
+        data_exchanged: Appeal request, medical records, decision letters
+        typical_issues: [Incomplete records submitted, Deadlines tracked manually]
+      - slug: higher-level-appeals
+        title: Hearing, Council review and judicial review
+        actor: Office of Medicare Hearings and Appeals
+        description: Further levels are a hearing before an Administrative Law Judge or attorney adjudicator at the Office of Medicare Hearings and Appeals, review by the Medicare Appeals Council, and judicial review in federal district court. The third and fifth levels require a minimum amount in controversy that is adjusted annually.
+        systems: []
+        standards: []
+        regulations: [ssa-title-xviii-medicare]
+        risks: []
+        controls: []
+        data_exchanged: Case file and decisions
+        typical_issues: [Long waits at the hearing level]
+      - slug: commercial-appeals
+        title: Health plan internal appeal and external review
+        actor: Patient
+        description: For most private health plans, the Affordable Care Act gives consumers a right to an internal appeal and to an independent external review. Medicare Advantage and Medicaid have their own appeal processes.
+        systems: [patient-portals]
+        standards: []
+        regulations: [affordable-care-act]
+        risks: [phishing]
+        controls: [security-awareness-training]
+        data_exchanged: Appeal request, explanation of benefits, records
+        typical_issues: [Patients unaware of appeal rights]
+    sources: [cms-ffs-appeals, cms-electronic-billing, x12-org, applied-insight-editorial]
+    related: ["journey:outpatient-revenue-cycle", "journey:prior-authorization", "payer:medicare", "payer:medicare-advantage", "payer:employer-sponsored-insurance", "org:cms", "REGULATED_BY regulation:ssa-title-xviii-medicare", "REGULATED_BY regulation:affordable-care-act", "standard:x12-transactions", "technology:healthcare-clearinghouses", "incident:change-healthcare-2024"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- 5
+  - slug: medicare-enrollment
+    name: Medicare provider enrollment
+    category: Provider operations
+    summary: Follows a clinician or organisation from obtaining a National Provider Identifier to enrolling in Medicare through PECOS, the CMS-855 applications, screening and revalidation.
+    details:
+      purpose: Explain the steps a provider must complete before Medicare will pay its claims and the program-integrity checks built into enrollment.
+      actors: [Individual clinician or provider organisation, Credentialing and enrollment staff, NPPES, Medicare Administrative Contractor, CMS]
+      outcome: The provider has an active Medicare enrollment record with correct practice locations, reassignments and identifiers, and claims can be paid.
+      common_failure_points:
+        - Inconsistent information between NPPES, PECOS and state licensing records
+        - Missing reassignment of benefits to a group
+        - Revalidation deadlines missed, leading to deactivation
+        - Changes of ownership or address not reported on time
+      resilience_considerations: Enrollment portals use individual identity-proofed accounts. Shared logins create both security and continuity risk. Keep surrogate access arrangements documented, track revalidation dates outside the portal, and protect enrollment accounts with multifactor authentication because they can be targeted to redirect payments.
+    steps:
+      - slug: obtain-npi
+        title: Obtain a National Provider Identifier
+        actor: Individual clinician or provider organisation
+        description: The provider applies through NPPES for a 10-digit NPI. Individuals receive a Type 1 NPI and organisations a Type 2 NPI. Information in NPPES must be kept current.
+        systems: [identity-access-management]
+        standards: [npi]
+        regulations: [hipaa-transactions-code-sets]
+        risks: [credential-compromise]
+        controls: [multifactor-authentication]
+        data_exchanged: Provider name, taxonomy, practice address, identifiers
+        typical_issues: [Outdated taxonomy or address in NPPES]
+      - slug: create-identity-and-access
+        title: Set up identity and access for PECOS
+        actor: Credentialing and enrollment staff
+        description: The provider and any staff or surrogates create identity-proofed accounts in the CMS Identity and Access Management system and establish connections so that authorised staff can act on the provider's behalf.
+        systems: [identity-access-management]
+        standards: []
+        regulations: [ssa-title-xviii-medicare]
+        risks: [credential-compromise, help-desk-social-engineering]
+        controls: [identity-lifecycle, privileged-access-management]
+        data_exchanged: Identity proofing data, account connections
+        typical_issues: [Departed staff still connected as surrogates]
+      - slug: complete-application
+        title: Complete the enrollment application
+        actor: Credentialing and enrollment staff
+        description: The application is filed online in PECOS or on the paper CMS-855 forms. Common forms include the CMS-855I for physicians and non-physician practitioners, the CMS-855B for clinics, group practices and certain suppliers, the CMS-855A for institutional providers such as hospitals, and the CMS-855S for durable medical equipment suppliers. Reassignment of benefits from an individual to a group is also recorded.
+        systems: [practice-management-systems]
+        standards: [npi]
+        regulations: [ssa-title-xviii-medicare]
+        risks: [phishing]
+        controls: [security-awareness-training]
+        data_exchanged: Licences, practice locations, ownership and managing control, banking information for EFT
+        typical_issues: [Ownership disclosures incomplete, EFT details not matching the legal business name]
+      - slug: contractor-review-and-screening
+        title: Contractor review and screening
+        actor: Medicare Administrative Contractor
+        description: The Medicare Administrative Contractor verifies the information and screens the applicant according to its risk category (limited, moderate or high). Moderate- and high-risk categories add site visits, and high-risk categories add fingerprint-based background checks. Institutional providers pay an application fee.
+        systems: [cloud-hosting]
+        standards: []
+        regulations: [ssa-title-xviii-medicare]
+        risks: [insider-misuse]
+        controls: [logging-monitoring]
+        data_exchanged: Verification results, development requests
+        typical_issues: [Development letters not answered in time]
+      - slug: approval-and-effective-date
+        title: Approval and effective date
+        actor: Medicare Administrative Contractor
+        description: Approved providers receive an enrollment record and billing privileges with an effective date set by Medicare rules. Claims submitted before enrollment is complete are at risk of denial.
+        systems: [revenue-cycle-systems]
+        standards: [npi]
+        regulations: [ssa-title-xviii-medicare]
+        risks: []
+        controls: []
+        data_exchanged: Approval letter, enrollment identifiers
+        typical_issues: [Services provided before the effective date cannot be billed]
+      - slug: maintain-and-report-changes
+        title: Maintain and report changes
+        actor: Credentialing and enrollment staff
+        description: Changes such as new practice locations, ownership changes, adverse legal actions or banking changes must be reported within the timeframes Medicare sets.
+        systems: [identity-access-management]
+        standards: [npi]
+        regulations: [ssa-title-xviii-medicare]
+        risks: [business-email-compromise, credential-compromise]
+        controls: [multifactor-authentication, help-desk-verification]
+        data_exchanged: Change of information applications
+        typical_issues: [Fraudulent banking changes submitted with stolen credentials]
+      - slug: revalidation
+        title: Revalidation
+        actor: Credentialing and enrollment staff
+        description: Providers must revalidate their enrollment on a cycle, generally every five years (every three years for durable medical equipment suppliers), or when CMS requests it. Missing a revalidation deadline can lead to deactivation of billing privileges.
+        systems: [practice-management-systems]
+        standards: []
+        regulations: [ssa-title-xviii-medicare]
+        risks: []
+        controls: [contingency-planning]
+        data_exchanged: Revalidation application
+        typical_issues: [Revalidation notices sent to outdated addresses]
+    sources: [cms-pecos, cms-nppes, cms-provider-enrollment, applied-insight-editorial]
+    related: ["org:cms", "payer:medicare", "standard:npi", "REGULATED_BY regulation:ssa-title-xviii-medicare", "journey:provider-credentialing-enrollment", "technology:identity-access-management", "control:multifactor-authentication"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- 6
+  - slug: public-health-case-reporting
+    name: Electronic case reporting to public health
+    category: Public health
+    summary: Follows a reportable condition from diagnosis in a clinic or hospital to the health department, through automated electronic case reporting with a reportability response back to the provider.
+    details:
+      purpose: Show how clinical care feeds disease surveillance, and how electronic case reporting replaces faxed and phoned reports.
+      actors: [Clinician, EHR, eCR Now or EHR-native eCR, APHL AIMS platform, Reportable Conditions Knowledge Management System, State or local health department, CDC]
+      outcome: The health department receives a timely, complete initial case report, the provider receives a reportability response, and de-identified or aggregated data flow to national surveillance.
+      common_failure_points:
+        - Trigger code sets not kept current in the EHR
+        - Reports missing key fields such as patient contact details or pregnancy status
+        - Health department not yet able to consume the report format
+        - Reportability responses not routed to anyone who reads them
+      resilience_considerations: Case reporting depends on EHR uptime, the AIMS cloud platform and health department systems. Jurisdictions retain manual reporting routes (phone and secure fax) for urgent conditions such as suspected measles, and these should be tested so that outbreaks are not missed during outages.
+    steps:
+      - slug: clinical-encounter
+        title: Diagnosis, test order or result
+        actor: Clinician
+        description: A patient is diagnosed with, tested for or has a laboratory result for a condition that may be reportable. The encounter is coded in the EHR.
+        systems: [ehr-systems, laboratory-information-systems]
+        standards: [snomed-ct, loinc, icd-10-cm]
+        regulations: [hipaa-privacy-rule]
+        risks: [ehr-outage]
+        controls: [downtime-procedures]
+        data_exchanged: Diagnosis codes, laboratory orders and results
+        typical_issues: [Local codes not mapped to standard terminologies]
+      - slug: trigger-detection
+        title: Trigger detection
+        actor: EHR
+        description: The EHR, or the eCR Now application connected through FHIR, compares codes in the encounter with the Reportable Conditions Trigger Codes value set and, on a match, starts a report automatically.
+        systems: [ehr-systems, fhir-apis]
+        standards: [hl7-fhir, snomed-ct, loinc]
+        regulations: [cures-act-information-blocking]
+        risks: [software-supply-chain]
+        controls: [patch-management]
+        data_exchanged: Encounter data matched against trigger codes
+        typical_issues: [Outdated trigger code value sets]
+      - slug: create-eicr
+        title: Create the electronic initial case report
+        actor: EHR
+        description: An electronic initial case report (eICR) is generated in HL7 CDA or HL7 FHIR format, containing patient demographics, the triggering condition, laboratory data, medications and other relevant clinical information.
+        systems: [ehr-systems]
+        standards: [hl7-cda, hl7-fhir, uscdi]
+        regulations: [hipaa-privacy-rule]
+        risks: [data-exfiltration]
+        controls: [encryption]
+        data_exchanged: eICR document
+        typical_issues: [Missing patient contact information]
+      - slug: aims-transport
+        title: Secure transport to AIMS
+        actor: APHL AIMS platform
+        description: The eICR is sent securely to the APHL Informatics Messaging Services (AIMS) platform, which serves as a shared hub for public health messaging.
+        systems: [cloud-hosting, health-information-exchange]
+        standards: [direct-secure-messaging]
+        regulations: [hipaa-privacy-rule, hipaa-security-rule]
+        risks: [cloud-misconfiguration, ddos]
+        controls: [cloud-security-posture, logging-monitoring]
+        data_exchanged: eICR in transit
+        typical_issues: [Connectivity and certificate expiry problems]
+      - slug: reportability-decision
+        title: Reportability decision
+        actor: Reportable Conditions Knowledge Management System
+        description: The Reportable Conditions Knowledge Management System (RCKMS), operated with CSTE and APHL, applies each jurisdiction's reporting rules to decide whether the case is reportable and to which health departments.
+        systems: [cloud-hosting]
+        standards: [snomed-ct, loinc]
+        regulations: []
+        risks: [cloud-misconfiguration]
+        controls: [secure-configuration]
+        data_exchanged: Reportability determination
+        typical_issues: [Jurisdiction rules not yet authored]
+      - slug: route-to-health-department
+        title: Delivery to the health department
+        actor: State or local health department
+        description: Reportable cases are routed to the responsible public health agency, where they are processed into surveillance and case management systems and may prompt investigation and contact tracing.
+        systems: [cloud-hosting]
+        standards: [hl7-cda, hl7-fhir]
+        regulations: []
+        risks: [ransomware, legacy-systems]
+        controls: [offline-backups, vulnerability-management]
+        data_exchanged: eICR and reportability response
+        typical_issues: [Health department systems unable to parse incoming reports]
+      - slug: reportability-response
+        title: Reportability response to the provider
+        actor: EHR
+        description: A reportability response (RR) is returned to the provider's EHR, stating whether the condition is reportable, to whom it was sent, and any condition-specific instructions from public health.
+        systems: [ehr-systems]
+        standards: [hl7-cda, hl7-fhir]
+        regulations: []
+        risks: []
+        controls: []
+        data_exchanged: Reportability response document
+        typical_issues: [Responses filed without being reviewed by clinicians]
+      - slug: national-notification
+        title: National notification
+        actor: CDC
+        description: Health departments voluntarily share case notifications for nationally notifiable conditions with CDC through the National Notifiable Diseases Surveillance System.
+        systems: [cloud-hosting]
+        standards: [hl7-v2]
+        regulations: []
+        risks: [data-exfiltration]
+        controls: [information-sharing]
+        data_exchanged: Case notification messages with minimum necessary data
+        typical_issues: [Lag between local and national counts]
+    sources: [cdc-ecr, aphl-aims, cdc-home, applied-insight-editorial]
+    related: ["program:nndss", "facility:public-health-department", "org:cdc", "org:aphl", "org:cste", "standard:hl7-cda", "standard:hl7-fhir", "condition:measles", "condition:tuberculosis", "segment:public-health-system", "technology:ehr-systems"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- 7
+  - slug: e-prescribing
+    name: Electronic prescribing and pharmacy claims
+    category: Clinical operations
+    summary: Follows a prescription from the clinician's order through benefit checks, NCPDP SCRIPT transmission, controlled-substance safeguards, pharmacy dispensing and the pharmacy claim.
+    details:
+      purpose: Show the standards and safeguards that move prescriptions between prescribers, pharmacies and pharmacy benefit plans.
+      actors: [Prescriber, EHR, E-prescribing network, Pharmacy, Pharmacy benefit plan, Prescription drug monitoring program, Patient]
+      outcome: The right medication reaches the patient promptly, with benefit and safety checks applied and the pharmacy paid accurately.
+      common_failure_points:
+        - Medication history or formulary information incomplete
+        - Prescription sent to the wrong pharmacy
+        - Controlled-substance prescriptions failing two-factor signing
+        - Pharmacy claim rejections at the counter
+      resilience_considerations: E-prescribing and pharmacy claims depend on intermediary networks and switches. During outages, pharmacies may rely on cash pricing, paper or telephone prescriptions where law allows, and emergency supply provisions. Planning should cover controlled substances, which have stricter rules for alternatives.
+    steps:
+      - slug: medication-history-and-benefit
+        title: Medication history and benefit check
+        actor: Prescriber
+        description: Before prescribing, the EHR retrieves medication history and formulary and benefit information, and may run a real-time prescription benefit check to show the patient's expected cost and alternatives.
+        systems: [ehr-systems, clinical-decision-support]
+        standards: [ncpdp-script, rxnorm]
+        regulations: [ssa-title-xviii-medicare]
+        risks: [third-party-compromise]
+        controls: [vendor-risk-management]
+        data_exchanged: Medication history, formulary status, patient cost estimate
+        typical_issues: [Incomplete history for cash-paid prescriptions]
+      - slug: create-prescription
+        title: Create and sign the prescription
+        actor: Prescriber
+        description: The prescriber selects the medication, with drug interaction and allergy checks, and signs the prescription. NCPDP SCRIPT, the standard named in Medicare Part D e-prescribing rules, carries the NewRx message.
+        systems: [ehr-systems, clinical-decision-support]
+        standards: [ncpdp-script, rxnorm]
+        regulations: [ssa-title-xviii-medicare]
+        risks: [credential-compromise]
+        controls: [multifactor-authentication]
+        data_exchanged: NCPDP SCRIPT NewRx
+        typical_issues: [Alert fatigue causing overrides, Free-text sigs that pharmacies must interpret]
+      - slug: controlled-substance-safeguards
+        title: Controlled-substance safeguards
+        actor: Prescriber
+        description: Electronic prescriptions for controlled substances (EPCS) must use applications that meet DEA requirements, including identity proofing of the prescriber, logical access controls and two-factor authentication at signing. Many states also require prescribers to check the prescription drug monitoring program. Medicare Part D requires most controlled-substance prescriptions to be sent electronically.
+        systems: [ehr-systems, identity-access-management]
+        standards: [ncpdp-script]
+        regulations: [ssa-title-xviii-medicare]
+        risks: [credential-compromise, insider-misuse]
+        controls: [multifactor-authentication, privileged-access-management, logging-monitoring]
+        data_exchanged: Signed EPCS prescription, PDMP query
+        typical_issues: [Token or authenticator lost, Delegated access misconfigured]
+      - slug: transmit-to-pharmacy
+        title: Transmission to the pharmacy
+        actor: E-prescribing network
+        description: The prescription is routed through an e-prescribing network to the pharmacy the patient chose. Follow-up messages include RxChange (requests to change a prescription), RxRenewal (renewal requests) and CancelRx.
+        systems: [pharmacy-information-systems, healthcare-clearinghouses]
+        standards: [ncpdp-script]
+        regulations: [hipaa-security-rule]
+        risks: [third-party-compromise, ddos]
+        controls: [vendor-risk-management, contingency-planning]
+        data_exchanged: "NCPDP SCRIPT NewRx, RxChange, RxRenewal, CancelRx"
+        typical_issues: [Messages not received during network outage]
+      - slug: pharmacy-verification
+        title: Pharmacist review and dispensing
+        actor: Pharmacy
+        description: The pharmacist reviews the prescription for safety and appropriateness, resolves questions with the prescriber, and dispenses the medication.
+        systems: [pharmacy-information-systems]
+        standards: [rxnorm]
+        regulations: [hipaa-privacy-rule]
+        risks: [ransomware]
+        controls: [offline-backups, downtime-procedures]
+        data_exchanged: Dispensing record, patient counselling notes
+        typical_issues: [Drug shortages requiring therapeutic substitution]
+      - slug: pharmacy-claim
+        title: Pharmacy claim adjudication
+        actor: Pharmacy benefit plan
+        description: The pharmacy submits a real-time claim using the NCPDP Telecommunication Standard, the HIPAA standard for retail pharmacy drug claims. The plan responds within seconds with payment or a rejection code, for example for a required prior authorization.
+        systems: [pharmacy-information-systems, healthcare-clearinghouses]
+        standards: [rxnorm]
+        regulations: [hipaa-transactions-code-sets, ssa-title-xviii-medicare]
+        risks: [third-party-compromise]
+        controls: [contingency-planning]
+        data_exchanged: NCPDP Telecommunication claim and response
+        typical_issues: [Patients leaving without medication after rejections]
+      - slug: fill-status-and-follow-up
+        title: Fill status and follow-up
+        actor: Pharmacy
+        description: The pharmacy may send an RxFill message so the prescriber knows whether the prescription was dispensed, which supports medication adherence follow-up.
+        systems: [pharmacy-information-systems, ehr-systems]
+        standards: [ncpdp-script]
+        regulations: []
+        risks: []
+        controls: []
+        data_exchanged: NCPDP SCRIPT RxFill
+        typical_issues: [Fill notifications not enabled]
+    sources: [ncpdp-org, dea-epcs, cms-home, applied-insight-editorial]
+    related: ["standard:ncpdp-script", "standard:rxnorm", "org:ncpdp", "facility:retail-pharmacy", "technology:pharmacy-information-systems", "payer:medicare-part-d", "safety:medication-safety", "guidance:controlled-substance-security", "program:overdose-prevention", "condition:opioid-use-disorder"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- 8
+  - slug: referral-information-exchange
+    name: Referral and care-transition information exchange
+    category: Clinical operations
+    summary: Follows a referral from a primary care clinician to a specialist, showing how clinical summaries move by Direct messaging, health information exchange, TEFCA and FHIR, and how the loop is closed.
+    details:
+      purpose: Show how health information follows the patient between organisations and where interoperability rules apply.
+      actors: [Referring clinician, Referral coordinator, Specialist, Health information exchange or network, Patient]
+      outcome: The specialist receives the information needed before the visit, and the referring clinician receives the consultation results, closing the referral loop.
+      common_failure_points:
+        - Referrals sent by fax and never acknowledged
+        - Patient matching failures across organisations
+        - Consult notes not returned to the referring clinician
+        - Sensitive information shared without the required consent
+      resilience_considerations: Exchange relies on networks, directories and certificates operated by third parties. Organisations should know their exchange dependencies, keep alternative channels available, and plan how referrals are tracked if the EHR or exchange is offline.
+    steps:
+      - slug: referral-order
+        title: Referral order
+        actor: Referring clinician
+        description: The clinician orders a referral with a reason and the clinical question to be answered. Staff check whether the plan requires a referral or prior authorization.
+        systems: [ehr-systems, practice-management-systems]
+        standards: [snomed-ct, icd-10-cm]
+        regulations: [hipaa-privacy-rule]
+        risks: []
+        controls: []
+        data_exchanged: Referral order and reason
+        typical_issues: [Unclear clinical question]
+      - slug: assemble-summary
+        title: Assemble the clinical summary
+        actor: Referral coordinator
+        description: A care summary is generated, commonly a C-CDA document or FHIR resources that include the USCDI data classes such as problems, medications, allergies, results and notes.
+        systems: [ehr-systems]
+        standards: [hl7-cda, hl7-fhir, uscdi]
+        regulations: [onc-hti-1, cures-act-information-blocking, 42-cfr-part-2]
+        risks: [data-exfiltration]
+        controls: [data-loss-prevention]
+        data_exchanged: C-CDA referral note or FHIR bundle
+        typical_issues: [Large documents that bury the relevant information, Substance use disorder records requiring special handling]
+      - slug: send-referral
+        title: Send the referral
+        actor: Referral coordinator
+        description: The referral is sent by Direct secure messaging, through a health information exchange, through a TEFCA Qualified Health Information Network, or by a FHIR API, depending on what both organisations support. The IHE 360X profile describes a closed-loop referral workflow.
+        systems: [health-information-exchange, fhir-apis]
+        standards: [direct-secure-messaging, ihe-profiles, hl7-fhir]
+        regulations: [tefca, cures-act-information-blocking]
+        risks: [third-party-compromise, phishing]
+        controls: [vendor-risk-management, email-security]
+        data_exchanged: Referral package
+        typical_issues: [Wrong Direct address, Recipient cannot receive electronic referrals]
+      - slug: patient-matching
+        title: Receive and match the patient
+        actor: Specialist
+        description: The specialist's system matches the incoming information to an existing or new patient record, then reconciles medications, allergies and problems.
+        systems: [ehr-systems, health-information-exchange]
+        standards: [hl7-fhir]
+        regulations: [hipaa-privacy-rule]
+        risks: []
+        controls: [access-reviews]
+        data_exchanged: Patient identity and clinical data
+        typical_issues: [Duplicate or overlaid patient records]
+      - slug: specialist-visit
+        title: Specialist visit
+        actor: Specialist
+        description: The specialist sees the patient in person or by telehealth and documents findings and recommendations.
+        systems: [ehr-systems, telehealth-platforms]
+        standards: [snomed-ct, loinc]
+        regulations: [hipaa-security-rule]
+        risks: [credential-compromise]
+        controls: [multifactor-authentication]
+        data_exchanged: Consultation note, orders
+        typical_issues: [Telehealth platform outages]
+      - slug: close-the-loop
+        title: Close the loop
+        actor: Specialist
+        description: A consultation note is returned to the referring clinician by the same exchange routes, and the referral is marked complete.
+        systems: [ehr-systems, health-information-exchange]
+        standards: [hl7-cda, direct-secure-messaging, hl7-fhir]
+        regulations: [cures-act-information-blocking]
+        risks: []
+        controls: []
+        data_exchanged: Consultation note
+        typical_issues: [Referral loops left open with no follow-up]
+      - slug: patient-access
+        title: Patient access to the information
+        actor: Patient
+        description: Patients can see their records through portals and, under the Cures Act and ONC certification rules, through apps using standardised FHIR APIs. Unreasonable interference with access may constitute information blocking.
+        systems: [patient-portals, fhir-apis]
+        standards: [smart-on-fhir, hl7-fhir]
+        regulations: [cures-act-information-blocking, onc-hti-1]
+        risks: [credential-compromise, data-exfiltration]
+        controls: [multifactor-authentication, logging-monitoring]
+        data_exchanged: Patient-facing records via portal or API
+        typical_issues: [Third-party apps with unclear privacy practices]
+    sources: [onc-tefca, onc-information-blocking, healthit-gov, applied-insight-editorial]
+    related: ["technology:health-information-exchange", "technology:fhir-apis", "standard:direct-secure-messaging", "standard:hl7-cda", "standard:uscdi", "REGULATED_BY regulation:tefca", "REGULATED_BY regulation:cures-act-information-blocking", "org:sequoia-project", "org:astp-onc", "journey:hospital-admission-discharge"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- 9
+  - slug: provider-credentialing-enrollment
+    name: Provider credentialing, privileging and health plan enrollment
+    category: Provider operations
+    summary: Follows a newly hired clinician through primary-source verification, medical staff privileging and enrollment in health plan networks.
+    details:
+      purpose: Explain how organisations confirm that clinicians are qualified and authorised to practise, and how clinicians join payer networks so that their services can be billed.
+      actors: [Clinician, Medical staff office, Credentialing committee, Governing body, Health plan credentialing department, State licensing board, National Practitioner Data Bank]
+      outcome: The clinician has verified credentials, approved clinical privileges and active participation in the relevant health plan networks before seeing patients.
+      common_failure_points:
+        - Expired licences or board certifications not caught
+        - Clinicians starting work before payer enrollment is complete
+        - Inconsistent data across credentialing, enrollment and directory systems
+        - Fraudulent credentials not detected by verification
+      resilience_considerations: Credentialing files hold highly sensitive personal data such as Social Security numbers and licence numbers. Protect repositories with strong access control and encryption, and keep re-credentialing calendars available offline so that deadlines are not missed during outages.
+    steps:
+      - slug: application
+        title: Application and attestation
+        actor: Clinician
+        description: The clinician completes an application covering education, training, licensure, certification, work history, malpractice history and health attestation, often using a shared credentialing data repository.
+        systems: [identity-access-management]
+        standards: [npi]
+        regulations: [joint-commission-accreditation]
+        risks: [phishing, data-exfiltration]
+        controls: [encryption, email-security]
+        data_exchanged: Personal identifiers, licences, certifications, work history
+        typical_issues: [Incomplete work history gaps]
+      - slug: primary-source-verification
+        title: Primary-source verification
+        actor: Medical staff office
+        description: Staff verify credentials directly with the issuing source (state licensing boards, training programmes, specialty boards, DEA registration) and query the National Practitioner Data Bank and federal exclusion lists.
+        systems: [cloud-hosting]
+        standards: [npi]
+        regulations: [cms-conditions-of-participation, joint-commission-accreditation]
+        risks: [credential-compromise]
+        controls: [multifactor-authentication]
+        data_exchanged: Verification results
+        typical_issues: [Slow responses from sources]
+      - slug: privileging
+        title: Clinical privileging
+        actor: Credentialing committee
+        description: The medical staff evaluates competence and recommends specific clinical privileges. Hospital Conditions of Participation require the governing body to approve appointments based on medical staff recommendations.
+        systems: [ehr-systems]
+        standards: []
+        regulations: [cms-conditions-of-participation, joint-commission-accreditation]
+        risks: []
+        controls: [access-reviews]
+        data_exchanged: Privilege delineation and committee minutes
+        typical_issues: [Privileges not matched to EHR order permissions]
+      - slug: system-access-provisioning
+        title: System access provisioning
+        actor: Medical staff office
+        description: Once privileges are approved, the clinician receives EHR and other system access consistent with the privileges granted, including EPCS identity proofing where needed.
+        systems: [identity-access-management, ehr-systems]
+        standards: []
+        regulations: [hipaa-security-rule]
+        risks: [credential-compromise, help-desk-social-engineering]
+        controls: [identity-lifecycle, multifactor-authentication, help-desk-verification]
+        data_exchanged: Accounts, roles and authenticators
+        typical_issues: [Excessive access granted by copying another user's profile]
+      - slug: payer-enrollment
+        title: Health plan credentialing and enrollment
+        actor: Health plan credentialing department
+        description: Each health plan credentials the clinician and loads them into its network and provider directory. Medicare and Medicaid enrollment are separate processes from commercial plan credentialing.
+        systems: [practice-management-systems]
+        standards: [npi]
+        regulations: [no-surprises-act, ssa-title-xix-medicaid]
+        risks: []
+        controls: []
+        data_exchanged: Credentialing application, contract, directory data
+        typical_issues: [Inaccurate provider directories]
+      - slug: ongoing-monitoring
+        title: Ongoing monitoring and re-credentialing
+        actor: Medical staff office
+        description: Licences and sanctions are monitored continuously, professional practice is evaluated, and clinicians are re-credentialed and re-privileged on the cycle set by medical staff bylaws, accreditation standards and payer contracts.
+        systems: [cloud-hosting]
+        standards: []
+        regulations: [joint-commission-accreditation]
+        risks: [insider-misuse]
+        controls: [access-reviews, identity-lifecycle]
+        data_exchanged: Monitoring alerts, evaluation records
+        typical_issues: [Access not removed when privileges end]
+    sources: [cms-provider-enrollment, cms-nppes, ecfr-42-cfr-482, applied-insight-editorial]
+    related: ["journey:medicare-enrollment", "org:joint-commission", "standard:npi", "REGULATED_BY regulation:joint-commission-accreditation", "REGULATED_BY regulation:cms-conditions-of-participation", "control:identity-lifecycle", "segment:hospitals-health-systems"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- 10
+  - slug: breach-response
+    name: Health data breach response and notification
+    category: Compliance
+    summary: Follows a suspected compromise of protected health information from detection through investigation, risk assessment and the HIPAA Breach Notification Rule's notices to individuals, HHS and the media.
+    details:
+      purpose: Show how a covered entity or business associate responds to a possible breach, combining incident response with the legal notification timelines.
+      actors: [Security operations, Privacy officer, Incident response team, Legal counsel, Executive leadership, Business associate, Law enforcement, HHS Office for Civil Rights, Affected individuals]
+      outcome: The incident is contained, the facts are established, required notifications are made on time and accurately, and lessons improve controls.
+      common_failure_points:
+        - Delayed detection or escalation
+        - Treating the 60-day outer limit as a target rather than notifying without unreasonable delay
+        - Incomplete records of what data was affected
+        - Business associates notifying covered entities late
+      resilience_considerations: Breach response often coincides with an operational outage. Keep out-of-band communications, pre-arranged forensic and legal support, notification templates and contact lists available offline. Coordinate privacy notification work with clinical continuity so that patient care is not neglected.
+    steps:
+      - slug: detect-and-escalate
+        title: Detect and escalate
+        actor: Security operations
+        description: Suspicious activity is detected by monitoring, staff reports or a third party, and is escalated to the incident response team according to the plan. Under the HIPAA rule, a breach is treated as discovered on the first day it is known, or by exercising reasonable diligence would have been known, to the organisation.
+        systems: [identity-access-management, ehr-systems]
+        standards: []
+        regulations: [hipaa-security-rule, hipaa-breach-notification-rule]
+        risks: [ransomware, data-exfiltration, insider-misuse]
+        controls: [logging-monitoring, endpoint-detection-response]
+        data_exchanged: Alerts, initial incident report
+        typical_issues: [Alerts not triaged, Unclear escalation paths]
+      - slug: contain-and-preserve
+        title: Contain and preserve evidence
+        actor: Incident response team
+        description: The team contains the incident while preserving logs and forensic evidence, activates downtime procedures if clinical systems are affected, and may engage outside forensic support.
+        systems: [cloud-hosting, ehr-systems]
+        standards: []
+        regulations: [hipaa-security-rule, nist-sp-800-61r3]
+        risks: [ransomware]
+        controls: [incident-response-plans, downtime-procedures, offline-backups]
+        data_exchanged: Forensic images, logs
+        typical_issues: [Evidence destroyed by hasty rebuilding]
+      - slug: notify-partners
+        title: Engage law enforcement and information sharing
+        actor: Executive leadership
+        description: Organisations are encouraged to report cyber incidents to the FBI and CISA and to share indicators through Health-ISAC. Law enforcement may ask for notification to be delayed if it would impede an investigation, which the rule permits.
+        systems: []
+        standards: []
+        regulations: [hipaa-breach-notification-rule, circia]
+        risks: []
+        controls: [information-sharing]
+        data_exchanged: Incident indicators and status
+        typical_issues: [Uncertainty about what can be shared]
+      - slug: risk-assessment
+        title: Breach risk assessment
+        actor: Privacy officer
+        description: An impermissible use or disclosure of unsecured PHI is presumed to be a breach unless a documented risk assessment shows a low probability that the information was compromised, considering the nature of the data, who received it, whether it was actually acquired or viewed, and the extent of mitigation. Data encrypted to HHS guidance is not unsecured PHI.
+        systems: []
+        standards: []
+        regulations: [hipaa-breach-notification-rule]
+        risks: [data-exfiltration]
+        controls: [encryption, risk-analysis]
+        data_exchanged: Risk assessment documentation
+        typical_issues: [Assessment not documented]
+      - slug: business-associate-notice
+        title: Business associate notice to the covered entity
+        actor: Business associate
+        description: A business associate that discovers a breach must notify the covered entity without unreasonable delay and no later than 60 days after discovery, identifying affected individuals where possible. Contracts often set shorter deadlines.
+        systems: []
+        standards: []
+        regulations: [hipaa-breach-notification-rule]
+        risks: [third-party-compromise]
+        controls: [business-associate-agreements, vendor-risk-management]
+        data_exchanged: Breach notice and affected-individual lists
+        typical_issues: [Lists incomplete or delivered in stages]
+      - slug: individual-notice
+        title: Notice to individuals
+        actor: Privacy officer
+        description: Covered entities notify affected individuals in writing without unreasonable delay and in no case later than 60 calendar days after discovery. Notices describe what happened, the information involved, steps individuals should take, what the organisation is doing, and contact procedures. Substitute notice is required when contact information is insufficient for 10 or more people.
+        systems: []
+        standards: []
+        regulations: [hipaa-breach-notification-rule]
+        risks: [phishing]
+        controls: [security-awareness-training]
+        data_exchanged: Notification letters
+        typical_issues: [Criminals sending fake breach notices to victims]
+      - slug: hhs-and-media-notice
+        title: Notice to HHS and the media
+        actor: Privacy officer
+        description: For breaches affecting 500 or more individuals, the covered entity notifies HHS through the OCR breach portal within the same 60-day limit, and notifies prominent media outlets when more than 500 residents of a state or jurisdiction are affected. Breaches affecting fewer than 500 individuals are logged and reported to HHS within 60 days after the end of the calendar year.
+        systems: []
+        standards: []
+        regulations: [hipaa-breach-notification-rule]
+        risks: []
+        controls: []
+        data_exchanged: OCR breach portal submission, media notice
+        typical_issues: [State notification laws with different timelines also apply]
+      - slug: recover-and-improve
+        title: Recovery and improvement
+        actor: Incident response team
+        description: Systems are restored and validated, the organisation updates its risk analysis, and lessons learned drive control improvements. OCR may investigate, and records of the response must be retained.
+        systems: [ehr-systems]
+        standards: []
+        regulations: [hipaa-security-rule, hhs-cpgs]
+        risks: [ransomware]
+        controls: [restoration-testing, risk-analysis, cyber-incident-exercises]
+        data_exchanged: After-action report, corrective action plan
+        typical_issues: [Same weaknesses exploited again]
+    sources: [ecfr-hipaa-breach, hhs-ocr-breach-portal, hhs-hipaa, cisa-stopransomware, applied-insight-editorial]
+    related: ["REGULATED_BY regulation:hipaa-breach-notification-rule", "REGULATED_BY regulation:hipaa-security-rule", "GUIDED_BY regulation:nist-sp-800-61r3", "org:hhs-ocr", "org:health-isac", "org:fbi", "org:cisa", "threat:ransomware", "threat:data-exfiltration", "control:incident-response-plans", "guidance:cyber-recovery-planning", "incident:anthem-breach-2015", "incident:change-healthcare-2024"]
+    last_verified: 2026-12-20

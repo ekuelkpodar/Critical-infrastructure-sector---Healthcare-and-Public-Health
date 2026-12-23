@@ -1,0 +1,1018 @@
+table: technologies
+sources:
+  - {slug: fda-premarket-cyber-guidance, name: "Cybersecurity in Medical Devices - Quality System Considerations and Content of Premarket Submissions (guidance)", publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cybersecurity-medical-devices-quality-system-considerations-and-content-premarket-submissions", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-classify-device, name: Classify Your Medical Device, publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/medical-devices/overview-device-regulation/classify-your-medical-device", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-ai-enabled-devices, name: Artificial Intelligence-Enabled Medical Devices, publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-digital-health-coe, name: Digital Health Center of Excellence, publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/medical-devices/digital-health-center-excellence", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-device-software-functions, name: "Device Software Functions Including Mobile Medical Applications", publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/medical-devices/digital-health-center-excellence/device-software-functions-including-mobile-medical-applications", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-mdr, name: "Medical Device Reporting (MDR): How to Report Medical Device Problems", publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/medical-devices/medical-device-safety/medical-device-reporting-mdr-how-report-medical-device-problems", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: healthit-safer-guides, name: SAFER Guides, publisher: Assistant Secretary for Technology Policy / Office of the National Coordinator for Health IT, url: "https://www.healthit.gov/topic/safety/safer-guides", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: healthit-tefca, name: Trusted Exchange Framework and Common Agreement (TEFCA), publisher: Assistant Secretary for Technology Policy / Office of the National Coordinator for Health IT, url: "https://www.healthit.gov/topic/interoperability/policy/trusted-exchange-framework-and-common-agreement-tefca", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: sequoia-rce, name: TEFCA Recognized Coordinating Entity, publisher: The Sequoia Project, url: "https://rce.sequoiaproject.org/", license: Public web pages, access_method: manual}
+  - {slug: cms-interoperability, name: Interoperability and Prior Authorization (CMS burden reduction initiatives), publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/priorities/key-initiatives/burden-reduction/interoperability", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-hospital-at-home, name: Acute Hospital Care at Home, publisher: Centers for Medicare & Medicaid Services (QualityNet), url: "https://qualitynet.cms.gov/acute-hospital-care-at-home", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-ai-rmf, name: AI Risk Management Framework, publisher: National Institute of Standards and Technology, url: "https://www.nist.gov/itl/ai-risk-management-framework", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ntia-sbom, name: Software Bill of Materials, publisher: National Telecommunications and Information Administration, url: "https://www.ntia.gov/page/software-bill-materials", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: healthit-onc-api-criterion, name: "Standardized API for Patient and Population Services - certification test method", publisher: Assistant Secretary for Technology Policy / Office of the National Coordinator for Health IT, url: "https://www.healthit.gov/test-method/standardized-api-patient-and-population-services", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ---------------------------------------------------------------- Clinical systems
+  - slug: ehr-systems
+    name: Electronic health record (EHR) systems
+    category: Clinical systems
+    summary: An electronic health record system is the digital chart that clinicians use to document care, order tests and medications, review results and coordinate with other teams. In most hospitals and practices it is the central system that almost every other clinical and administrative system connects to.
+    details:
+      layer: clinical
+      what_it_does: Stores a patient's problems, medications, allergies, notes, orders, results, vital signs and care plans, and supports workflows such as computerized provider order entry (CPOE), medication administration, clinical documentation and results review.
+      why_it_matters: Modern care delivery depends on the EHR for both information and workflow. When it is unavailable, clinicians lose access to histories and results, orders slow down, and organisations must fall back to paper downtime procedures.
+      role_in_care_delivery: Acts as the system of record for clinical care and the hub that exchanges data with laboratory, pharmacy, imaging, billing, patient portals, health information exchanges and public health reporting.
+      related_systems:
+        - Laboratory, radiology and pharmacy information systems
+        - Practice management and revenue cycle systems
+        - Clinical decision support embedded in ordering and documentation
+        - Patient portals and FHIR APIs that expose record data to patients and apps
+        - Interface engines that translate HL7 v2 and other messages between systems
+      patient_safety_considerations: EHR design, configuration and data quality all affect safety. Known risk areas include wrong-patient orders, confusing displays, alert fatigue, copy-and-paste documentation and missing data after downtime. ONC's SAFER Guides describe recommended practices for safe EHR use and contingency planning.
+      defensive_practices:
+        - Require multifactor authentication for remote and privileged EHR access
+        - Review user access regularly and remove accounts promptly when roles change
+        - Maintain tested downtime procedures, read-only downtime views and paper forms
+        - Keep offline, immutable backups and rehearse restoration of the EHR and its interfaces
+        - Monitor audit logs for unusual record access and bulk exports
+        - Coordinate vendor-hosted and on-premises responsibilities in contracts and business associate agreements
+      standards_and_resources:
+        - ONC Health IT Certification Program criteria
+        - SAFER Guides (ONC)
+        - HL7 FHIR, HL7 v2 and C-CDA
+        - USCDI as the minimum data set for exchange
+        - HHS 405(d) Health Industry Cybersecurity Practices (HICP)
+    sources: [healthit-gov, healthit-safer-guides, hhs-405d]
+    related:
+      - "EXCHANGES_DATA_WITH technology:laboratory-information-systems"
+      - "EXCHANGES_DATA_WITH technology:health-information-exchange"
+      - "EXCHANGES_DATA_WITH technology:fhir-apis"
+      - "GUIDED_BY regulation:onc-hti-1"
+      - "REGULATED_BY regulation:hipaa-security-rule"
+      - "PROTECTED_BY control:downtime-procedures"
+      - threat:ehr-outage
+      - safety:health-it-safety
+    last_verified: 2026-12-20
+
+  - slug: practice-management-systems
+    name: Practice management systems
+    category: Administrative and financial systems
+    summary: Practice management systems run the business side of a physician office or clinic, including scheduling, patient registration, insurance details and billing. They are often tightly integrated with, or part of, the same product as the EHR.
+    details:
+      layer: administrative
+      what_it_does: Manages appointment schedules, patient demographics, insurance coverage, eligibility checks, charge entry, claim creation and patient statements for ambulatory practices.
+      why_it_matters: A practice cannot see patients efficiently or get paid without accurate registration, scheduling and billing. For small practices the practice management system may be one of very few IT systems, so its availability and security are critical to the business.
+      role_in_care_delivery: Starts the outpatient journey by registering the patient and verifying coverage, and ends it by producing the claim and patient bill after the visit.
+      related_systems:
+        - EHR systems that receive appointment and demographic data
+        - Healthcare clearinghouses that route eligibility checks and claims
+        - Revenue cycle systems in larger organisations
+        - Patient portals used for self-scheduling and payments
+      patient_safety_considerations: Registration errors such as duplicate or merged patient records can lead to results or notes being filed to the wrong patient. Accurate patient identification at registration is a safety as well as a billing issue.
+      defensive_practices:
+        - Use unique user accounts with multifactor authentication, especially for cloud-hosted systems
+        - Restrict who can change payment, banking and remittance settings
+        - Back up scheduling and billing data and test restoration
+        - Review vendor security commitments and business associate agreements
+        - Train front-desk staff to recognise phishing and social engineering
+      standards_and_resources:
+        - X12 005010 eligibility (270/271) and claim (837) transactions
+        - HHS 405(d) HICP technical volume for small practices
+        - HIPAA Security Rule risk analysis requirements
+    sources: [hhs-405d, cms-home]
+    related:
+      - "EXCHANGES_DATA_WITH technology:healthcare-clearinghouses"
+      - "EXCHANGES_DATA_WITH technology:ehr-systems"
+      - standard:x12-transactions
+      - journey:outpatient-revenue-cycle
+      - "REGULATED_BY regulation:hipaa-transactions-code-sets"
+      - "PROTECTED_BY control:multifactor-authentication"
+    last_verified: 2026-12-20
+
+  - slug: revenue-cycle-systems
+    name: Revenue cycle management systems
+    category: Administrative and financial systems
+    summary: Revenue cycle systems manage the financial journey of a patient encounter, from coverage verification and prior authorization through coding, claims, payment posting, denials and patient billing. They connect clinical documentation to the money that keeps healthcare organisations running.
+    details:
+      layer: administrative
+      what_it_does: Captures charges, supports medical coding, generates and submits claims, posts remittances, manages denials and appeals, and handles patient statements and collections.
+      why_it_matters: Healthcare organisations depend on steady cash flow to pay staff and suppliers. Disruption of billing or claims processing, whether at the provider or at a shared clearinghouse, can quickly create financial strain, especially for smaller providers.
+      role_in_care_delivery: Turns the services documented in the EHR into coded claims, and handles the administrative exchanges with payers that determine coverage and payment.
+      related_systems:
+        - EHR and practice management systems that supply charges and documentation
+        - Medical coding tools using ICD-10-CM, ICD-10-PCS, CPT and HCPCS
+        - Healthcare clearinghouses and payer portals
+        - Banking and payment systems for remittances
+      patient_safety_considerations: Revenue cycle disruption is not usually a direct clinical hazard, but prolonged financial strain can force providers to reduce services, and delays in prior authorization can delay care.
+      defensive_practices:
+        - Plan for revenue cycle continuity, including alternative claim submission routes
+        - Protect remittance and banking change processes against business email compromise
+        - Limit and review access to bulk patient financial data
+        - Assess concentration risk where many functions depend on one third party
+        - Monitor for anomalous claim or payment activity
+      standards_and_resources:
+        - X12 005010 transactions (837, 835, 276/277, 278)
+        - ICD-10-CM, ICD-10-PCS, CPT and HCPCS code sets
+        - HHS 405(d) HICP
+    sources: [cms-home, hhs-405d]
+    related:
+      - "EXCHANGES_DATA_WITH technology:healthcare-clearinghouses"
+      - standard:x12-transactions
+      - standard:icd-10-cm
+      - journey:claims-adjudication-appeals
+      - threat:third-party-compromise
+      - guidance:revenue-cycle-continuity
+      - incident:change-healthcare-2024
+    last_verified: 2026-12-20
+
+  - slug: laboratory-information-systems
+    name: Laboratory information systems (LIS)
+    category: Clinical systems
+    summary: A laboratory information system manages the work of a clinical laboratory, from receiving test orders and tracking specimens to running analysers and releasing verified results back to clinicians.
+    details:
+      layer: clinical
+      what_it_does: Receives orders, labels and tracks specimens, interfaces with laboratory analysers, supports quality control and result verification, and sends results to the EHR and, for reportable conditions, to public health.
+      why_it_matters: A large share of clinical decisions depend on laboratory results. Laboratory outages delay diagnosis and treatment, and the 2024 Synnovis incident in London showed how an attack on a pathology provider can disrupt care across many hospitals.
+      role_in_care_delivery: Connects ordering clinicians, specimen collection, analysers and result reporting, and supplies data for electronic laboratory reporting to public health agencies.
+      related_systems:
+        - EHR systems that send orders and receive results
+        - Laboratory analysers and middleware
+        - Blood bank systems
+        - Public health electronic laboratory reporting interfaces
+      patient_safety_considerations: Specimen mislabelling, result mismatch and delayed critical-value notification are recognised laboratory safety risks. Interfaces must be validated after any change, and downtime procedures must include safe manual result reporting.
+      defensive_practices:
+        - Segment laboratory networks and analysers from general user networks
+        - Maintain an inventory of analysers and their supported software versions
+        - Test manual specimen tracking and result reporting procedures
+        - Keep restorable backups of LIS configuration and test dictionaries
+        - Include laboratory outsourcing partners in third-party risk assessments
+      standards_and_resources:
+        - LOINC for laboratory test identification
+        - HL7 v2 order and result messages
+        - CLIA regulations for laboratory quality
+    sources: [healthit-gov, cdc-home]
+    related:
+      - "EXCHANGES_DATA_WITH technology:ehr-systems"
+      - standard:loinc
+      - standard:hl7-v2
+      - "REGULATED_BY regulation:clia"
+      - facility:clinical-laboratory
+      - incident:synnovis-2024
+      - "PROTECTED_BY control:network-segmentation"
+    last_verified: 2026-12-20
+
+  - slug: radiology-pacs
+    name: Radiology information systems and PACS
+    category: Clinical systems
+    summary: A picture archiving and communication system (PACS) stores and displays medical images, while a radiology information system (RIS) manages imaging orders, scheduling and reports. Together they let radiologists read images on screens instead of film.
+    details:
+      layer: clinical
+      what_it_does: Receives images from scanners, archives them, routes them to reading workstations, supports radiologist reporting and makes images and reports available to clinicians.
+      why_it_matters: Imaging is central to emergency, stroke, trauma and cancer care. PACS outages delay diagnosis, and image archives contain large volumes of identifiable data that have been exposed when servers were left reachable from the internet.
+      role_in_care_delivery: Links imaging equipment, radiologists and referring clinicians, and supports remote reading (teleradiology).
+      related_systems:
+        - Medical imaging equipment such as CT, MRI and ultrasound
+        - EHR systems that send orders and display reports
+        - Vendor neutral archives and image exchange services
+        - Teleradiology platforms
+      patient_safety_considerations: Wrong-patient or wrong-study image association, lost priors and delayed reads are safety concerns. Downtime plans should include how urgent studies are read when the PACS is unavailable.
+      defensive_practices:
+        - Do not expose DICOM services directly to the internet
+        - Segment imaging modalities and PACS servers
+        - Use encrypted and authenticated connections for remote reading
+        - Inventory modalities and their supported operating systems
+        - Back up image archives and test recovery of critical recent studies
+      standards_and_resources:
+        - DICOM for image format and communication
+        - HL7 v2 for orders and reports
+        - IHE radiology integration profiles
+    sources: [healthit-gov, applied-insight-editorial]
+    related:
+      - "EXCHANGES_DATA_WITH technology:medical-imaging-equipment"
+      - "EXCHANGES_DATA_WITH technology:ehr-systems"
+      - standard:dicom
+      - standard:ihe-profiles
+      - threat:data-exfiltration
+      - "PROTECTED_BY control:network-segmentation"
+    last_verified: 2026-12-20
+
+  - slug: pharmacy-information-systems
+    name: Pharmacy information systems
+    category: Clinical systems
+    summary: Pharmacy information systems support pharmacists in verifying, preparing and dispensing medications, in hospitals and in retail and specialty pharmacies. They check orders against allergies, interactions and dosing rules before medicines reach patients.
+    details:
+      layer: clinical
+      what_it_does: Receives medication orders and electronic prescriptions, supports pharmacist verification, manages formularies and inventory, and supports pharmacy claims and dispensing records.
+      why_it_matters: Medication errors are a leading category of preventable harm. Pharmacy systems are an important safety check, and retail pharmacies also depend on real-time claims processing to dispense prescriptions to insured patients.
+      role_in_care_delivery: Sits between prescribers and patients, linking EHR orders, e-prescribing networks, automated dispensing cabinets, pharmacy benefit managers and payers.
+      related_systems:
+        - EHR CPOE and medication administration records
+        - Automated dispensing cabinets and robotics
+        - E-prescribing networks using NCPDP SCRIPT
+        - Pharmacy benefit manager claims systems using NCPDP Telecommunication
+      patient_safety_considerations: Incorrect drug dictionaries, formulary configuration or interface translation can cause dosing errors. Downtime procedures must cover how orders are verified and how controlled substances are tracked.
+      defensive_practices:
+        - Protect drug database update processes and validate changes
+        - Restrict and audit access to controlled substance records
+        - Maintain manual verification and dispensing procedures for outages
+        - Monitor e-prescribing and claims interfaces for failures
+      standards_and_resources:
+        - NCPDP SCRIPT and Telecommunication standards
+        - RxNorm drug terminology
+        - Institute for Safe Medication Practices recommendations
+    sources: [healthit-gov, cms-home]
+    related:
+      - "EXCHANGES_DATA_WITH technology:medication-dispensing-cabinets"
+      - standard:ncpdp-script
+      - standard:rxnorm
+      - journey:e-prescribing
+      - safety:medication-safety
+      - facility:retail-pharmacy
+    last_verified: 2026-12-20
+
+  - slug: clinical-decision-support
+    name: Clinical decision support (CDS)
+    category: Clinical systems
+    summary: Clinical decision support tools give clinicians patient-specific information or recommendations at the point of care, such as drug interaction alerts, order sets and reminders for preventive screening.
+    details:
+      layer: clinical
+      what_it_does: Applies rules, reference knowledge or predictive models to patient data to produce alerts, reminders, order sets, documentation templates and reference information within clinical workflows.
+      why_it_matters: Well-designed CDS can prevent errors and support guideline-based care. Poorly designed CDS can cause alert fatigue, where clinicians override most alerts, including important ones.
+      role_in_care_delivery: Embedded in ordering, prescribing and documentation workflows, usually inside the EHR, and increasingly delivered by external services through standards such as CDS Hooks.
+      related_systems:
+        - EHR ordering and documentation modules
+        - Pharmacy information systems and drug knowledge bases
+        - External CDS services connected through CDS Hooks and SMART apps
+        - Predictive analytics models
+      patient_safety_considerations: CDS content must be clinically validated, maintained as evidence changes and monitored for override rates and malfunctions. The ONC HTI-1 rule introduced decision support intervention transparency requirements for certified health IT.
+      defensive_practices:
+        - Govern CDS rule changes through a clinical review committee
+        - Monitor alerts for unexpected silence or firing after upgrades
+        - Restrict who can edit CDS rules and audit changes
+        - Validate external CDS services and their data handling
+      standards_and_resources:
+        - CDS Hooks
+        - HL7 FHIR Clinical Reasoning resources
+        - ONC HTI-1 decision support intervention criterion
+        - SAFER Guides
+    sources: [healthit-gov, healthit-safer-guides]
+    related:
+      - standard:cds-hooks
+      - "GUIDED_BY regulation:onc-hti-1"
+      - "USED_IN technology:ehr-systems"
+      - technology:predictive-analytics
+      - safety:alarm-safety
+      - safety:medication-safety
+    last_verified: 2026-12-20
+
+  - slug: patient-portals
+    name: Patient portals
+    category: Clinical systems
+    summary: Patient portals are secure websites and apps where patients can view results, notes and medications, message their care team, schedule appointments and pay bills.
+    details:
+      layer: clinical
+      what_it_does: Gives patients authenticated access to parts of their record, secure messaging, appointment scheduling, prescription refill requests, questionnaires and billing.
+      why_it_matters: Portals support patient engagement and help organisations meet information access expectations under the 21st Century Cures Act. Because they face the internet, they are also a target for credential stuffing and account takeover.
+      role_in_care_delivery: Extends the EHR to patients and caregivers, and is often the front door for telehealth visits.
+      related_systems:
+        - EHR systems
+        - Telehealth platforms
+        - Patient-facing FHIR APIs and third-party apps
+        - Billing and payment systems
+      patient_safety_considerations: Results released to patients before clinician review can cause distress; organisations need clear policies consistent with information blocking rules. Proxy access for caregivers and adolescents must be configured carefully.
+      defensive_practices:
+        - Offer and encourage multifactor authentication for patient accounts
+        - Detect credential stuffing and automated login attempts
+        - Verify identity carefully during account creation and recovery
+        - Avoid third-party tracking technologies that disclose health information without authorization
+      standards_and_resources:
+        - HHS OCR guidance on online tracking technologies
+        - 21st Century Cures Act information blocking provisions
+        - HL7 FHIR and SMART on FHIR for patient apps
+    sources: [healthit-gov, hhs-hipaa]
+    related:
+      - "EXCHANGES_DATA_WITH technology:ehr-systems"
+      - "GUIDED_BY regulation:cures-act-information-blocking"
+      - "REGULATED_BY regulation:hipaa-privacy-rule"
+      - threat:credential-compromise
+      - "PROTECTED_BY control:multifactor-authentication"
+    last_verified: 2026-12-20
+
+  - slug: telehealth-platforms
+    name: Telehealth platforms
+    category: Clinical systems
+    summary: Telehealth platforms let clinicians and patients meet by video, audio or messaging rather than in person. Their use expanded sharply during the COVID-19 public health emergency.
+    details:
+      layer: clinical
+      what_it_does: Provides scheduling, virtual waiting rooms, video and audio visits, screen sharing and documentation integration for remote clinical encounters.
+      why_it_matters: Telehealth improves access for rural patients, people with mobility limitations and behavioural health care. Its future depends partly on Medicare and state telehealth policy, which has changed several times since 2020.
+      role_in_care_delivery: Supports virtual visits, remote consultations between clinicians, tele-stroke and tele-psychiatry, and hospital-at-home programmes.
+      related_systems:
+        - EHR and practice management systems
+        - Patient portals
+        - Remote patient monitoring devices
+        - Interpreter and accessibility services
+      patient_safety_considerations: Telehealth requires reliable patient identification, location awareness for emergencies, and clear escalation to in-person care when the remote assessment is insufficient.
+      defensive_practices:
+        - Use platforms covered by a business associate agreement and configured for privacy
+        - Require meeting authentication and waiting rooms
+        - Keep clients and endpoints updated
+        - Provide alternative contact routes if the platform fails
+      standards_and_resources:
+        - HHS OCR guidance on HIPAA and telehealth
+        - CMS Medicare telehealth policy pages
+    sources: [cms-home, hhs-hipaa]
+    related:
+      - "EXCHANGES_DATA_WITH technology:patient-portals"
+      - technology:remote-patient-monitoring
+      - segment:telehealth
+      - "REGULATED_BY regulation:hipaa-security-rule"
+      - "PROTECTED_BY control:secure-configuration"
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- Data exchange
+  - slug: health-information-exchange
+    name: Health information exchange (HIE)
+    category: Data exchange
+    summary: Health information exchange is the electronic sharing of clinical information among hospitals, practices, laboratories, public health agencies and others. The term also refers to the regional and state organisations and national networks that make this sharing possible.
+    details:
+      layer: data_exchange
+      what_it_does: Routes and queries clinical documents and messages, such as encounter notifications, care summaries and results, between organisations using shared patient matching and trust agreements.
+      why_it_matters: Patients receive care from many organisations. Exchange reduces repeated tests, supports safe transitions of care and gives public health timely data.
+      role_in_care_delivery: Connects EHRs across organisations through regional HIEs, national networks and, increasingly, TEFCA Qualified Health Information Networks (QHINs).
+      related_systems:
+        - EHR systems and interface engines
+        - Master patient index and record locator services
+        - Direct secure messaging
+        - Public health reporting systems
+      patient_safety_considerations: Patient matching errors can link the wrong records. Data received from outside must be reconciled, for example medication and allergy lists, before it is relied upon.
+      defensive_practices:
+        - Define trust and participation agreements, including security obligations
+        - Authenticate connecting systems with certificates and monitor query volumes
+        - Log and review access to exchanged records
+        - Plan for how care continues when exchange is unavailable
+      standards_and_resources:
+        - TEFCA Common Agreement and QHIN Technical Framework
+        - IHE cross-enterprise document sharing profiles
+        - C-CDA and HL7 FHIR
+        - Direct secure messaging
+    sources: [healthit-gov, healthit-tefca, sequoia-rce]
+    related:
+      - "GUIDED_BY regulation:tefca"
+      - "GUIDED_BY regulation:cures-act-information-blocking"
+      - standard:ihe-profiles
+      - standard:hl7-cda
+      - standard:direct-secure-messaging
+      - org:sequoia-project
+      - journey:referral-information-exchange
+    last_verified: 2026-12-20
+
+  - slug: healthcare-clearinghouses
+    name: Healthcare clearinghouses
+    category: Data exchange
+    summary: A healthcare clearinghouse receives billing and administrative transactions from providers, checks and converts them into standard formats, and forwards them to health plans. Clearinghouses are HIPAA covered entities in their own right.
+    details:
+      layer: data_exchange
+      what_it_does: Translates, validates and routes eligibility checks, claims, claim status inquiries, prior authorization requests and remittance advice between providers and payers.
+      why_it_matters: A small number of large clearinghouses process a very large share of U.S. claims. The 2024 Change Healthcare cyberattack showed how disruption at one clearinghouse can halt payments and pharmacy claims for providers nationwide.
+      role_in_care_delivery: Sits in the middle of the revenue cycle and of pharmacy claims, linking thousands of providers with hundreds of payers.
+      related_systems:
+        - Practice management and revenue cycle systems
+        - Payer claims adjudication systems
+        - Pharmacy claims switches
+      patient_safety_considerations: An outage can delay prescription fills, prior authorizations and eligibility checks, and the resulting financial strain can affect provider capacity.
+      defensive_practices:
+        - Assess third-party concentration risk and maintain alternative connectivity
+        - Require multifactor authentication on all remote access
+        - Segment and monitor transaction processing environments
+        - Exercise recovery plans jointly with key customers
+      standards_and_resources:
+        - HIPAA Administrative Simplification transactions and code sets
+        - X12 005010 transactions
+        - NCPDP Telecommunication standard
+    sources: [cms-home, hhs-hipaa]
+    related:
+      - "REGULATED_BY regulation:hipaa-transactions-code-sets"
+      - standard:x12-transactions
+      - incident:change-healthcare-2024
+      - threat:third-party-compromise
+      - guidance:third-party-concentration-risk
+      - "PROTECTED_BY control:vendor-risk-management"
+    last_verified: 2026-12-20
+
+  - slug: fhir-apis
+    name: FHIR application programming interfaces
+    category: Data exchange
+    summary: FHIR APIs are web interfaces, built on the HL7 FHIR standard, that let apps and other systems request specific pieces of health data, such as medications or lab results, in a consistent format.
+    details:
+      layer: data_exchange
+      what_it_does: Exposes clinical and administrative data as FHIR resources over HTTPS, with authorization typically handled through SMART on FHIR and OAuth 2.0.
+      why_it_matters: ONC certification and CMS interoperability rules require standardised APIs so that patients can access their data with apps of their choice and payers and providers can exchange data, including for prior authorization.
+      role_in_care_delivery: Powers patient access apps, provider-facing SMART apps, payer-to-payer and provider access exchange, and population-level bulk data export.
+      related_systems:
+        - EHR systems and payer systems that host the APIs
+        - SMART on FHIR apps
+        - Bulk FHIR export clients
+        - API gateways and identity providers
+      patient_safety_considerations: Apps may display data incompletely or out of context; data provenance and currency should be visible to users.
+      defensive_practices:
+        - Enforce OAuth scopes and least privilege for app access
+        - Inventory registered apps and review their access
+        - Rate-limit and monitor APIs for scraping and abuse
+        - Test APIs for authorization flaws before release
+      standards_and_resources:
+        - HL7 FHIR R4 and the US Core Implementation Guide
+        - SMART App Launch and Bulk Data Access implementation guides
+        - ONC 45 CFR 170.315(g)(10) certification criterion
+        - CMS interoperability and prior authorization rules
+    sources: [hl7-fhir-spec, healthit-onc-api-criterion, cms-interoperability]
+    related:
+      - standard:hl7-fhir
+      - standard:smart-on-fhir
+      - standard:bulk-fhir
+      - "GUIDED_BY regulation:onc-hti-1"
+      - "GUIDED_BY regulation:cms-interoperability-patient-access-rule"
+      - "GUIDED_BY regulation:cms-interoperability-prior-authorization-rule"
+      - threat:data-exfiltration
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- Medical devices
+  - slug: iomt-devices
+    name: Internet of Medical Things (IoMT)
+    category: Medical devices
+    summary: The Internet of Medical Things is the growing set of networked medical devices, sensors and supporting systems in healthcare, from bedside monitors and infusion pumps to wearables and imaging equipment.
+    details:
+      layer: medical_device
+      what_it_does: Collects physiological data, delivers therapy or supports diagnosis while sending data to clinical systems, device management servers or cloud services.
+      why_it_matters: Connected devices improve data flow and remote care, but expand the attack surface. Many devices run older operating systems, have long service lives and cannot be patched without manufacturer validation.
+      role_in_care_delivery: Present in almost every care area; hospitals commonly operate large fleets of connected devices from many manufacturers.
+      related_systems:
+        - Infusion pumps, patient monitors and imaging equipment
+        - Device integration engines feeding the EHR
+        - Manufacturer cloud and remote service connections
+        - Clinical engineering asset management systems
+      patient_safety_considerations: A device compromise or malfunction can affect therapy or monitoring. Under the FD&C Act, devices are classified by risk (Class I, II or III), and since 2023 section 524B requires manufacturers of cyber devices to include cybersecurity information, including a software bill of materials, in premarket submissions.
+      defensive_practices:
+        - Keep a medical device inventory with software versions, network details and support status
+        - Segment device networks and restrict their communications
+        - Request and use manufacturer SBOMs and security documentation (such as the MDS2 form)
+        - Follow manufacturer guidance and coordinated vulnerability disclosure advisories
+        - Include security requirements in procurement
+        - Report device problems through FDA MedWatch / Medical Device Reporting channels
+      standards_and_resources:
+        - FDA premarket cybersecurity guidance and FD&C Act section 524B
+        - FDA postmarket cybersecurity guidance
+        - AAMI TIR57 and the IEC 81001-5-1 / IEC 80001-1 family
+        - HHS 405(d) HICP medical device practices
+    sources: [fda-device-cybersecurity, fda-premarket-cyber-guidance, fda-classify-device]
+    related:
+      - "REGULATED_BY regulation:fdca-524b-cyber-devices"
+      - "GUIDED_BY regulation:fda-postmarket-cybersecurity-guidance"
+      - threat:medical-device-vulnerabilities
+      - "PROTECTED_BY control:medical-device-inventory"
+      - "PROTECTED_BY control:sbom-management"
+      - "PROTECTED_BY control:clinical-engineering-it-collaboration"
+      - org:fda
+    last_verified: 2026-12-20
+
+  - slug: infusion-pumps
+    name: Infusion pumps
+    category: Medical devices
+    summary: Infusion pumps deliver fluids, medications and nutrition into a patient's body in controlled amounts. Modern "smart pumps" contain drug libraries that warn clinicians when a programmed dose falls outside safe limits.
+    details:
+      layer: medical_device
+      what_it_does: Delivers infusions at programmed rates and volumes, checks programming against a drug library, and in many hospitals communicates with servers for library updates and EHR integration.
+      why_it_matters: Infusion pumps are among the most widely used devices in hospitals and deliver high-risk medications. Errors and malfunctions can cause serious harm, and pumps have been the subject of FDA recalls and security advisories.
+      role_in_care_delivery: Used in intensive care, emergency, surgery, oncology and general wards, and in home infusion.
+      related_systems:
+        - Drug library management servers
+        - EHR and barcode medication administration (auto-programming)
+        - Pharmacy information systems
+      patient_safety_considerations: Drug library compliance, correct programming and alarm management are central. Infusion pumps are generally regulated as Class II devices; FDA expects manufacturers to address cybersecurity risks that could affect safe operation.
+      defensive_practices:
+        - Inventory pumps, firmware and drug library versions
+        - Place pump servers and pumps on segmented networks
+        - Control and validate drug library updates
+        - Track manufacturer advisories and apply validated updates
+      standards_and_resources:
+        - FDA infusion pump resources and premarket cybersecurity guidance
+        - ISMP guidance on smart pump use
+        - IEC 60601 series for medical electrical equipment
+    sources: [fda-device-cybersecurity, fda-mdr]
+    related:
+      - technology:iomt-devices
+      - "EXCHANGES_DATA_WITH technology:ehr-systems"
+      - threat:medical-device-vulnerabilities
+      - safety:medication-safety
+      - "PROTECTED_BY control:medical-device-inventory"
+      - "REGULATED_BY regulation:fdca-524b-cyber-devices"
+    last_verified: 2026-12-20
+
+  - slug: patient-monitoring
+    name: Patient monitoring systems
+    category: Medical devices
+    summary: Patient monitors measure vital signs such as heart rhythm, blood pressure and oxygen saturation, and central monitoring stations let nurses watch many patients at once and respond to alarms.
+    details:
+      layer: medical_device
+      what_it_does: Continuously or intermittently measures physiological parameters, raises alarms, and sends data to central stations, the EHR and alarm notification systems.
+      why_it_matters: Monitoring supports early detection of deterioration in intensive care, telemetry units and surgery. Alarm overload and missed alarms are well-documented safety problems.
+      role_in_care_delivery: Found at the bedside, in transport, in central monitoring rooms and increasingly in remote "tele-ICU" programmes.
+      related_systems:
+        - Central stations and alarm notification middleware
+        - Nurse call systems and staff mobile devices
+        - EHR device integration
+      patient_safety_considerations: Alarm safety is a Joint Commission National Patient Safety Goal topic. Network disruptions can interrupt central monitoring; units need a fallback plan for direct observation.
+      defensive_practices:
+        - Isolate monitoring networks and limit external connections
+        - Verify alarm delivery paths after any network change
+        - Inventory monitors and gateways with software versions
+        - Include monitoring in downtime exercises
+      standards_and_resources:
+        - IEC 60601-1-8 alarm systems standard
+        - IEEE 11073 point-of-care device communication
+        - FDA device cybersecurity resources
+    sources: [fda-device-cybersecurity, ahrq-psnet]
+    related:
+      - technology:iomt-devices
+      - technology:nurse-call-systems
+      - standard:ieee-11073
+      - safety:alarm-safety
+      - threat:medical-device-vulnerabilities
+      - "PROTECTED_BY control:network-segmentation"
+    last_verified: 2026-12-20
+
+  - slug: medical-imaging-equipment
+    name: Medical imaging equipment
+    category: Medical devices
+    summary: Medical imaging equipment such as CT and MRI scanners, X-ray, ultrasound and nuclear medicine systems produces images of the inside of the body for diagnosis and treatment planning.
+    details:
+      layer: medical_device
+      what_it_does: Acquires images, processes them on attached workstations and sends them to PACS using DICOM.
+      why_it_matters: Imaging is critical for time-sensitive diagnoses. Scanners are expensive, long-lived and often run embedded operating systems that the hospital cannot update directly.
+      role_in_care_delivery: Used in emergency departments, inpatient units, outpatient imaging centres and interventional procedures.
+      related_systems:
+        - PACS and radiology information systems
+        - Modality worklist servers
+        - Manufacturer remote service connections
+      patient_safety_considerations: Unavailability delays diagnosis; altered images or protocols could in principle mislead clinicians. Radiation dose settings must be protected from unauthorised change.
+      defensive_practices:
+        - Segment modalities and restrict remote service access to approved, monitored paths
+        - Inventory operating system versions and end-of-support dates
+        - Request SBOMs and security documentation at procurement
+        - Apply manufacturer-validated updates through clinical engineering
+      standards_and_resources:
+        - DICOM
+        - FDA premarket cybersecurity guidance
+        - IHE radiology profiles
+    sources: [fda-device-cybersecurity, fda-premarket-cyber-guidance]
+    related:
+      - "EXCHANGES_DATA_WITH technology:radiology-pacs"
+      - standard:dicom
+      - threat:legacy-systems
+      - threat:medical-device-vulnerabilities
+      - "PROTECTED_BY control:clinical-engineering-it-collaboration"
+    last_verified: 2026-12-20
+
+  - slug: implantable-devices
+    name: Implantable and wearable therapeutic devices
+    category: Medical devices
+    summary: Implantable devices such as pacemakers, defibrillators, insulin pumps and neurostimulators are placed in or worn on the body. Many now communicate wirelessly with programmers, home monitors and smartphone apps.
+    details:
+      layer: medical_device
+      what_it_does: Delivers therapy or monitoring continuously and transmits data for remote follow-up by the care team.
+      why_it_matters: These devices sustain or regulate vital functions and are often the highest-risk (Class III) devices. FDA has issued safety communications about cybersecurity vulnerabilities in some implantable and insulin delivery systems.
+      role_in_care_delivery: Supports chronic disease management with remote monitoring, reducing the need for clinic visits.
+      related_systems:
+        - Clinic programmers
+        - Home transmitters and smartphone apps
+        - Manufacturer remote monitoring services
+      patient_safety_considerations: Updates may require clinic visits and carry clinical risk; decisions about applying them involve the patient and clinician. FDA safety communications on such vulnerabilities have typically stated whether FDA was aware of any patient harm at the time; risks are evaluated under the manufacturer's quality system.
+      defensive_practices:
+        - Follow FDA safety communications and manufacturer advisories
+        - Track which patients carry affected devices so they can be contacted
+        - Protect remote monitoring portal accounts with strong authentication
+        - Educate patients on securing companion apps
+      standards_and_resources:
+        - FDA premarket and postmarket cybersecurity guidance
+        - FD&C Act section 524B
+    sources: [fda-device-cybersecurity, fda-classify-device]
+    related:
+      - technology:iomt-devices
+      - technology:remote-patient-monitoring
+      - "REGULATED_BY regulation:fdca-524b-cyber-devices"
+      - "GUIDED_BY regulation:fda-postmarket-cybersecurity-guidance"
+      - threat:medical-device-vulnerabilities
+    last_verified: 2026-12-20
+
+  - slug: medication-dispensing-cabinets
+    name: Automated medication dispensing cabinets
+    category: Medical devices
+    summary: Automated dispensing cabinets are computer-controlled storage units on hospital units that release medications to authorised staff for specific patients and track every removal.
+    details:
+      layer: medical_device
+      what_it_does: Stores medications securely, checks user identity and patient orders before releasing drugs, and records transactions for inventory and controlled substance accountability.
+      why_it_matters: Cabinets support timely medication access and controlled substance security. Overrides and outages can lead to errors or diversion.
+      role_in_care_delivery: Found on nursing units, emergency departments and operating rooms, linked to the pharmacy information system.
+      related_systems:
+        - Pharmacy information systems
+        - EHR medication orders
+        - Identity systems and biometric readers
+      patient_safety_considerations: Override use, look-alike/sound-alike drugs and stocking errors are known risks. Downtime plans must define access to critical medications without the cabinet's normal checks.
+      defensive_practices:
+        - Use individual credentials and review access regularly
+        - Monitor transaction data for diversion patterns
+        - Segment cabinet servers and keep them supported
+        - Test emergency access procedures
+      standards_and_resources:
+        - ISMP guidelines for safe use of automated dispensing cabinets
+        - DEA controlled substance recordkeeping requirements
+    sources: [ahrq-psnet, applied-insight-editorial]
+    related:
+      - "EXCHANGES_DATA_WITH technology:pharmacy-information-systems"
+      - safety:medication-safety
+      - guidance:controlled-substance-security
+      - threat:insider-misuse
+      - "PROTECTED_BY control:access-reviews"
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- Facility systems
+  - slug: building-automation
+    name: Building automation and facility control systems
+    category: Facility systems
+    summary: Building automation systems control heating, ventilation, air conditioning, pressure relationships, power and other utilities in healthcare buildings. In hospitals they help maintain safe environments for operating rooms, isolation rooms and pharmacies.
+    details:
+      layer: facility
+      what_it_does: Monitors and controls HVAC, air pressure, temperature, humidity, lighting, generators, medical gas alarms and other facility equipment.
+      why_it_matters: Environmental conditions affect infection prevention, sterile processing and medication storage. CMS Conditions of Participation and accreditation standards require hospitals to maintain the physical environment.
+      role_in_care_delivery: Supports every clinical area indirectly; failures can force operating rooms to close or patients to be moved.
+      related_systems:
+        - Generators and electrical distribution
+        - Medical gas systems
+        - Physical security and access control
+        - Vendor remote management services
+      patient_safety_considerations: Loss of negative pressure in isolation rooms or temperature control in operating rooms creates infection and safety risks.
+      defensive_practices:
+        - Separate facility control networks from clinical and business networks
+        - Remove default credentials and unused remote access
+        - Keep offline documentation of manual overrides
+        - Include facilities staff in cyber exercises
+      standards_and_resources:
+        - NIST SP 800-82 (operational technology security)
+        - CMS Conditions of Participation life safety requirements
+        - ASPR TRACIE utility failure resources
+    sources: [aspr-tracie, cisa-hph-sector]
+    related:
+      - guidance:critical-utilities-protection
+      - guidance:extreme-weather-utility-loss
+      - "REGULATED_BY regulation:cms-conditions-of-participation"
+      - safety:healthcare-associated-infections
+      - "PROTECTED_BY control:network-segmentation"
+    last_verified: 2026-12-20
+
+  - slug: nurse-call-systems
+    name: Nurse call and clinical communication systems
+    category: Facility systems
+    summary: Nurse call systems let patients summon help from their bed or bathroom, and clinical communication platforms route these calls, alarms and messages to the right staff member's phone or badge.
+    details:
+      layer: facility
+      what_it_does: Captures patient calls, staff emergency calls and device alarms and distributes them to staff devices, displays and escalation chains.
+      why_it_matters: Timely response to patients and alarms depends on these systems; failures are a direct safety concern.
+      role_in_care_delivery: Integrates patient rooms, patient monitors, real-time location systems and staff mobile devices.
+      related_systems:
+        - Patient monitoring and alarm middleware
+        - Real-time location systems
+        - Wi-Fi and telephony infrastructure
+        - Secure messaging apps
+      patient_safety_considerations: Delivery failures can be silent. Escalation rules and failover should be tested regularly.
+      defensive_practices:
+        - Monitor message delivery health and alert on failures
+        - Secure staff mobile devices with management and authentication
+        - Segment the system and control vendor remote access
+        - Practice manual rounding during outages
+      standards_and_resources:
+        - Joint Commission alarm management expectations
+        - UL 1069 standard for hospital signaling and nurse call equipment
+    sources: [ahrq-psnet, applied-insight-editorial]
+    related:
+      - "EXCHANGES_DATA_WITH technology:patient-monitoring"
+      - technology:real-time-location-systems
+      - safety:alarm-safety
+      - guidance:emergency-communications
+      - "PROTECTED_BY control:logging-monitoring"
+    last_verified: 2026-12-20
+
+  - slug: real-time-location-systems
+    name: Real-time location systems (RTLS)
+    category: Facility systems
+    summary: Real-time location systems use tags and sensors to track where equipment, staff and sometimes patients are within a facility.
+    details:
+      layer: facility
+      what_it_does: Locates tagged assets and people using Wi-Fi, Bluetooth, infrared or ultrasound, supporting equipment finding, workflow analysis, staff duress alerts and infant or wander protection.
+      why_it_matters: Hospitals spend significant time searching for equipment; RTLS also supports infection contact tracing and staff safety.
+      role_in_care_delivery: Integrates with nurse call, asset management, security and infant protection systems.
+      related_systems:
+        - Nurse call systems
+        - Clinical engineering asset management
+        - Security and infant abduction prevention systems
+      patient_safety_considerations: Tracking data about patients and staff is sensitive and must be governed; infant protection functions must be highly reliable.
+      defensive_practices:
+        - Limit access to location data and log its use
+        - Segment RTLS infrastructure
+        - Keep firmware supported and inventoried
+      standards_and_resources:
+        - Vendor security documentation
+        - HIPAA Security Rule for any patient-identifiable data
+    sources: [applied-insight-editorial, hhs-405d]
+    related:
+      - technology:nurse-call-systems
+      - guidance:infant-abduction-prevention
+      - guidance:workplace-violence-prevention
+      - "PROTECTED_BY control:asset-inventory"
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- Infrastructure
+  - slug: cloud-hosting
+    name: Cloud hosting and software as a service
+    category: Infrastructure
+    summary: Healthcare organisations increasingly run EHRs, imaging, analytics and business systems in vendor-hosted or public cloud environments rather than in their own data centres.
+    details:
+      layer: infrastructure
+      what_it_does: Provides computing, storage and software on demand, under shared responsibility models in which the provider secures the platform and the customer secures its configuration, identities and data.
+      why_it_matters: Cloud can improve scalability and resilience, but misconfiguration and concentration on a few providers create new risks. The July 2024 CrowdStrike update failure showed how a single vendor issue can disrupt many hospitals at once.
+      role_in_care_delivery: Hosts clinical, administrative, telehealth and data exchange systems for organisations of every size.
+      related_systems:
+        - Hosted EHRs and SaaS applications
+        - Identity providers
+        - Backup and disaster recovery services
+      patient_safety_considerations: Regional outages can affect many sites simultaneously; downtime plans should assume the cloud service may be unavailable.
+      defensive_practices:
+        - Sign business associate agreements with cloud providers handling PHI
+        - Monitor configuration posture continuously
+        - Enforce strong identity controls on cloud administration
+        - Keep independent backups and test cross-region or offline recovery
+      standards_and_resources:
+        - HHS OCR guidance on HIPAA and cloud computing
+        - NIST Cybersecurity Framework 2.0
+        - HHS Cybersecurity Performance Goals
+    sources: [hhs-hipaa, nist-csf]
+    related:
+      - threat:cloud-misconfiguration
+      - "PROTECTED_BY control:cloud-security-posture"
+      - "PROTECTED_BY control:business-associate-agreements"
+      - incident:crowdstrike-outage-2024
+      - guidance:third-party-concentration-risk
+    last_verified: 2026-12-20
+
+  - slug: identity-access-management
+    name: Identity and access management (IAM)
+    category: Infrastructure
+    summary: Identity and access management systems control who can sign in to which systems and what they can do. In healthcare they must balance strong security with clinicians' need for fast access at shared workstations.
+    details:
+      layer: infrastructure
+      what_it_does: Provides directories, single sign-on, multifactor authentication, privileged access management, provisioning and deprovisioning, and access certification.
+      why_it_matters: Stolen or weak credentials are among the most common ways attackers enter healthcare networks. Help desk password resets have also been targeted through social engineering.
+      role_in_care_delivery: Underpins access to the EHR, e-prescribing of controlled substances (which requires two-factor authentication under DEA rules), remote access and cloud services.
+      related_systems:
+        - Directories and identity providers
+        - Badge tap-and-go single sign-on
+        - Privileged access tools
+        - Human resources systems feeding joiner/mover/leaver events
+      patient_safety_considerations: Lockouts or slow log-in can delay care; break-glass access must exist and be audited.
+      defensive_practices:
+        - Require phishing-resistant multifactor authentication where feasible
+        - Manage privileged accounts separately and monitor their use
+        - Automate deprovisioning when staff leave
+        - Verify identity strictly before help desk resets
+      standards_and_resources:
+        - NIST SP 800-63 digital identity guidelines
+        - HHS Cybersecurity Performance Goals
+        - HHS 405(d) HICP
+    sources: [hhs-cpg, hhs-405d]
+    related:
+      - "PROTECTED_BY control:multifactor-authentication"
+      - "PROTECTED_BY control:privileged-access-management"
+      - "PROTECTED_BY control:identity-lifecycle"
+      - "PROTECTED_BY control:help-desk-verification"
+      - threat:credential-compromise
+      - threat:help-desk-social-engineering
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- Emerging technologies
+  - slug: ai-clinical-documentation
+    name: AI clinical documentation (ambient scribes)
+    category: Emerging technologies
+    summary: Ambient AI scribes listen to a clinical visit, with consent, and draft a clinical note for the clinician to review. They aim to reduce documentation burden, but their accuracy, privacy and fairness are still being evaluated.
+    details:
+      layer: emerging
+      what_it_does: Records and transcribes conversation, then uses language models to produce a draft note, orders or patient instructions that the clinician edits and signs.
+      why_it_matters: Documentation burden contributes to clinician burnout. Early evaluations suggest scribes may save time, but evidence on quality, safety and long-term effects is still limited.
+      role_in_care_delivery: Integrated with EHRs in ambulatory and some inpatient settings.
+      related_systems:
+        - EHR documentation modules
+        - Cloud AI services
+        - Audio capture devices and apps
+      patient_safety_considerations: Drafts can contain omissions, errors or fabricated content ("hallucinations"); clinician review is essential. Patients should be informed and consent obtained according to policy and state law. Performance may vary by accent, language or speech pattern, raising fairness concerns.
+      defensive_practices:
+        - Require clinician review and attestation of every note
+        - Assess vendors for data retention, model training use and BAA terms
+        - Govern AI tools through a clinical AI oversight committee
+        - Monitor accuracy and bias with ongoing audits
+      standards_and_resources:
+        - NIST AI Risk Management Framework
+        - ONC HTI-1 decision support intervention transparency provisions (where applicable)
+        - HIPAA Privacy and Security Rules
+    sources: [nist-ai-rmf, healthit-gov]
+    related:
+      - "USED_IN technology:ehr-systems"
+      - "GUIDED_BY regulation:onc-hti-1"
+      - "REGULATED_BY regulation:hipaa-privacy-rule"
+      - safety:health-it-safety
+      - "PROTECTED_BY control:vendor-risk-management"
+    last_verified: 2026-12-20
+
+  - slug: remote-patient-monitoring
+    name: Remote patient monitoring (RPM)
+    category: Emerging technologies
+    summary: Remote patient monitoring uses connected devices at home, such as blood pressure cuffs, glucose meters and weight scales, to send readings to the care team between visits.
+    details:
+      layer: emerging
+      what_it_does: Collects physiological data at home and transmits it to clinical dashboards where staff review trends and intervene.
+      why_it_matters: RPM may help manage chronic conditions like hypertension and heart failure. Medicare pays for RPM under specific billing codes, and federal oversight bodies have raised questions about programme integrity and evidence of benefit.
+      role_in_care_delivery: Extends care into the home and supports hospital-at-home and chronic care management.
+      related_systems:
+        - Cellular or Bluetooth home devices
+        - Vendor cloud platforms
+        - EHR integration
+        - Telehealth platforms
+      patient_safety_considerations: Data gaps, device accuracy and response times to abnormal readings must be defined. Patients need to understand RPM is not an emergency service.
+      defensive_practices:
+        - Assess vendor platforms and data flows
+        - Authenticate devices and encrypt transmissions
+        - Define escalation workflows and monitor data completeness
+      standards_and_resources:
+        - FDA device classification for monitoring devices
+        - CMS physician fee schedule RPM billing guidance
+        - IEEE 11073 personal health device standards
+    sources: [cms-home, fda-digital-health-coe]
+    related:
+      - technology:telehealth-platforms
+      - technology:hospital-at-home
+      - standard:ieee-11073
+      - condition:hypertension
+      - "PROTECTED_BY control:vendor-risk-management"
+    last_verified: 2026-12-20
+
+  - slug: predictive-analytics
+    name: Predictive analytics and clinical AI models
+    category: Emerging technologies
+    summary: Predictive models use patient data to estimate risks such as sepsis, deterioration or readmission, so clinicians can act earlier. Their value depends on validation in the local population and careful monitoring.
+    details:
+      layer: emerging
+      what_it_does: Applies statistical or machine learning models to EHR and device data to produce risk scores or alerts.
+      why_it_matters: Some widely deployed models have performed worse in external validation than reported by developers, and models can encode bias. Governance and transparency are therefore essential.
+      role_in_care_delivery: Embedded in EHR workflows, operational planning (bed management, staffing) and population health.
+      related_systems:
+        - Clinical decision support
+        - Data warehouses
+        - FDA-regulated AI-enabled device software (when it meets the device definition)
+      patient_safety_considerations: False negatives miss patients; false positives add alert fatigue. Models drift as practice and populations change. Some clinical decision software is regulated by FDA as a device; other software is exempt under criteria in the 21st Century Cures Act.
+      defensive_practices:
+        - Validate locally before deployment and monitor performance over time
+        - Evaluate subgroup performance for bias
+        - Document model sources, inputs and intended use (HTI-1 source attributes for certified health IT)
+        - Protect training data and model pipelines from tampering
+      standards_and_resources:
+        - NIST AI Risk Management Framework
+        - FDA AI-enabled medical devices list and guidance
+        - ONC HTI-1 decision support intervention requirements
+    sources: [nist-ai-rmf, fda-ai-enabled-devices, fda-device-software-functions]
+    related:
+      - technology:clinical-decision-support
+      - "GUIDED_BY regulation:onc-hti-1"
+      - safety:sepsis-recognition
+      - safety:diagnostic-safety
+      - org:fda
+    last_verified: 2026-12-20
+
+  - slug: precision-medicine
+    name: Precision medicine and genomics platforms
+    category: Emerging technologies
+    summary: Precision medicine tailors prevention and treatment to a person's genes, environment and lifestyle. Genomic testing platforms and data systems make this possible but raise particular privacy and data management questions.
+    details:
+      layer: emerging
+      what_it_does: Manages genomic sequencing results, variant interpretation, pharmacogenomic guidance and linkage to clinical records and research.
+      why_it_matters: Genomic data is used in cancer care, rare disease diagnosis and pharmacogenomics. It is highly identifying and relevant to relatives, so breaches have lasting consequences.
+      role_in_care_delivery: Connects laboratories, EHRs, clinical decision support and research programmes.
+      related_systems:
+        - Laboratory information systems
+        - EHR genomics modules
+        - Research data platforms and biobanks
+      patient_safety_considerations: Variant interpretations change over time; systems should support reclassification and recontact. Clinical utility varies by test.
+      defensive_practices:
+        - Apply strict access controls and encryption to genomic datasets
+        - Govern secondary use and research consent
+        - Assess direct-to-consumer and cloud genomics vendors carefully
+      standards_and_resources:
+        - HL7 FHIR Genomics reporting implementation guidance
+        - GINA (Genetic Information Nondiscrimination Act) protections
+        - NIH genomic data sharing policies
+    sources: [applied-insight-editorial, healthit-gov]
+    related:
+      - technology:laboratory-information-systems
+      - technology:clinical-decision-support
+      - org:nih
+      - threat:data-exfiltration
+      - "PROTECTED_BY control:encryption"
+    last_verified: 2026-12-20
+
+  - slug: robotic-surgery
+    name: Robotic-assisted surgery systems
+    category: Emerging technologies
+    summary: Robotic-assisted surgical systems let surgeons control instruments through a console, with magnified 3D views. The surgeon remains in control; the robot translates hand movements into precise instrument motions.
+    details:
+      layer: emerging
+      what_it_does: Provides surgeon consoles, patient-side robotic arms and vision systems, with data logging and, for some systems, network connectivity for service and analytics.
+      why_it_matters: Use has grown across many procedure types. Evidence of benefit compared with conventional approaches varies by procedure, and systems are high-cost, regulated medical devices.
+      role_in_care_delivery: Used in hospital operating rooms and some ambulatory surgery centres.
+      related_systems:
+        - Operating room integration and video systems
+        - Manufacturer remote service connections
+        - Surgical scheduling and EHR documentation
+      patient_safety_considerations: Training, credentialing and device malfunctions are recognised safety issues; adverse events are reported to FDA through Medical Device Reporting. Remote telesurgery over long distances remains largely experimental.
+      defensive_practices:
+        - Segment operating room device networks
+        - Control and monitor manufacturer remote access
+        - Include surgical robots in the medical device inventory
+      standards_and_resources:
+        - FDA device regulation and Medical Device Reporting
+        - FDA premarket cybersecurity guidance
+    sources: [fda-mdr, fda-device-cybersecurity]
+    related:
+      - technology:iomt-devices
+      - safety:surgical-safety-checklist
+      - "REGULATED_BY regulation:fdca-524b-cyber-devices"
+      - "PROTECTED_BY control:medical-device-inventory"
+    last_verified: 2026-12-20
+
+  - slug: hospital-at-home
+    name: Hospital-at-home programmes
+    category: Emerging technologies
+    summary: Hospital-at-home programmes provide acute, hospital-level care to selected patients in their own homes, using in-person visits, remote monitoring and telehealth. CMS created an Acute Hospital Care at Home waiver in 2020, which Congress has extended several times.
+    details:
+      layer: emerging
+      what_it_does: Combines patient selection criteria, daily clinical visits, remote monitoring, mobile diagnostics and rapid escalation pathways.
+      why_it_matters: May expand capacity and suit patient preferences; the continuation of Medicare payment depends on legislative extensions of the waiver, so check its current status.
+      role_in_care_delivery: Operated by hospitals for conditions such as heart failure, pneumonia and COPD exacerbations.
+      related_systems:
+        - Remote patient monitoring platforms
+        - Telehealth platforms
+        - Mobile EHR access and logistics systems
+      patient_safety_considerations: Requires reliable escalation, home safety assessment and contingency plans for connectivity or power loss.
+      defensive_practices:
+        - Secure home devices and staff mobile devices
+        - Provide backup communication methods
+        - Document clear data ownership with technology partners
+      standards_and_resources:
+        - CMS Acute Hospital Care at Home programme materials (QualityNet)
+    sources: [cms-hospital-at-home]
+    related:
+      - technology:remote-patient-monitoring
+      - technology:telehealth-platforms
+      - facility:general-acute-care-hospital
+      - payer:medicare
+      - condition:copd
+    last_verified: 2026-12-20
+
+  - slug: digital-therapeutics
+    name: Digital therapeutics and software as a medical device
+    category: Emerging technologies
+    summary: Digital therapeutics are software programs, usually apps, intended to prevent, manage or treat a medical condition. When software meets the legal definition of a device, FDA regulates it as software as a medical device.
+    details:
+      layer: emerging
+      what_it_does: Delivers therapeutic interventions such as cognitive behavioural therapy, substance use treatment support or diabetes coaching, sometimes on prescription.
+      why_it_matters: Software can reach patients at scale, but evidence quality varies, and coverage and payment pathways are still developing.
+      role_in_care_delivery: Used alongside conventional care, often integrated with remote monitoring and clinician dashboards.
+      related_systems:
+        - Smartphone platforms
+        - Vendor cloud services
+        - EHR integration and FHIR APIs
+      patient_safety_considerations: FDA applies a risk-based approach; some wellness and low-risk apps fall under enforcement discretion. Apps not covered by HIPAA may still be subject to the FTC Health Breach Notification Rule.
+      defensive_practices:
+        - Review app privacy practices and data sharing
+        - Request SBOMs and vulnerability disclosure policies from vendors
+        - Verify FDA status claims where relevant
+      standards_and_resources:
+        - FDA device software functions guidance
+        - FTC Health Breach Notification Rule
+        - FD&C Act section 524B for cyber devices
+    sources: [fda-device-software-functions, fda-digital-health-coe, ntia-sbom]
+    related:
+      - "REGULATED_BY regulation:ftc-health-breach-notification-rule"
+      - "REGULATED_BY regulation:fdca-524b-cyber-devices"
+      - technology:fhir-apis
+      - condition:depression
+      - "PROTECTED_BY control:sbom-management"
+    last_verified: 2026-12-20

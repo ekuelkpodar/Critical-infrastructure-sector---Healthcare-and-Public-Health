@@ -1,0 +1,387 @@
+table: incidents
+# Historical healthcare and public health incidents summarized from official and organizational public
+# reporting, for lessons learned by defenders, planners and clinicians. Only facts with a high degree
+# of confidence are listed under documented_facts; anything uncertain is under unknowns or omitted.
+# No affected-record counts or dollar figures are given. No attacker techniques are described.
+# URLs checked 2026-12-20. Sites marked "403 to automated clients" refuse scripted requests from the
+# verification environment; for those, an Internet Archive capture with HTTP 200 was confirmed.
+sources:
+  - {slug: hhs-ocr-change-healthcare-faq, name: Change Healthcare Cybersecurity Incident Frequently Asked Questions, publisher: HHS Office for Civil Rights, url: "https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-frequently-asked-questions/index.html", license: U.S. Government work (public domain), access_method: manual, notes: "Site returns HTTP 403 to automated clients; Internet Archive capture with HTTP 200 confirmed (December 2026)."}
+  - {slug: nao-wannacry, name: "Investigation: WannaCry cyber attack and the NHS", publisher: National Audit Office (UK), url: "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/", license: Open Government Licence v3.0, access_method: manual}
+  - {slug: uhs-statement-2020, name: Statement from Universal Health Services (IT security incident), publisher: Universal Health Services, url: "https://uhs.com/news/statement-from-universal-health-services/", license: Public web pages, access_method: manual, notes: "Site returns HTTP 403 to automated clients; Internet Archive capture with HTTP 200 confirmed (December 2026)."}
+  - {slug: ascension-cyber-event, name: Cybersecurity Event Update, publisher: Ascension, url: "http://web.archive.org/web/20250314122847/https://about.ascension.org/cybersecurity-event", license: Public web pages, access_method: manual, notes: "Internet Archive capture of 14 March 2025. The original page (about.ascension.org/cybersecurity-event) returned HTTP 404 when checked on 2026-12-20, so the archived copy is cited."}
+  - {slug: cisa-crowdstrike-alert, name: Widespread IT Outage Due to CrowdStrike Update, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/news-events/alerts/2024/07/19/widespread-it-outage-due-crowdstrike-update", license: U.S. Government work (public domain), access_method: manual, notes: "Site returns HTTP 403 to automated clients; Internet Archive capture with HTTP 200 confirmed (December 2026)."}
+  - {slug: cdc-han-iv-pd-shortage, name: "Shortage of IV and Peritoneal Dialysis Solutions (Health Alert Network advisory and updates)", publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/healthcare-associated-infections/bulletins/shortage-of-iv-and-peritoneal-dialysis-solutions.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: synnovis-cyber-update, name: Synnovis June 2024 Cyber Incident Updates, publisher: Synnovis Group LLP, url: "https://synnoviscyberupdate.co.uk/", license: Public web pages, access_method: manual}
+  - {slug: hhs-ocr-anthem, name: Anthem resolution agreement, publisher: HHS Office for Civil Rights, url: "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/anthem/index.html", license: U.S. Government work (public domain), access_method: manual, notes: "Site returns HTTP 403 to automated clients; Internet Archive capture with HTTP 200 confirmed (December 2026)."}
+  - {slug: hse-conti-pir, name: "Conti cyber attack on the HSE - Independent post incident review", publisher: Health Service Executive (Ireland), url: "https://about.hse.ie/publications/conti-cyber-attack-on-the-hse-independent-post-incident-review/", license: Public web pages, access_method: manual, notes: "Review prepared by PwC for the HSE Board; published December 2021."}
+  - {slug: cdc-mmwr-dallas-ebola, name: "Ebola Virus Disease Cluster in the United States - Dallas County, Texas, 2014 (MMWR 63(46))", publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6346a11.htm", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-mmwr-dallas-ebola-contacts, name: "Addressing Needs of Contacts of Ebola Patients During an Investigation of an Ebola Cluster in the United States - Dallas, Texas, 2014 (MMWR 64(5))", publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6405a2.htm", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-cisplatin-importation-letter, name: "Temporary Importation of CISplatin Injection to Address Drug Shortage (Dear Healthcare Professional letter, 30 August 2023)", publisher: U.S. Food and Drug Administration (letter from Fresenius Kabi USA), url: "https://www.fda.gov/media/172528/download", license: Public document hosted by FDA, access_method: manual}
+  - {slug: fda-drug-shortages, name: Drug Shortages, publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/drugs/drug-safety-and-availability/drug-shortages", license: U.S. Government work (public domain), access_method: manual}
+items:
+  - slug: change-healthcare-2024
+    name: Change Healthcare cyberattack (2024)
+    category: Cyber attacks
+    summary: A ransomware attack on Change Healthcare, a UnitedHealth Group subsidiary that processes a large share of U.S. claims and pharmacy transactions, disrupted payments and prescriptions for providers nationwide and showed how concentrated healthcare's administrative infrastructure has become.
+    date: "2024-02-21"
+    incident_category: Cyber attack
+    investigation_status: HHS Office for Civil Rights investigation opened March 2024; outcome not stated here
+    official_url: "https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-frequently-asked-questions/index.html"
+    details:
+      documented_facts:
+        - The incident was disclosed in February 2024; UnitedHealth Group reported it in a filing with the U.S. Securities and Exchange Commission.
+        - Change Healthcare is a subsidiary of UnitedHealth Group (part of Optum).
+        - UnitedHealth Group confirmed that the attack involved ransomware.
+        - Claims processing, eligibility checks, payments and pharmacy transaction processing were disrupted for many providers and pharmacies across the United States.
+        - The HHS Office for Civil Rights opened an investigation in March 2024 and published frequently asked questions about HIPAA breach notification responsibilities related to the incident.
+        - Federal agencies, including CMS, announced measures to help affected providers with cash flow.
+      consequences: Widespread delays in claims payment and prescription processing; financial strain on physician practices, pharmacies and hospitals; large-scale exposure of protected health information; national attention to concentration risk in healthcare clearinghouses.
+      findings:
+        - The incident showed that the failure of a single clearinghouse can disrupt revenue and pharmacy operations across the whole sector.
+        - Many providers lacked a ready alternate connection for claims and eligibility.
+        - Congressional hearings in 2024 examined the incident, including the use of multifactor authentication on remote access.
+      unknowns:
+        - The full findings of the HHS Office for Civil Rights investigation are not summarized here.
+        - Final counts of affected individuals and total costs change over time; consult official sources.
+      remediation: Change Healthcare restored services in stages during 2024 and provided temporary funding assistance to providers. Many organizations reviewed clearinghouse dependencies and established alternate connections.
+    lessons:
+      - {lesson: "Map dependencies on clearinghouses and other shared administrative services, and set up tested alternate routes for claims, eligibility and pharmacy transactions.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Require multifactor authentication on all remote access and externally facing systems, consistent with the HHS Cybersecurity Performance Goals.", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "Include financial continuity, such as access to emergency cash, in business continuity planning for a prolonged revenue disruption.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Clarify in business associate agreements who notifies patients and regulators after a vendor breach.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [hhs-ocr-change-healthcare-faq, hhs-hipaa, hhs-cpg, cisa-stopransomware]
+    related: ["threat:ransomware", "threat:third-party-compromise", "technology:healthcare-clearinghouses", "guidance:third-party-concentration-risk", "guidance:revenue-cycle-continuity", "control:multifactor-authentication", "journey:claims-adjudication-appeals", "sector:financial-services"]
+    last_verified: 2026-12-20
+
+  - slug: wannacry-nhs-2017
+    name: WannaCry ransomware and the NHS (2017)
+    category: Cyber attacks
+    summary: A global ransomware outbreak in May 2017 disrupted parts of the National Health Service in England, leading to cancelled appointments and diverted ambulances, and became a landmark case for patching and cyber resilience in healthcare.
+    date: "2017-05-12"
+    incident_category: Cyber attack
+    investigation_status: UK National Audit Office investigation published October 2017
+    official_url: "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/"
+    details:
+      documented_facts:
+        - WannaCry was released worldwide on Friday 12 May 2017 and encrypted data on infected computers while demanding a ransom.
+        - The National Audit Office described it as the largest cyber attack to have affected the NHS in England.
+        - NHS trusts, primary care practices and other NHS organizations were affected; some appointments and operations were cancelled and some patients had to travel further to emergency departments.
+        - The NAO reported that the Department of Health had been warned about cyber risks to the NHS about a year before the attack.
+        - The spread of the malware was halted when a security researcher activated a "kill switch".
+        - The NAO published its investigation on 27 October 2017; the Department of Health and Social Care published a separate lessons learned review in 2018.
+      consequences: Disruption to clinical services and administration across parts of the NHS in England, and a substantial national program of cybersecurity investment afterwards.
+      findings:
+        - The NAO found that affected organizations had unpatched or unsupported Windows operating systems, and that the attack could have been prevented by basic IT security practices.
+        - Local organizations had not always acted on national guidance, and accountability for cybersecurity at local level was unclear.
+        - The national response showed gaps in incident plans and in communication with local organizations.
+      unknowns:
+        - The NAO noted that the full extent of disruption to patient care was not known with certainty.
+      remediation: NHS bodies strengthened national cyber incident response arrangements, invested in security monitoring and patching, and expanded guidance and assurance for local organizations.
+    lessons:
+      - {lesson: "Maintain an accurate inventory of systems and keep operating systems supported and patched, prioritizing known exploited vulnerabilities.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Define clear local accountability for cybersecurity and for acting on national alerts.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Exercise cyber incident response plans across organizations, including communication when email and networks are unavailable.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Plan for clinical continuity, including ambulance diversion and appointment rescheduling, during IT disruption.", kind: safety_lesson, evidence_status: verified}
+    sources: [nao-wannacry, cisa-stopransomware]
+    related: ["threat:ransomware", "threat:legacy-systems", "control:patch-management", "control:asset-inventory", "control:incident-response-plans", "guidance:emergency-communications", "control:network-segmentation"]
+    last_verified: 2026-12-20
+
+  - slug: universal-health-services-2020
+    name: Universal Health Services IT security incident (2020)
+    category: Cyber attacks
+    summary: An IT security incident at Universal Health Services in September 2020 led the company to suspend user access to IT applications across its U.S. facilities, which continued care using established downtime and offline documentation processes.
+    date: "2020-09-27"
+    incident_category: Cyber attack
+    investigation_status: Company statements and SEC filings published; no public government investigation report identified
+    official_url: "https://uhs.com/news/statement-from-universal-health-services/"
+    details:
+      documented_facts:
+        - UHS reported an IT security incident in the early morning hours of 27 September 2020.
+        - The company suspended user access to information technology applications related to its operations in the United States.
+        - UHS stated that its facilities continued to provide care using established back-up processes, including offline documentation methods.
+        - UHS engaged third-party IT and forensic vendors and later reported that IT applications had been restored at its acute care and behavioral health hospitals.
+        - Widespread media reporting at the time associated the incident with Ryuk ransomware; CISA, the FBI and HHS issued a joint advisory on ransomware activity targeting the healthcare sector in October 2020.
+      consequences: Weeks of electronic system downtime across many hospitals and behavioral health facilities, with manual workarounds for documentation, results and orders, and financial impact reported in later company filings.
+      findings:
+        - The incident demonstrated the value of practiced downtime procedures across a multi-state health system.
+        - Restoring a large enterprise's applications took weeks, longer than typical downtime planning assumptions.
+      unknowns:
+        - The company's statements did not publicly name the ransomware involved or the initial means of access.
+      remediation: UHS restored systems in phases and reported strengthening its IT security.
+    lessons:
+      - {lesson: "Downtime procedures and offline documentation that staff already know allow care to continue during an enterprise-wide outage.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Plan and exercise for downtime lasting weeks, including result delivery and back-entry of records.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Act on sector-wide threat advisories and share indicators through Health-ISAC and government partners.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [uhs-statement-2020, cisa-stopransomware, health-isac]
+    related: ["threat:ransomware", "threat:ehr-outage", "control:downtime-procedures", "guidance:ehr-downtime-planning", "control:information-sharing", "facility:psychiatric-hospital"]
+    last_verified: 2026-12-20
+
+  - slug: scripps-health-2021
+    name: Scripps Health cyberattack (2021)
+    category: Cyber attacks
+    summary: A ransomware attack on Scripps Health in San Diego in spring 2021 took electronic systems offline for several weeks, disrupting appointments and diverting some emergency patients, and was followed by patient data breach notifications.
+    date: "2021"
+    incident_category: Cyber attack
+    investigation_status: Organization notifications published; no public government investigation report identified
+    official_url: null
+    details:
+      documented_facts:
+        - Scripps Health, a San Diego health system, experienced a ransomware attack that became public in early May 2021.
+        - Electronic systems, including access to the electronic health record, were taken offline for several weeks and clinicians used downtime procedures.
+        - Some patients were diverted to other hospitals and some appointments were rescheduled.
+        - Scripps later notified patients that files containing some patient information had been taken.
+      consequences: Weeks of disrupted operations, patient inconvenience and diversion, and a data breach requiring notification to patients and regulators.
+      findings:
+        - Like other health systems, Scripps had to operate on paper for an extended period, testing downtime readiness.
+      unknowns:
+        - An official public report on causes was not identified; detailed findings are not summarized here.
+        - Exact detection date is reported differently in secondary sources and is therefore given only as the year.
+      remediation: Systems were restored in stages; the organization notified affected patients and offered support services.
+    lessons:
+      - {lesson: "Prepare for extended downtime with communication plans for patients about rescheduled care and portal unavailability.", kind: safety_lesson, evidence_status: preliminary}
+      - {lesson: "Coordinate diversion and patient transfer plans with regional partners and EMS before an incident.", kind: safety_lesson, evidence_status: preliminary}
+      - {lesson: "Protect backups and test restoration so that recovery time matches clinical needs.", kind: defensive_recommendation, evidence_status: unverified}
+    sources: [cisa-stopransomware, hhs-ocr-breach-portal, hhs-405d]
+    related: ["threat:ransomware", "threat:data-exfiltration", "control:offline-backups", "guidance:ehr-downtime-planning", "guidance:healthcare-coalitions", "journey:breach-response"]
+    last_verified: 2026-12-20
+
+  - slug: ascension-2024
+    name: Ascension ransomware attack (2024)
+    category: Cyber attacks
+    summary: A ransomware attack detected in May 2024 disrupted electronic health records and other systems across Ascension, one of the largest U.S. nonprofit health systems, for several weeks.
+    date: "2024-05-08"
+    incident_category: Cyber attack
+    investigation_status: Organization updates published; no public government investigation report identified
+    official_url: "https://about.ascension.org/cybersecurity-event"
+    details:
+      documented_facts:
+        - Ascension detected unusual activity on select technology network systems on 8 May 2024 and later described the event as a ransomware incident.
+        - Access to the electronic health record and some other systems was disrupted, and facilities used downtime procedures.
+        - Some hospitals diverted emergency medical services and some elective procedures were paused.
+        - Ascension notified law enforcement and government partners, including the FBI, CISA and HHS.
+        - Ascension reported restoring electronic health record access across its markets in June 2024 and later reported that some patient information had been taken.
+      consequences: Weeks of EHR downtime across many hospitals in multiple states, with delays and manual workarounds in medication administration, results and documentation, and later breach notifications.
+      findings:
+        - Clinicians publicly described the strain of operating on paper for an extended period, underscoring the patient safety dimension of cyber incidents.
+      unknowns:
+        - A detailed public root cause report has not been identified; specifics of initial access are not summarized here.
+      remediation: Ascension restored systems in phases, offered credit monitoring to affected people and worked with third-party experts on recovery.
+    lessons:
+      - {lesson: "Treat prolonged EHR downtime as a patient safety risk, with downtime kits, read-only data access and pharmacy and laboratory workflows ready.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Back-entry and reconciliation of records after restoration need dedicated staffing and planning.", kind: safety_lesson, evidence_status: preliminary}
+      - {lesson: "Security awareness and endpoint protections reduce the chance that a single compromised workstation leads to enterprise-wide disruption.", kind: defensive_recommendation, evidence_status: unverified}
+    sources: [ascension-cyber-event, cisa-stopransomware, hhs-405d]
+    related: ["threat:ransomware", "threat:ehr-outage", "control:downtime-procedures", "guidance:ehr-downtime-planning", "safety:health-it-safety", "technology:ehr-systems", "control:endpoint-detection-response"]
+    last_verified: 2026-12-20
+
+  - slug: crowdstrike-outage-2024
+    name: CrowdStrike Falcon update outage (2024)
+    category: IT outages
+    summary: On 19 July 2024 a faulty configuration update to CrowdStrike's Falcon sensor for Windows caused affected computers to crash worldwide; it was not a cyberattack, but hospitals were among the many organizations whose systems were disrupted.
+    date: "2024-07-19"
+    incident_category: IT outage
+    investigation_status: Vendor root cause analysis published; CISA alert issued 19 July 2024
+    official_url: "https://www.cisa.gov/news-events/alerts/2024/07/19/widespread-it-outage-due-crowdstrike-update"
+    details:
+      documented_facts:
+        - On 19 July 2024 CrowdStrike released a configuration update for its Falcon sensor on Windows hosts that caused affected systems to crash.
+        - CISA stated that the outage was not the result of a cyberattack and warned that threat actors were exploiting the event for phishing and other malicious activity.
+        - Mac and Linux hosts were not affected by the faulty update.
+        - Hospitals and health systems, along with airlines, banks and many other sectors, reported disruption to computers, scheduling and clinical systems.
+        - CrowdStrike published a preliminary post-incident review and later a root cause analysis.
+      consequences: Same-day disruption to scheduling, clinical workstations and some procedures at affected healthcare organizations, with recovery requiring hands-on remediation of many individual devices.
+      findings:
+        - A single widely deployed security product update can affect many organizations simultaneously, a form of concentration risk.
+        - Recovery depended on the ability to reach and fix endpoints manually, including encrypted devices requiring recovery keys.
+      unknowns:
+        - The full extent of clinical impact across healthcare is not publicly quantified in official sources.
+      remediation: CrowdStrike reverted the update and published remediation steps; the company announced changes to its testing and staged deployment processes.
+    lessons:
+      - {lesson: "Include non-malicious IT failures, such as faulty vendor updates, in downtime and continuity planning; not every outage is a cyberattack.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Keep recovery keys and administrative credentials accessible through an out-of-band method so endpoints can be restored when central systems are down.", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "Ask critical vendors about staged deployment and rollback practices as part of third-party risk management.", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "Expect opportunistic phishing during major outages and warn staff to use only official vendor guidance.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [cisa-crowdstrike-alert, hhs-405d, health-isac]
+    related: ["threat:software-supply-chain", "threat:third-party-compromise", "threat:phishing", "guidance:third-party-concentration-risk", "control:vendor-risk-management", "control:downtime-procedures", "sector:information-technology"]
+    last_verified: 2026-12-20
+
+  - slug: baxter-north-cove-2024
+    name: Baxter North Cove plant and IV fluid shortage (2024)
+    category: Supply disruptions
+    summary: Flooding from Hurricane Helene in late September 2024 halted production at Baxter's North Cove facility in Marion, North Carolina, the largest U.S. manufacturer of IV and peritoneal dialysis solutions, causing nationwide shortages and conservation measures.
+    date: "2024"
+    incident_category: Supply disruption
+    investigation_status: Federal response documented by CDC, FDA and HHS; no investigation report applicable
+    official_url: "https://www.cdc.gov/healthcare-associated-infections/bulletins/shortage-of-iv-and-peritoneal-dialysis-solutions.html"
+    details:
+      documented_facts:
+        - Hurricane Helene caused extensive damage to the southeastern United States over several days in late September 2024.
+        - The storm affected Baxter International's North Cove facility in North Carolina, described by CDC as the largest manufacturer of peritoneal dialysis and intravenous solutions in the United States, halting production.
+        - CDC issued a Health Alert Network health advisory urging providers to assess supplies, conserve IV solutions and plan mitigation strategies.
+        - FDA took actions including temporary importation of products and extended use dates for some products after reviewing stability data.
+        - HHS coordinated federal efforts to increase supply.
+      consequences: Hospitals and dialysis providers nationwide conserved IV fluids, changed clinical protocols and in some cases postponed elective procedures.
+      findings:
+        - Heavy reliance on a single manufacturing site for an essential, low-cost product created national vulnerability.
+        - Clinical conservation strategies, such as oral hydration and reviewing IV fluid orders, helped stretch supplies.
+      unknowns:
+        - The full clinical impact of the shortage on patients has not been quantified in official sources.
+      remediation: Baxter restored production in phases, FDA facilitated temporary importation and extended dating, and health systems revised conservation protocols and supply planning.
+    lessons:
+      - {lesson: "Identify critical single-source products and the manufacturing sites behind them, including exposure to natural hazards.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Prepare clinical conservation protocols for essential supplies before a shortage occurs, governed by a multidisciplinary group.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Monitor FDA and CDC shortage communications and coordinate with healthcare coalitions on allocation.", kind: safety_lesson, evidence_status: verified}
+    sources: [cdc-han-iv-pd-shortage, fda-drug-shortages, aspr-tracie]
+    related: ["guidance:drug-device-supply-resilience", "guidance:extreme-weather-utility-loss", "segment:pharmaceutical-supply", "category:medical-materials", "facility:dialysis-facility", "sector:critical-manufacturing"]
+    last_verified: 2026-12-20
+
+  - slug: synnovis-2024
+    name: Synnovis pathology ransomware attack (2024)
+    category: Cyber attacks
+    summary: A ransomware attack on Synnovis, a pathology partnership serving NHS trusts in south east London, on 3 June 2024 disrupted blood testing and transfusion services, leading to postponed procedures and appointments.
+    date: "2024-06-03"
+    incident_category: Cyber attack
+    investigation_status: Forensic investigation reported concluded in 2025 by Synnovis; data notifications completed November 2025
+    official_url: "https://synnoviscyberupdate.co.uk/"
+    details:
+      documented_facts:
+        - On 3 June 2024 Synnovis, a pathology partnership between Guy's and St Thomas' NHS Foundation Trust, King's College Hospital NHS Foundation Trust and SYNLAB, was the victim of a ransomware attack.
+        - The attack affected almost all Synnovis IT systems and interrupted many pathology services.
+        - Synnovis contacted the National Crime Agency, the National Cyber Security Centre and the Information Commissioner's Office.
+        - Stolen data was published by the criminals on 20 June 2024; Synnovis obtained an injunction to limit further publication.
+        - Synnovis reported that access to all services available before the attack was restored by late autumn 2024.
+      consequences: Postponed operations and outpatient appointments at affected London NHS trusts, constraints on blood transfusion services and calls for blood donations, and exposure of data.
+      findings:
+        - A single shared pathology provider was a critical dependency for multiple hospital trusts and primary care.
+        - Laboratory services are essential to surgery, emergency care and transfusion, so their loss quickly affects clinical capacity.
+      unknowns:
+        - Detailed causes and the full extent of patient harm have not been summarized in an official public report identified here.
+      remediation: Synnovis rebuilt its IT infrastructure, restored services over the following months and worked with affected organizations on data notifications.
+    lessons:
+      - {lesson: "Treat laboratory and pathology services as critical third parties, with contingency arrangements for testing and blood products.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Plan manual or alternate workflows for urgent testing and transfusion compatibility when laboratory systems are down.", kind: safety_lesson, evidence_status: preliminary}
+      - {lesson: "Include shared service providers in regional exercises and incident communication plans.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [synnovis-cyber-update, cisa-stopransomware, health-isac]
+    related: ["threat:ransomware", "threat:third-party-compromise", "technology:laboratory-information-systems", "facility:clinical-laboratory", "guidance:third-party-concentration-risk", "category:laboratories-blood-pharmaceuticals"]
+    last_verified: 2026-12-20
+
+  - slug: anthem-breach-2015
+    name: Anthem data breach (2015)
+    category: Data breaches
+    summary: A cyberattack on health insurer Anthem, disclosed in February 2015, exposed the personal information of a very large number of people and led to a major HIPAA settlement with the HHS Office for Civil Rights in 2018.
+    date: "2015"
+    incident_category: Data breach
+    investigation_status: HHS Office for Civil Rights investigation resolved with a resolution agreement and corrective action plan (October 2018)
+    official_url: "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/anthem/index.html"
+    details:
+      documented_facts:
+        - Anthem disclosed in February 2015 that attackers had gained access to systems containing member and employee information.
+        - The HHS Office for Civil Rights investigated and announced a resolution agreement with Anthem in October 2018, then described as the largest HIPAA settlement to date.
+        - OCR reported that the attackers gained access after at least one employee of an Anthem subsidiary responded to a spear-phishing email.
+        - OCR's investigation found that Anthem had failed to conduct an enterprise-wide risk analysis and had insufficient procedures to regularly review information system activity, among other issues.
+      consequences: Exposure of names, dates of birth, Social Security numbers and other information for a large population of current and former members, notification obligations and regulatory and legal consequences.
+      findings:
+        - OCR cited failures related to enterprise-wide risk analysis, review of information system activity, response to a detected security incident and access controls.
+      unknowns:
+        - Attribution statements by non-OCR parties are not summarized here.
+      remediation: Anthem agreed to a corrective action plan under the OCR resolution agreement and strengthened its security program.
+    lessons:
+      - {lesson: "Conduct and maintain an accurate, enterprise-wide HIPAA security risk analysis.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Regularly review information system activity and respond promptly to detected security incidents.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Train staff to recognize and report phishing, and layer email security controls behind training.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [hhs-ocr-anthem, hhs-hipaa, hhs-ocr-breach-portal]
+    related: ["threat:phishing", "threat:data-exfiltration", "control:risk-analysis", "control:logging-monitoring", "control:email-security", "regulation:hipaa-security-rule", "segment:health-insurance"]
+    last_verified: 2026-12-20
+
+  - slug: hse-ireland-2021
+    name: HSE Ireland Conti ransomware attack (2021)
+    category: Cyber attacks
+    summary: A Conti ransomware attack on Ireland's Health Service Executive in May 2021 led to a nationwide shutdown of its IT systems; an independent post-incident review by PwC is one of the most detailed public analyses of a healthcare cyberattack.
+    date: "2021-05-14"
+    incident_category: Cyber attack
+    investigation_status: Independent post-incident review (PwC) published December 2021
+    official_url: "https://about.hse.ie/publications/conti-cyber-attack-on-the-hse-independent-post-incident-review/"
+    details:
+      documented_facts:
+        - The Conti ransomware was executed on HSE systems on 14 May 2021, and the HSE shut down its national IT systems in response.
+        - The HSE Board commissioned an independent post-incident review, carried out by PwC and published in December 2021.
+        - The review found that the attackers had gained access about two months before the ransomware was executed, beginning with a malicious email attachment.
+        - The review found that warning signs and alerts in the period before the attack were not acted on effectively.
+        - Clinical services across Ireland were disrupted, with hospitals reverting to paper processes for weeks.
+      consequences: Prolonged disruption to hospital and community services nationally, with diagnostics, radiology and appointments particularly affected, and exposure of data.
+      findings:
+        - The review described a frail IT estate, low cybersecurity maturity and an absence of a single accountable owner for cybersecurity at senior level.
+        - Incident response and recovery were hindered by the lack of an effective, rehearsed cyber response plan.
+        - The review made recommendations on governance, a dedicated cybersecurity function, monitoring and a transformation of the IT estate.
+      unknowns:
+        - Detailed technical indicators in the review are not summarized here.
+      remediation: The HSE accepted the review's recommendations, appointed cybersecurity leadership and invested in a multi-year cybersecurity and IT transformation program.
+    lessons:
+      - {lesson: "Assign clear senior accountability and board oversight for cybersecurity.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Ensure security alerts are monitored around the clock and escalated, so early warning signs lead to action.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Prepare and rehearse a cyber incident response plan integrated with emergency management.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Plan for weeks of clinical operation on paper, including diagnostics and radiology workflows.", kind: safety_lesson, evidence_status: verified}
+    sources: [hse-conti-pir, cisa-stopransomware, hhs-405d]
+    related: ["threat:ransomware", "threat:phishing", "control:cybersecurity-governance", "control:logging-monitoring", "control:incident-response-plans", "guidance:cyber-recovery-planning", "control:endpoint-detection-response"]
+    last_verified: 2026-12-20
+
+  - slug: dallas-ebola-2014
+    name: Dallas Ebola virus disease cluster (2014)
+    category: Infectious disease responses
+    summary: In September-October 2014 the first imported Ebola virus disease case diagnosed in the United States was identified in Dallas, and two nurses who cared for the patient were infected, prompting major changes in U.S. hospital preparedness for high-consequence infections.
+    date: "2014-09-30"
+    incident_category: Infectious disease response
+    investigation_status: CDC investigation summarized in MMWR (November 2014 and February 2015)
+    official_url: "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6346a11.htm"
+    details:
+      documented_facts:
+        - On 25 September 2014 a man who had arrived from Liberia five days earlier went to a Dallas County emergency department with fever and other symptoms and was discharged.
+        - He returned by ambulance on 28 September; on 30 September testing confirmed Ebola, the first imported Ebola virus infection diagnosed in the United States.
+        - The patient died on 8 October 2014.
+        - Two nurses who had cared for him were confirmed to have Ebola on 11 October and 15 October 2014.
+        - Public health officials monitored all identified contacts for 21 days; by 7 November all had completed monitoring, and no additional cases were found among them.
+        - During the investigation CDC developed new infection control guidance and guidance for assessing potential Ebola exposure.
+      consequences: Two healthcare worker infections, intense public concern, and national reassessment of emergency department screening, personal protective equipment and hospital readiness for high-consequence infectious diseases.
+      findings:
+        - CDC reported that the two nurses had used PPE without reported exposures, which led to monitoring of all healthcare workers with any contact regardless of PPE use.
+        - The response included consultation with area hospitals, an EMS transport plan, local laboratory testing capacity and training of healthcare workers on PPE.
+      unknowns:
+        - The precise way the nurses were infected was not determined in the MMWR report.
+      remediation: CDC issued updated PPE guidance and the federal government established a tiered network of hospitals for Ebola and other special pathogens; hospitals strengthened travel screening and isolation practices.
+    lessons:
+      - {lesson: "Ask about travel history and use triage screening to identify, isolate and inform for patients who may have high-consequence infections.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Train and supervise staff on donning and doffing PPE, with trained observers for high-risk care.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Coordinate EMS transport, laboratory testing and waste handling plans with public health before a case arrives.", kind: safety_lesson, evidence_status: verified}
+    sources: [cdc-mmwr-dallas-ebola, cdc-mmwr-dallas-ebola-contacts, cdc-home]
+    related: ["guidance:pandemic-preparedness", "program:laboratory-response-network", "program:nndss", "category:emergency-medical-services", "safety:healthcare-associated-infections", "org:cdc"]
+    last_verified: 2026-12-20
+
+  - slug: oncology-drug-shortage-2023
+    name: Cisplatin and carboplatin shortage (2023)
+    category: Supply disruptions
+    summary: In 2023 shortages of the widely used chemotherapy drugs cisplatin and carboplatin forced U.S. oncologists to prioritize patients and led FDA to allow temporary importation of unapproved foreign supplies.
+    date: "2023"
+    incident_category: Supply disruption
+    investigation_status: FDA shortage response documented; shortages later resolved
+    official_url: "https://www.fda.gov/media/172528/download"
+    details:
+      documented_facts:
+        - Cisplatin and carboplatin, generic platinum-based chemotherapy drugs, were in shortage in the United States in 2023.
+        - The shortage followed a halt in production at a major manufacturing plant in India that supplied the U.S. market, after quality problems were identified.
+        - FDA permitted temporary importation of cisplatin not approved in the United States from other manufacturers to address the shortage.
+        - A Dear Healthcare Professional letter dated 30 August 2023 described temporary importation of a cisplatin injection manufactured in India and marketed in Europe, coordinated with FDA.
+      consequences: Oncology practices and hospitals rationed or substituted therapies, delayed some treatments and devoted significant effort to sourcing supply.
+      findings:
+        - Generic sterile injectable drugs with low prices and few manufacturers are prone to shortages when a single plant has quality problems.
+        - Temporary importation provided short-term relief but did not address underlying market fragility.
+      unknowns:
+        - Measured patient outcome effects of the shortage are not summarized here.
+      remediation: Supply improved after additional production and imports; federal agencies and Congress examined policy options to strengthen generic drug supply chains.
+    lessons:
+      - {lesson: "Identify critical generic drugs with concentrated manufacturing and plan clinical prioritization frameworks before shortages occur.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Use ethics consultation and transparent criteria when allocating scarce therapies.", kind: safety_lesson, evidence_status: preliminary}
+      - {lesson: "Monitor FDA shortage information and supplier notices and verify labeling differences of imported products before use.", kind: safety_lesson, evidence_status: verified}
+    sources: [fda-cisplatin-importation-letter, fda-drug-shortages]
+    related: ["guidance:drug-device-supply-resilience", "guidance:crisis-standards-of-care", "segment:pharmaceutical-supply", "safety:medication-safety", "org:fda", "category:laboratories-blood-pharmaceuticals"]
+    last_verified: 2026-12-20

@@ -1,0 +1,676 @@
+table: guidance_topics
+# Protective principles and organizational checklists for physical security, emergency preparedness
+# and resilience in healthcare and public health settings. Educational only. Checklists support
+# discussion and planning; completing one does not demonstrate compliance with the CMS Emergency
+# Preparedness Rule, Joint Commission standards, OSHA requirements or any other obligation.
+# Nothing here describes vulnerabilities of real sites or how to defeat security measures.
+# URLs checked 2026-12-20. Sites marked "403 to automated clients" refuse scripted requests from the
+# verification environment; for those, a recent HTTP 200 capture in the Internet Archive was confirmed.
+sources:
+  - {slug: cms-ep-rule-page, name: Emergency Preparedness Rule, publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-emergency-preparedness", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: tracie-cms-ep-rule, name: CMS Emergency Preparedness Rule resources, publisher: ASPR TRACIE, url: "https://asprtracie.hhs.gov/cmsrule", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: tracie-hcc-resources, name: Healthcare Coalition resources, publisher: ASPR TRACIE, url: "https://asprtracie.hhs.gov/hcc-resources", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: tracie-topic-collections, name: ASPR TRACIE Topic Collections, publisher: ASPR TRACIE, url: "https://asprtracie.hhs.gov/technical-resources/topic-collection", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: aspr-hpp, name: Hospital Preparedness Program, publisher: Administration for Strategic Preparedness and Response (HHS), url: "https://aspr.hhs.gov/HealthCareReadiness/HPP/Pages/default.aspx", license: U.S. Government work (public domain), access_method: manual, notes: "Site returns HTTP 403 to automated clients; Internet Archive capture with HTTP 200 confirmed (2026)."}
+  - {slug: emsa-hics, name: Hospital Incident Command System (HICS) resources, publisher: California Emergency Medical Services Authority, url: "https://emsa.ca.gov/disaster-medical-services-division-hospital-incident-command-system-resources/", license: Public web pages (HICS materials free to use), access_method: manual}
+  - {slug: fema-nims, name: National Incident Management System, publisher: Federal Emergency Management Agency, url: "https://www.fema.gov/emergency-managers/nims", license: U.S. Government work (public domain), access_method: manual, notes: "Site returns HTTP 403 to automated clients; Internet Archive capture with HTTP 200 confirmed (2026)."}
+  - {slug: nasem-csc-2012, name: "Crisis Standards of Care: A Systems Framework for Catastrophic Disaster Response (2012)", publisher: National Academies of Sciences, Engineering, and Medicine (Institute of Medicine), url: "https://nap.nationalacademies.org/catalog/13351/crisis-standards-of-care-a-systems-framework-for-catastrophic-disaster-response", license: National Academies Press terms (free PDF), access_method: manual}
+  - {slug: nasem-csc-2009, name: "Guidance for Establishing Crisis Standards of Care for Use in Disaster Situations (2009)", publisher: National Academies of Sciences, Engineering, and Medicine (Institute of Medicine), url: "https://nap.nationalacademies.org/catalog/12749/guidance-for-establishing-crisis-standards-of-care-for-use-in-disaster-situations", license: National Academies Press terms (free PDF), access_method: manual}
+  - {slug: osha-healthcare-wpv, name: "Healthcare - Workplace Violence", publisher: Occupational Safety and Health Administration, url: "https://www.osha.gov/healthcare/workplace-violence", license: U.S. Government work (public domain), access_method: manual, notes: "Site returns HTTP 403 to automated clients; Internet Archive capture with HTTP 200 confirmed (2026)."}
+  - {slug: osha-3148, name: "Guidelines for Preventing Workplace Violence for Healthcare and Social Service Workers (OSHA 3148)", publisher: Occupational Safety and Health Administration, url: "https://www.osha.gov/sites/default/files/publications/osha3148.pdf", license: U.S. Government work (public domain), access_method: manual, notes: "Site returns HTTP 403 to automated clients; Internet Archive capture with HTTP 200 confirmed (2026)."}
+  - {slug: jc-wpv-r3, name: "R3 Report Issue 30: Workplace Violence Prevention Standards", publisher: The Joint Commission, url: "https://jointcommission.org/standards/r3-report/r3-report-issue-30-workplace-violence-prevention-standards/", license: Public web pages (standards copyrighted, summarised only), access_method: manual, notes: "Site returns HTTP 403 to automated clients; most recent Internet Archive capture with HTTP 200 is from 2025, so the address may have moved."}
+  - {slug: cisa-active-shooter, name: Active Shooter Preparedness, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/topics/physical-security/active-shooter-preparedness", license: U.S. Government work (public domain), access_method: manual, notes: "Site returns HTTP 403 to automated clients; Internet Archive capture with HTTP 200 confirmed (2026)."}
+  - {slug: dea-diversion, name: Diversion Control Division, publisher: Drug Enforcement Administration, url: "https://www.deadiversion.usdoj.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ncmec, name: National Center for Missing & Exploited Children, publisher: National Center for Missing & Exploited Children, url: "https://www.missingkids.org/", license: Public web pages, access_method: manual}
+  - {slug: cdc-pandemic-flu, name: Pandemic Influenza, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/pandemic-flu/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-drug-shortages, name: Drug Shortages, publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/drugs/drug-safety-and-availability/drug-shortages", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: onc-safer-guides, name: SAFER Guides (Safety Assurance Factors for EHR Resilience), publisher: Assistant Secretary for Technology Policy / Office of the National Coordinator for Health IT, url: "https://www.healthit.gov/topic/safety/safer-guides", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ---------------------------------------------------------------- physical security
+  - slug: workplace-violence-prevention
+    name: Workplace violence prevention
+    module: physical-security
+    category: Workforce protection
+    summary: A managed program that prevents, reports and responds to violence against healthcare workers, treating it as a safety hazard rather than "part of the job".
+    details:
+      principles:
+        - Leadership owns the program and gives it resources, with workers involved in its design
+        - Risks are assessed by unit and setting, since emergency, behavioral health and home care settings differ
+        - Every incident, including verbal threats, is reported without blame and analysed
+        - Prevention combines environmental design, administrative practices and training
+        - Staff affected by violence receive support and follow-up
+      checklist:
+        - Is there a written workplace violence prevention program with an accountable leader?
+        - Has a worksite risk analysis been completed and reviewed on a schedule?
+        - Can staff report incidents easily, and do reports reach a group that acts on them?
+        - Are incident data analysed for trends and used to change practices?
+        - Is training on recognizing and de-escalating aggression provided to staff who need it?
+        - Are post-incident support, debriefing and medical follow-up available?
+        - Is the program coordinated with security, human resources and local law enforcement?
+      training_points:
+        - Early warning signs of escalating behavior and de-escalation basics
+        - How and where to report incidents and threats, including verbal abuse
+        - How to summon help quickly and what to expect when help arrives
+        - Available support services after an incident
+        - In the United States, Joint Commission workplace violence prevention requirements for accredited hospitals took effect January 2022; OSHA publishes voluntary guidelines for healthcare and social service settings
+    sources: [osha-healthcare-wpv, osha-3148, jc-wpv-r3, aspr-tracie]
+    related: ["GUIDED_BY regulation:joint-commission-accreditation", "org:joint-commission", "guidance:active-threat-preparedness", "guidance:visitor-management", "guidance:workforce-resilience", "safety:just-culture"]
+    last_verified: 2026-12-20
+
+  - slug: hospital-access-control
+    name: Hospital access control
+    module: physical-security
+    category: Access
+    summary: Balancing an open, welcoming hospital with protection of patients, staff and sensitive areas by controlling who can enter which spaces and when.
+    details:
+      principles:
+        - Zones of increasing protection, from public areas to restricted clinical and support spaces
+        - Access is granted by role and removed promptly when no longer needed
+        - Identification is visible and verified, for staff, contractors and vendors
+        - Access controls must never block emergency egress or delay patient care
+        - Physical access and IT identity management share the same identity lifecycle where possible
+      checklist:
+        - Are restricted areas (pharmacy, nurseries, data rooms, utility spaces) defined and documented?
+        - Are badges issued, reviewed and revoked through a defined process tied to human resources?
+        - Are after-hours entry points limited and managed?
+        - Are access exceptions and failures reviewed regularly?
+        - Is the access approach reviewed with fire and life-safety requirements?
+      training_points:
+        - Wearing identification and challenging unfamiliar people politely or reporting them
+        - Not allowing others to follow through controlled doors
+        - Reporting lost badges immediately
+    sources: [aspr-tracie, tracie-topic-collections]
+    related: ["control:identity-lifecycle", "control:access-reviews", "technology:real-time-location-systems", "guidance:visitor-management", "guidance:infant-abduction-prevention", "facility:general-acute-care-hospital"]
+    last_verified: 2026-12-20
+
+  - slug: infant-abduction-prevention
+    name: Infant and pediatric abduction prevention
+    module: physical-security
+    category: Patient protection
+    summary: Layered practices in maternity, newborn and pediatric units that protect infants and children and allow a fast, rehearsed response if a child may be missing.
+    details:
+      principles:
+        - Parents and staff are partners; families are educated on admission
+        - Staff identification is distinctive and verified before any infant is handed over
+        - Units have controlled access and the ability to secure quickly
+        - A missing-infant response is written, rehearsed and coordinated with security and law enforcement
+        - Electronic tagging, where used, supplements procedures rather than replacing them
+      checklist:
+        - Is there a written infant security plan for maternity, newborn and pediatric areas?
+        - Are parents told how to recognize authorized staff and when an infant may leave the room?
+        - Are matching identification procedures used for mothers and infants?
+        - Is the missing-infant response drilled, with results reviewed?
+        - Are tagging and alarm systems tested and alarms responded to every time?
+      training_points:
+        - Verifying staff identity before releasing an infant
+        - Immediate actions and roles when a child may be missing
+        - Why every alarm must be treated as real
+        - The National Center for Missing & Exploited Children publishes guidance for healthcare professionals on infant abduction prevention
+    sources: [ncmec, aspr-tracie]
+    related: ["guidance:hospital-access-control", "guidance:visitor-management", "facility:childrens-hospital", "facility:general-acute-care-hospital", "safety:alarm-safety"]
+    last_verified: 2026-12-20
+
+  - slug: controlled-substance-security
+    name: Controlled substance security and diversion prevention
+    module: physical-security
+    category: Pharmacy and medications
+    summary: Protecting controlled substances from theft and diversion across ordering, storage, dispensing, administration and waste, which protects patients, staff and the community.
+    details:
+      principles:
+        - Secure storage with access limited to authorized roles
+        - Every movement of a controlled substance is recorded and reconciled
+        - Data from dispensing cabinets and records are analysed for unusual patterns
+        - Diversion is treated as both a patient safety and a workforce health issue
+        - An interdisciplinary diversion committee oversees the program
+      checklist:
+        - Is there a controlled substance diversion prevention program with clear ownership?
+        - Are counts, discrepancies and waste witnessed and reconciled promptly?
+        - Are dispensing cabinet reports reviewed for anomalies on a schedule?
+        - Are investigations, reporting obligations and employee assistance pathways defined?
+        - Are DEA registration, recordkeeping and loss-reporting obligations understood and assigned?
+      training_points:
+        - Signs that may indicate diversion and how to raise concerns confidentially
+        - Correct witnessing and waste procedures
+        - Resources for staff experiencing substance use problems
+    sources: [dea-diversion, ahrq-psnet]
+    related: ["technology:medication-dispensing-cabinets", "technology:pharmacy-information-systems", "safety:medication-safety", "threat:insider-misuse", "facility:retail-pharmacy"]
+    last_verified: 2026-12-20
+
+  - slug: active-threat-preparedness
+    name: Active threat preparedness
+    module: physical-security
+    category: Emergency response
+    summary: Planning, training and coordination so that staff can protect themselves and patients during an active assailant event in a setting where many people cannot evacuate on their own.
+    details:
+      principles:
+        - Plans address patients who cannot move, including those in surgery, intensive care and behavioral health
+        - Staff know immediate protective options and how to alert others
+        - Plans are coordinated in advance with local law enforcement and emergency medical services
+        - Recovery planning covers reunification, mental health support and resumption of care
+        - Threat assessment processes help identify concerning behavior before violence occurs
+      checklist:
+        - Does the emergency operations plan include an active threat annex?
+        - Has the plan been reviewed with local law enforcement and EMS?
+        - Are alerting methods and plain-language announcements defined?
+        - Is staff training provided and refreshed, with exercises appropriate to clinical areas?
+        - Are post-event support, family reunification and business recovery addressed?
+      training_points:
+        - Recognizing and reporting concerning behavior
+        - Immediate protective actions and how they apply in clinical areas
+        - How to communicate with responders when they arrive
+        - CISA publishes active shooter preparedness resources usable by healthcare facilities
+    sources: [cisa-active-shooter, aspr-tracie, tracie-topic-collections]
+    related: ["guidance:workplace-violence-prevention", "guidance:hospital-incident-command-system", "guidance:emergency-communications", "regulation:cms-emergency-preparedness-rule", "sector:emergency-services"]
+    last_verified: 2026-12-20
+
+  - slug: visitor-management
+    name: Visitor management
+    module: physical-security
+    category: Access
+    summary: Welcoming families and visitors, who are part of healing, while knowing who is in the building and keeping vulnerable patients safe.
+    details:
+      principles:
+        - Visiting policies support patient- and family-centered care
+        - Identification and badging scale up in sensitive units and during heightened risk
+        - Policies can be tightened quickly during emergencies, outbreaks or threats
+        - Staff are empowered to ask questions and request help
+      checklist:
+        - Is there a written visitor policy, with unit-specific provisions for maternity, pediatrics and behavioral health?
+        - Can visitor restrictions be changed and communicated quickly?
+        - Are vendor and contractor visits managed through a defined process?
+        - Are visitor-related incidents tracked and reviewed?
+      training_points:
+        - Applying visitor policies consistently and courteously
+        - When and how to involve security
+        - Communicating restrictions during outbreaks or emergencies
+    sources: [aspr-tracie]
+    related: ["guidance:hospital-access-control", "guidance:infant-abduction-prevention", "guidance:workplace-violence-prevention", "guidance:pandemic-preparedness"]
+    last_verified: 2026-12-20
+
+  - slug: critical-utilities-protection
+    name: Protecting critical utilities and building systems
+    module: physical-security
+    category: Facility systems
+    summary: Keeping electricity, water, medical gases, heating, ventilation and building controls protected and backed up, because patient care depends on them every minute.
+    details:
+      principles:
+        - Utilities are mapped to the clinical services that depend on them
+        - Emergency power and alternate water sources are tested under realistic conditions
+        - Utility spaces and building automation systems are protected physically and digitally
+        - Facilities, clinical engineering, IT and emergency management plan together
+        - Dependencies on outside utilities and suppliers are known and discussed with them
+      checklist:
+        - Is there a current inventory of utility systems and the clinical areas they serve?
+        - Are generators, transfer switches and fuel supplies tested and documented?
+        - Are alternate sources of water and medical gases planned?
+        - Are building automation systems included in the cybersecurity program and network segmentation?
+        - Are utility failures part of the hazard vulnerability analysis and exercises?
+      training_points:
+        - What to do in clinical areas when power, water or medical gases fail
+        - Identifying outlets and equipment on emergency power
+        - Reporting utility problems promptly
+    sources: [aspr-tracie, cms-ep-rule-page]
+    related: ["technology:building-automation", "control:network-segmentation", "guidance:extreme-weather-utility-loss", "regulation:cms-emergency-preparedness-rule", "sector:energy", "sector:water-and-wastewater"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- emergency preparedness
+  - slug: hospital-incident-command-system
+    name: Hospital Incident Command System (HICS)
+    module: emergency-preparedness
+    category: Incident management
+    summary: A standard way of organizing a hospital's response to any emergency, with clear roles, objectives and communication, compatible with the National Incident Management System.
+    details:
+      principles:
+        - One incident commander with a scalable structure for operations, planning, logistics and finance
+        - Written job action sheets so anyone assigned a role knows what to do
+        - Incident action plans set objectives for each operational period
+        - The same structure is used for all hazards, from cyberattacks to floods to surges
+        - Compatibility with NIMS allows coordination with public agencies and coalitions
+      checklist:
+        - Is HICS (or an equivalent NIMS-compatible system) adopted in the emergency operations plan?
+        - Are leaders trained for the roles they would likely fill?
+        - Is there a designated command center, with a backup location?
+        - Are job action sheets and forms current and accessible offline?
+        - Are command roles exercised, including for prolonged IT outages?
+      training_points:
+        - Purpose of incident command and the main HICS roles
+        - How to receive an assignment and use a job action sheet
+        - Reporting information up through the command structure
+        - HICS materials are maintained by the California Emergency Medical Services Authority
+    sources: [emsa-hics, fema-nims, aspr-tracie]
+    related: ["regulation:cms-emergency-preparedness-rule", "guidance:emergency-communications", "guidance:surge-capacity-planning", "guidance:cyber-recovery-planning", "course:emergency-preparedness-hospitals"]
+    last_verified: 2026-12-20
+
+  - slug: surge-capacity-planning
+    name: Surge capacity planning
+    module: emergency-preparedness
+    category: Capacity
+    summary: Planning how a hospital and its community expand care for a sudden increase in patients, considering space, staff, supplies and systems together.
+    details:
+      principles:
+        - Surge is planned along a continuum from conventional to contingency to crisis care
+        - Space, staff and supplies ("the three S's") and systems are planned together
+        - Triggers for escalation and de-escalation are defined in advance
+        - Regional coordination shares load across facilities
+        - Patient safety and documentation continue during surge
+      checklist:
+        - Are surge triggers and escalation steps written into the emergency operations plan?
+        - Have alternate care spaces been identified and assessed?
+        - Are staffing options (cross-training, credentialing of volunteers, agency staff) planned?
+        - Are supply caches and par levels planned for surge?
+        - Is surge planning coordinated with the regional healthcare coalition?
+      training_points:
+        - How a hospital moves from conventional to contingency operations
+        - Working in expanded or unfamiliar care areas safely
+        - Who decides on escalation and how staff are informed
+    sources: [aspr-tracie, nasem-csc-2012, aspr-hpp]
+    related: ["guidance:crisis-standards-of-care", "guidance:healthcare-coalitions", "guidance:mass-casualty-triage", "program:hospital-preparedness-program", "guidance:pandemic-preparedness"]
+    last_verified: 2026-12-20
+
+  - slug: healthcare-coalitions
+    name: Healthcare coalitions
+    module: emergency-preparedness
+    category: Regional coordination
+    summary: Regional partnerships of hospitals, public health, emergency medical services, emergency management and other providers that plan and respond together, supported in the United States by ASPR's Hospital Preparedness Program.
+    details:
+      principles:
+        - Preparedness is regional; no single facility can absorb a major event alone
+        - Members share situational awareness, resources and plans
+        - Coalitions coordinate rather than command their members
+        - Exercises and planning include long-term care, dialysis, home health and other providers
+      checklist:
+        - Does the organization participate actively in its regional healthcare coalition?
+        - Are coalition contacts and communication channels in the emergency plan?
+        - Does the facility take part in coalition exercises and after-action reviews?
+        - Are mutual aid, patient movement and resource-sharing arrangements understood?
+      training_points:
+        - What a healthcare coalition is and who belongs
+        - How the facility shares information with the coalition during an event
+        - CMS Emergency Preparedness Rule expectations for collaboration with community partners
+    sources: [aspr-hpp, tracie-hcc-resources, aspr-tracie]
+    related: ["program:hospital-preparedness-program", "org:aspr", "regulation:pahpa", "guidance:community-resilience", "guidance:surge-capacity-planning", "category:public-health"]
+    last_verified: 2026-12-20
+
+  - slug: evacuation-shelter-in-place
+    name: Evacuation and shelter-in-place
+    module: emergency-preparedness
+    category: Patient movement
+    summary: Deciding whether to stay or go, and doing either safely, for patients who often depend on staff, equipment and medications to survive.
+    details:
+      principles:
+        - Decisions are based on predefined criteria and current information
+        - Patients are prioritized and tracked throughout any move
+        - Receiving facilities, transport and medical records are arranged in advance
+        - Sheltering in place requires sustaining power, water, supplies and staff
+      checklist:
+        - Does the plan define criteria and authority for evacuation and shelter-in-place decisions?
+        - Are patient tracking methods available that work without the EHR?
+        - Are transport agreements and receiving facilities identified, including for specialized patients?
+        - Is equipment for moving non-ambulatory patients available and staff trained to use it?
+        - Are sheltering supplies sufficient for the planned duration?
+      training_points:
+        - Horizontal and vertical evacuation concepts
+        - Patient tracking and handoff of essential information
+        - Staff roles when sheltering in place
+        - The CMS Emergency Preparedness Rule requires evacuation and shelter-in-place policies
+    sources: [cms-ep-rule-page, tracie-cms-ep-rule, aspr-tracie]
+    related: ["regulation:cms-emergency-preparedness-rule", "guidance:extreme-weather-utility-loss", "guidance:hospital-incident-command-system", "facility:skilled-nursing-facility", "sector:transportation-systems"]
+    last_verified: 2026-12-20
+
+  - slug: emergency-communications
+    name: Emergency communications
+    module: emergency-preparedness
+    category: Communication
+    summary: Reliable ways to reach staff, patients, families, partners and authorities during an emergency, including when phones, email or the network are down.
+    details:
+      principles:
+        - A written communication plan with current contact information
+        - Redundant channels that do not depend on a single network or vendor
+        - Pre-approved messages and plain language
+        - Information sharing with public health and coalitions in line with privacy law
+      checklist:
+        - Is the communication plan current, with contact lists reviewed on a schedule?
+        - Are backup methods (radios, satellite phones, runners, out-of-band messaging) available and tested?
+        - Can staff be reached if corporate email and directories are unavailable?
+        - Are message templates prepared for common scenarios, including cyber incidents?
+        - Is there a process for sharing patient information during emergencies consistent with HIPAA?
+      training_points:
+        - Where to find emergency contact information offline
+        - How to use backup communication devices
+        - Who speaks to the media and the public
+        - A communication plan is one of the four core elements of the CMS Emergency Preparedness Rule
+    sources: [cms-ep-rule-page, tracie-cms-ep-rule, hhs-hipaa]
+    related: ["regulation:cms-emergency-preparedness-rule", "regulation:hipaa-privacy-rule", "guidance:hospital-incident-command-system", "guidance:ehr-downtime-planning", "sector:communications"]
+    last_verified: 2026-12-20
+
+  - slug: mass-casualty-triage
+    name: Mass casualty triage and response
+    module: emergency-preparedness
+    category: Patient care
+    summary: Sorting and treating large numbers of injured or ill people quickly and fairly, with hospitals and EMS working from shared plans.
+    details:
+      principles:
+        - Triage is a dynamic process repeated as conditions change
+        - Hospitals coordinate with EMS on patient distribution across facilities
+        - Patient identification and tracking continue under pressure
+        - Family assistance and reunification are planned
+      checklist:
+        - Does the plan include a mass casualty annex with activation criteria?
+        - Are triage areas, flow and supplies defined?
+        - Are patient tracking methods available without electronic systems?
+        - Is the plan exercised with EMS and the healthcare coalition?
+        - Are family reunification and mental health support planned?
+      training_points:
+        - Principles of triage categories used locally
+        - Roles in the emergency department and receiving areas
+        - Documentation and tracking during surge
+    sources: [aspr-tracie, tracie-topic-collections]
+    related: ["category:emergency-medical-services", "guidance:surge-capacity-planning", "guidance:healthcare-coalitions", "category:mass-fatality-management", "sector:emergency-services"]
+    last_verified: 2026-12-20
+
+  - slug: pandemic-preparedness
+    name: Pandemic and infectious disease preparedness
+    module: emergency-preparedness
+    category: Infectious disease
+    summary: Preparing health systems for outbreaks and pandemics, including identification and isolation of patients, protection of staff, supplies and sustained operations over months.
+    details:
+      principles:
+        - Plans address identification, isolation and notification of public health (identify, isolate, inform)
+        - Staff protection includes training on personal protective equipment and supply resilience
+        - Plans cover a sustained event, not only a short surge
+        - Close coordination with public health authorities and laboratories
+      checklist:
+        - Is there an infectious disease or pandemic annex in the emergency plan?
+        - Are screening, isolation and notification processes defined and exercised?
+        - Are PPE stocks, alternate suppliers and conservation strategies planned?
+        - Are staffing contingencies planned for high absenteeism?
+        - Are links with the local health department and public health laboratory current?
+      training_points:
+        - Recognizing patients who may have a high-consequence infection
+        - Donning and doffing PPE correctly
+        - Reporting obligations to public health
+    sources: [cdc-pandemic-flu, cdc-home, aspr-tracie]
+    related: ["program:nndss", "program:laboratory-response-network", "condition:influenza", "condition:covid-19", "incident:dallas-ebola-2014", "guidance:medical-countermeasure-dispensing"]
+    last_verified: 2026-12-20
+
+  - slug: medical-countermeasure-dispensing
+    name: Medical countermeasure dispensing
+    module: emergency-preparedness
+    category: Public health response
+    summary: Getting vaccines, antivirals, antibiotics and other medical countermeasures to people quickly during a public health emergency, through public health points of dispensing and partners.
+    details:
+      principles:
+        - Plans connect national stockpiles, state and local distribution, and dispensing sites
+        - Dispensing models include public sites, closed sites for employers and partners, and pharmacies
+        - Prioritization follows public health guidance and law
+        - Tracking of what was dispensed supports safety monitoring
+      checklist:
+        - Does the organization know its role in local countermeasure distribution plans?
+        - Are staff and family prophylaxis plans in place to sustain operations?
+        - Are receiving, storage (including cold chain) and security of countermeasures planned?
+        - Is documentation of dispensing linked to immunization information systems where applicable?
+      training_points:
+        - How countermeasures move from the stockpile to the public
+        - Screening and documentation at a dispensing site
+        - Liability protections under the PREP Act in declared emergencies
+    sources: [cdc-home, aspr-tracie]
+    related: ["program:strategic-national-stockpile", "program:immunization-programs", "regulation:prep-act", "facility:public-health-department", "facility:retail-pharmacy"]
+    last_verified: 2026-12-20
+
+  - slug: crisis-standards-of-care
+    name: Crisis standards of care
+    module: emergency-preparedness
+    category: Ethics and allocation
+    summary: Planned, ethical and legally grounded approaches for when resources are so scarce that usual standards of care cannot be maintained, as described by the National Academies.
+    details:
+      principles:
+        - Fairness, a duty to care, stewardship of resources, transparency, consistency and proportionality
+        - Planning happens before a crisis, with community engagement
+        - Clear indicators and triggers mark movement between conventional, contingency and crisis care
+        - Triage decisions are made by designated teams, not individual bedside clinicians alone
+        - Legal authority and protections are clarified in advance
+      checklist:
+        - Does the organization have a crisis standards of care plan aligned with state guidance?
+        - Are indicators and triggers for contingency and crisis care defined?
+        - Is there a triage or allocation team with defined membership and decision support?
+        - Have ethics, legal and community perspectives been included in planning?
+        - Is the plan coordinated with the healthcare coalition and public health?
+      training_points:
+        - The continuum of conventional, contingency and crisis care
+        - Ethical principles behind allocation decisions
+        - How clinicians obtain support and escalate allocation questions
+    sources: [nasem-csc-2009, nasem-csc-2012, aspr-tracie]
+    related: ["guidance:surge-capacity-planning", "guidance:healthcare-coalitions", "guidance:pandemic-preparedness", "guidance:drug-device-supply-resilience", "safety:high-reliability-organizations"]
+    last_verified: 2026-12-20
+
+  - slug: extreme-weather-utility-loss
+    name: Extreme weather and utility loss
+    module: emergency-preparedness
+    category: Natural hazards
+    summary: Preparing for hurricanes, floods, heat, winter storms and wildfires, and the prolonged loss of power, water or supply deliveries they can bring.
+    details:
+      principles:
+        - The hazard vulnerability analysis reflects local climate hazards and trends
+        - Facilities plan for loss of utilities and access lasting days, not hours
+        - Patients at home who depend on electricity or regular treatment are part of community planning
+        - Supply chains can be disrupted by weather far away from the facility
+      checklist:
+        - Does the risk assessment include the extreme weather hazards relevant to the region?
+        - Are emergency power, fuel, water and food supplies sized for a prolonged event?
+        - Are decisions about pre-storm evacuation or sheltering defined with timelines?
+        - Are dialysis, oxygen-dependent and other vulnerable patients considered with community partners?
+        - Are critical suppliers' own weather risks understood?
+      training_points:
+        - Staff readiness at home and at work before forecast events
+        - Heat-related illness recognition and protection
+        - Reporting facility status to partners and authorities
+    sources: [aspr-tracie, cms-ep-rule-page]
+    related: ["guidance:critical-utilities-protection", "guidance:evacuation-shelter-in-place", "incident:baxter-north-cove-2024", "guidance:drug-device-supply-resilience", "sector:energy"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- resilience
+  - slug: business-continuity-healthcare
+    name: Business continuity for healthcare organizations
+    module: resilience
+    category: Continuity
+    summary: Keeping essential clinical and business functions running, or restoring them in a planned order, after any disruption from cyberattacks to supply failures.
+    details:
+      principles:
+        - Essential functions are identified with the clinical consequences of losing them
+        - Recovery priorities and tolerable downtime are agreed by clinical and business leaders
+        - Continuity plans cover people, facilities, technology, suppliers and finances
+        - Plans are exercised and improved after real events
+      checklist:
+        - Has a business impact analysis identified essential functions and their dependencies?
+        - Are recovery time objectives agreed and supported by technology and supplier capabilities?
+        - Are continuity plans written for each essential department?
+        - Are plans tested through exercises, including multi-week scenarios?
+        - Are lessons from exercises and incidents tracked to completion?
+      training_points:
+        - The essential functions of each department and how they continue
+        - Where continuity plans and forms are kept offline
+        - Roles during the transition back to normal operations
+        - Risk assessment and planning, policies and procedures, communication, and training and testing are the four core elements of the CMS Emergency Preparedness Rule
+    sources: [cms-ep-rule-page, hhs-405d, aspr-tracie]
+    related: ["regulation:cms-emergency-preparedness-rule", "control:contingency-planning", "guidance:ehr-downtime-planning", "guidance:cyber-recovery-planning", "guidance:revenue-cycle-continuity"]
+    last_verified: 2026-12-20
+
+  - slug: ehr-downtime-planning
+    name: EHR downtime planning
+    module: resilience
+    category: Clinical continuity
+    summary: Preparing to deliver safe care when the electronic health record and connected systems are unavailable, whether for planned maintenance, an outage or a cyberattack, and to recover cleanly afterwards.
+    details:
+      principles:
+        - Downtime is expected and planned for, including extended downtime of weeks
+        - Read-only copies of essential patient information are available during outages
+        - Paper processes for orders, results, medications and documentation are ready and practiced
+        - Recovery includes reconciling information entered during downtime
+        - The ONC SAFER Guides (updated in 2025) include a contingency planning self-assessment
+      checklist:
+        - Are downtime procedures written for each clinical and support area?
+        - Are downtime forms and kits stocked and current?
+        - Is there a read-only or offline view of essential patient data (medications, allergies, problem lists)?
+        - Are laboratory, imaging and pharmacy workflows during downtime defined, including result delivery?
+        - Is back-entry and reconciliation after downtime planned and staffed?
+        - Are extended downtime scenarios exercised with clinical staff?
+      training_points:
+        - How to recognize and announce a downtime event
+        - Using downtime forms and read-only systems
+        - Verifying patient identity and medications without electronic support
+        - Steps for reconciling records after systems return
+    sources: [onc-safer-guides, hhs-405d, aspr-tracie]
+    related: ["control:downtime-procedures", "technology:ehr-systems", "threat:ehr-outage", "safety:health-it-safety", "incident:ascension-2024", "incident:universal-health-services-2020"]
+    last_verified: 2026-12-20
+
+  - slug: drug-device-supply-resilience
+    name: Drug, device and supply resilience
+    module: resilience
+    category: Supply chain
+    summary: Reducing the impact of shortages of medicines, IV fluids, devices and supplies through visibility, diversification, conservation and coordination.
+    details:
+      principles:
+        - Critical products and their sources are known, including single-source items
+        - Inventory strategies balance cost with the risk of disruption
+        - Clinical conservation strategies are planned before shortages occur
+        - Information on shortages from FDA and suppliers is monitored and acted on
+        - Shortage decisions involve pharmacy, clinicians, supply chain and ethics where needed
+      checklist:
+        - Is there a list of critical products with known sources and alternatives?
+        - Does a multidisciplinary group manage shortages and conservation decisions?
+        - Are FDA drug shortage information and supplier notices monitored?
+        - Are conservation and substitution protocols ready for common critical items?
+        - Are supplier and distributor continuity plans reviewed for critical products?
+      training_points:
+        - How shortages are communicated to clinical staff
+        - Safe use of substitutes and unfamiliar products
+        - Reporting suspected shortages
+    sources: [fda-drug-shortages, aspr-tracie]
+    related: ["segment:pharmaceutical-supply", "category:medical-supply-distribution", "incident:baxter-north-cove-2024", "incident:oncology-drug-shortage-2023", "program:strategic-national-stockpile", "safety:medication-safety"]
+    last_verified: 2026-12-20
+
+  - slug: third-party-concentration-risk
+    name: Third-party and concentration risk
+    module: resilience
+    category: Supplier risk
+    summary: Understanding how much care delivery depends on a small number of technology providers, clearinghouses, laboratories and suppliers, and planning for their failure.
+    details:
+      principles:
+        - Critical third parties are identified by the clinical and financial impact of losing them
+        - Concentration (many organizations relying on one provider) is a sector-level risk
+        - Contracts address security, notification, continuity and recovery expectations
+        - Alternatives and manual workarounds are planned for critical services
+      checklist:
+        - Is there an inventory of critical vendors and the services that depend on them?
+        - Are vendor security and continuity capabilities assessed before and during contracts?
+        - Do business associate agreements and contracts include incident notification expectations?
+        - Are alternate vendors, connections or manual processes identified for critical services?
+        - Are third-party outages included in exercises?
+      training_points:
+        - Which outside services each department depends on
+        - What to do when a vendor service is unavailable
+        - How to report vendor problems quickly
+    sources: [hhs-405d, hhs-cpg, health-isac]
+    related: ["threat:third-party-compromise", "control:vendor-risk-management", "control:business-associate-agreements", "incident:change-healthcare-2024", "incident:synnovis-2024", "incident:crowdstrike-outage-2024"]
+    last_verified: 2026-12-20
+
+  - slug: workforce-resilience
+    name: Workforce resilience
+    module: resilience
+    category: People
+    summary: Sustaining the health, wellbeing and availability of the healthcare workforce through emergencies and day-to-day pressure.
+    details:
+      principles:
+        - Staff safety and wellbeing are prerequisites for patient safety
+        - Plans address childcare, transport and family needs during emergencies
+        - Cross-training and credentialing allow flexible deployment
+        - Psychological support is available after traumatic events
+      checklist:
+        - Are staffing contingency plans in place for high absenteeism?
+        - Are staff family-preparedness resources provided?
+        - Are employee assistance and peer support programs available and promoted?
+        - Are fatigue and workload monitored during prolonged events?
+        - Are volunteer and emergency credentialing processes defined?
+      training_points:
+        - Personal and family preparedness
+        - Recognizing stress and fatigue in oneself and colleagues
+        - How to access support services
+    sources: [aspr-tracie, tracie-topic-collections]
+    related: ["category:workforce-education", "guidance:workplace-violence-prevention", "guidance:pandemic-preparedness", "safety:just-culture", "guidance:surge-capacity-planning"]
+    last_verified: 2026-12-20
+
+  - slug: revenue-cycle-continuity
+    name: Revenue cycle continuity
+    module: resilience
+    category: Financial continuity
+    summary: Keeping eligibility checks, claims, payments and pharmacy transactions flowing, or bridging cash flow, when billing systems or clearinghouses are disrupted.
+    details:
+      principles:
+        - Financial disruption can threaten the ability to pay staff and suppliers, and thus to deliver care
+        - Dependencies on clearinghouses and payer connections are mapped
+        - Alternate submission routes and manual processes are planned
+        - Cash reserves and access to emergency funding are part of continuity planning
+      checklist:
+        - Are clearinghouse and payer connection dependencies documented?
+        - Is there a tested alternate route for claims, eligibility and remittance?
+        - Are charge capture and documentation procedures defined for downtime?
+        - Is a plan in place to work through claim backlogs after restoration?
+        - Has leadership assessed how long the organization can operate with interrupted revenue?
+      training_points:
+        - Capturing charges and registration data during downtime
+        - Steps to restart billing safely after an outage
+        - Communicating with patients about delayed billing
+    sources: [cms-home, hhs-405d]
+    related: ["journey:outpatient-revenue-cycle", "journey:claims-adjudication-appeals", "technology:healthcare-clearinghouses", "technology:revenue-cycle-systems", "incident:change-healthcare-2024", "sector:financial-services"]
+    last_verified: 2026-12-20
+
+  - slug: cyber-recovery-planning
+    name: Cyber recovery planning
+    module: resilience
+    category: Cyber resilience
+    summary: Preparing to restore clinical and business systems safely after a destructive cyberattack, in an order that reflects patient care priorities.
+    details:
+      principles:
+        - Recovery priorities follow clinical impact, agreed in advance with clinical leaders
+        - Protected, offline or immutable backups are tested by actually restoring them
+        - Clean rebuild and validation steps prevent reinfection
+        - Cyber incidents are managed through the hospital incident command structure
+        - Recovery coordinates with law enforcement, HHS, CISA, Health-ISAC and insurers as appropriate
+      checklist:
+        - Is there a documented restoration order for critical systems?
+        - Are backups protected from tampering and restored in regular tests?
+        - Are recovery time objectives realistic given restoration test results?
+        - Are incident response roles integrated with incident command and clinical leadership?
+        - Have extended cyber outages been exercised with clinical and business teams?
+        - Are breach notification and regulatory reporting obligations assigned?
+      training_points:
+        - How a cyber incident changes clinical operations
+        - Why systems must stay disconnected until cleared
+        - Reporting suspicious activity early
+    sources: [hhs-405d, hhs-cpg, cisa-stopransomware, health-isac]
+    related: ["threat:ransomware", "control:offline-backups", "control:restoration-testing", "control:incident-response-plans", "guidance:hospital-incident-command-system", "journey:breach-response"]
+    last_verified: 2026-12-20
+
+  - slug: community-resilience
+    name: Community resilience
+    module: resilience
+    category: Community
+    summary: Strengthening the ability of communities, including their public health systems and vulnerable residents, to withstand and recover from disasters and health emergencies.
+    details:
+      principles:
+        - Healthy, connected communities recover faster
+        - Planning includes people with access and functional needs and those dependent on home medical care
+        - Public health, healthcare, social services and community organizations plan together
+        - Trusted communication channels are built before emergencies
+      checklist:
+        - Does the organization take part in community preparedness planning?
+        - Are populations with access and functional needs identified with partners?
+        - Are community partners included in exercises?
+        - Are risk communication channels and trusted messengers identified?
+      training_points:
+        - The role of healthcare organizations in community recovery
+        - Social factors that affect who is hardest hit by disasters
+        - Connecting patients with community resources
+    sources: [aspr-tracie, cdc-home]
+    related: ["category:public-health", "guidance:healthcare-coalitions", "segment:public-health-system", "facility:public-health-department", "program:environmental-health"]
+    last_verified: 2026-12-20

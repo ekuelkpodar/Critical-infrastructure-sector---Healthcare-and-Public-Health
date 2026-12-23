@@ -1,0 +1,111 @@
+table: assessment_templates
+items:
+  - slug: hph-cyber-resilience-maturity
+    name: Healthcare Cybersecurity and Resilience Maturity Self-Assessment
+    category: Self-assessment
+    summary: A voluntary, private, educational self-assessment across thirteen domains aligned with the HHS Healthcare and Public Health Sector Cybersecurity Performance Goals (essential and enhanced) and the Health Industry Cybersecurity Practices (HICP, 405(d)). It is a platform-specific learning tool - not an HHS, OCR, NIST or Joint Commission assessment, an audit or a determination of HIPAA compliance.
+    sources: [hhs-cpg, hhs-405d, nist-csf, nist-sp-800-66r2-pub, applied-insight-editorial]
+    related: ["GUIDED_BY regulation:hhs-cpgs", "GUIDED_BY regulation:hicp-405d", "GUIDED_BY regulation:nist-csf-2", "regulation:hipaa-security-rule", "course:healthcare-cybersecurity-foundations", "course:ransomware-resilience-hospitals"]
+    last_verified: 2026-12-20
+    details:
+      disclaimer: "This maturity model is specific to the Healthcare and Public Health Intelligence Atlas and is for education and internal discussion only. It is aligned with, but is not, the HHS Cybersecurity Performance Goals or the 405(d) HICP publication. It is not an official HHS, OCR, CISA, NIST or accreditation assessment, does not certify anything and does not determine HIPAA or any other legal or regulatory compliance. Do not enter protected health information, network details, vulnerabilities or other sensitive information: a level and a short non-sensitive note are all that is needed."
+      alignment: "Each practice notes the HHS HPH Cybersecurity Performance Goal it relates to (essential or enhanced) and the HICP practice number (1 Email protection, 2 Endpoint protection, 3 Access management, 4 Data protection and loss prevention, 5 Asset management, 6 Network management, 7 Vulnerability management, 8 Security operations center and incident response, 9 Network connected medical devices, 10 Cybersecurity oversight and governance). Alignment notes are educational cross-references, not official mappings."
+      scale:
+        - "0 :: Not assessed :: The practice has not been reviewed yet."
+        - "1 :: Initial :: Performed ad hoc, depends on individuals, largely undocumented."
+        - "2 :: Developing :: Partly in place; documented in some areas; inconsistent."
+        - "3 :: Defined :: Documented, approved and applied consistently across the organisation."
+        - "4 :: Managed :: Measured, reviewed on a schedule and corrected when it drifts."
+        - "5 :: Continuously improving :: Lessons, exercises and metrics routinely drive improvement."
+      domains:
+        - key: governance
+          name: Governance and risk management
+          practices:
+            - {key: gov-1, text: "Executive leadership and the board have assigned accountability for cybersecurity and receive regular reports framed in terms of patient safety and operational risk.", evidence: "Named accountable executive; board or committee reporting record", reference: "HICP 10; NIST CSF Govern"}
+            - {key: gov-2, text: "An enterprise-wide security risk analysis covering all electronic protected health information is performed and updated when the environment changes.", evidence: "Current risk analysis with scope and date", reference: "HIPAA Security Rule risk analysis; HICP 10"}
+            - {key: gov-3, text: "A risk management plan tracks identified risks to treatment or documented acceptance with owners and due dates.", evidence: "Risk register with owners and status", reference: "NIST CSF Govern; HICP 10"}
+            - {key: gov-4, text: "Security policies are approved, reviewed on a schedule and cover clinical, administrative, medical device and facility technology.", evidence: "Policy set with approval and review dates", reference: "HICP 10"}
+        - key: asset-management
+          name: Asset management
+          practices:
+            - {key: am-1, text: "An inventory of hardware, software, cloud services and data stores holding ePHI is maintained with owners.", evidence: "Inventory with owners and last-reviewed dates", reference: "HPH CPG enhanced: Asset inventory; HICP 5"}
+            - {key: am-2, text: "Systems are rated by clinical and business criticality so that protection and recovery can be prioritised.", evidence: "Criticality ratings linked to the business impact analysis", reference: "HICP 5"}
+            - {key: am-3, text: "Unsupported and end-of-life technology is identified, with replacement plans or documented compensating controls.", evidence: "End-of-life list; risk acceptances", reference: "HICP 5 and 7"}
+            - {key: am-4, text: "Secure configuration baselines exist for key system types and changes are recorded through change management.", evidence: "Baseline documents; change records", reference: "HPH CPG enhanced: Configuration management"}
+        - key: identity-security
+          name: Identity and access management
+          practices:
+            - {key: id-1, text: "Multifactor authentication protects remote access, email, internet-facing applications and privileged accounts.", evidence: "Access policy; configuration review record", reference: "HPH CPG essential: Multifactor authentication; HICP 3"}
+            - {key: id-2, text: "Every user has unique credentials; shared clinical workstation logins use approved fast-access methods rather than shared passwords.", evidence: "Account standard; sample review of accounts", reference: "HPH CPG essential: Unique credentials; HICP 3"}
+            - {key: id-3, text: "Administrators use separate privileged accounts, and privileged access is inventoried, limited and monitored.", evidence: "Privileged account list; review record", reference: "HPH CPG essential: Separate user and privileged accounts"}
+            - {key: id-4, text: "Access is revoked promptly when workforce members leave or change roles, and access rights are reviewed periodically.", evidence: "Joiner-mover-leaver procedure; completed access reviews", reference: "HPH CPG essential: Revoke credentials for departing workforce members"}
+        - key: email-security
+          name: Email and endpoint protection
+          practices:
+            - {key: em-1, text: "Email is protected by filtering, sender authentication (SPF, DKIM and DMARC) and controls that flag external and suspicious messages.", evidence: "Email security configuration summary", reference: "HPH CPG essential: Email security; HICP 1"}
+            - {key: em-2, text: "Staff can report suspicious email easily and reports are triaged quickly.", evidence: "Reporting button or address; triage procedure", reference: "HICP 1 and 8"}
+            - {key: em-3, text: "Endpoints are protected with managed anti-malware or endpoint detection and response, with alerts reviewed.", evidence: "Coverage report; alert handling procedure", reference: "HICP 2"}
+            - {key: em-4, text: "Requests to change payment or banking details are verified through an independent channel.", evidence: "Verification procedure; sample records", reference: "HICP 1 (business email compromise)"}
+        - key: vulnerability-management
+          name: Vulnerability management
+          practices:
+            - {key: vm-1, text: "Known exploited vulnerabilities in internet-facing systems are remediated on a defined, risk-based timeline.", evidence: "Remediation timeline policy; tracking report", reference: "HPH CPG essential: Mitigate known vulnerabilities; HICP 7"}
+            - {key: vm-2, text: "Systems are scanned regularly and findings are tracked to closure.", evidence: "Scan schedule; remediation tracker", reference: "HICP 7"}
+            - {key: vm-3, text: "Independent cybersecurity testing, such as penetration tests, is performed and findings are acted on.", evidence: "Test reports; action tracking", reference: "HPH CPG enhanced: Cybersecurity testing; Cybersecurity mitigation"}
+            - {key: vm-4, text: "Software and service suppliers offer vulnerability disclosure, and their advisories are monitored.", evidence: "Supplier advisory sources; review log", reference: "HPH CPG enhanced: Third-party vulnerability disclosure"}
+        - key: network-protection
+          name: Network protection
+          practices:
+            - {key: net-1, text: "The network is segmented so that clinical systems, medical devices, building systems, guest access and business systems are separated with controlled connections.", evidence: "Approved architecture description; zone definitions", reference: "HPH CPG enhanced: Network segmentation; HICP 6"}
+            - {key: net-2, text: "Remote access for staff and vendors is brokered, approved, time-limited and logged.", evidence: "Remote access procedure; session records", reference: "HICP 3 and 6"}
+            - {key: net-3, text: "Internet-facing services are inventoried and unnecessary exposure is removed.", evidence: "External exposure review", reference: "HICP 6"}
+            - {key: net-4, text: "Network changes follow change management that includes clinical engineering and clinical operations where patient care could be affected.", evidence: "Change records with clinical sign-off", reference: "HICP 6 and 9"}
+        - key: medical-device-security
+          name: Medical device and clinical technology security
+          practices:
+            - {key: md-1, text: "Connected medical devices are inventoried with model, software version, network connections and ePHI storage.", evidence: "Medical device inventory", reference: "HICP 9"}
+            - {key: md-2, text: "Security requirements, including SBOMs and manufacturer security documentation, are part of medical device procurement.", evidence: "Procurement checklist; sample contracts", reference: "HICP 9; FD&C Act section 524B context"}
+            - {key: md-3, text: "Clinical engineering and IT security jointly assess device vulnerabilities and schedule patches with clinical teams.", evidence: "Joint procedure; assessment records", reference: "HICP 9"}
+            - {key: md-4, text: "Devices that cannot be patched are protected by compensating controls such as segmentation and restricted communications.", evidence: "Compensating control register", reference: "HICP 6 and 9"}
+        - key: data-protection
+          name: Data protection
+          practices:
+            - {key: dp-1, text: "ePHI is encrypted in transit and at rest on laptops, mobile devices, removable media and other storage where feasible.", evidence: "Encryption standard; coverage report", reference: "HPH CPG essential: Strong encryption; HICP 4"}
+            - {key: dp-2, text: "Data is classified and data loss prevention controls address high-risk channels such as email and cloud sharing.", evidence: "Classification scheme; DLP rules summary", reference: "HICP 4"}
+            - {key: dp-3, text: "Cloud services are configured to approved baselines and reviewed for misconfiguration.", evidence: "Cloud configuration review record", reference: "HICP 4 and 6"}
+            - {key: dp-4, text: "Media and devices are sanitised before disposal, reuse or return to vendors.", evidence: "Sanitisation procedure; certificates", reference: "HICP 4"}
+        - key: monitoring
+          name: Monitoring and detection
+          practices:
+            - {key: mon-1, text: "Security-relevant logs from key systems are collected centrally and retained.", evidence: "Log source list; retention setting", reference: "HPH CPG enhanced: Centralized log collection; HICP 8"}
+            - {key: mon-2, text: "Alerts are monitored with defined severity and escalation, including outside normal business hours.", evidence: "Triage procedure; on-call arrangement", reference: "HPH CPG enhanced: Detect and respond to relevant threats and tactics, techniques and procedures; HICP 8"}
+            - {key: mon-3, text: "Threat intelligence from sources such as Health-ISAC, CISA and HHS is received and acted on.", evidence: "Subscriptions; action log", reference: "HICP 8"}
+            - {key: mon-4, text: "Access to patient records is monitored for inappropriate use.", evidence: "Audit procedure; review records", reference: "HIPAA audit controls; HICP 3"}
+        - key: incident-response
+          name: Incident response
+          practices:
+            - {key: ir-1, text: "A documented incident response plan names decision makers and covers clinical, privacy, legal and communications roles.", evidence: "Approved plan with roles and contacts", reference: "HPH CPG essential: Basic incident planning and preparedness; HICP 8"}
+            - {key: ir-2, text: "Incident response is coordinated with emergency management and the hospital incident command structure.", evidence: "Plan cross-references; exercise reports", reference: "HPH CPG enhanced: Centralized incident planning and preparedness"}
+            - {key: ir-3, text: "Breach assessment and notification procedures meet HIPAA timelines and state requirements.", evidence: "Breach procedure; templates", reference: "HIPAA Breach Notification Rule"}
+            - {key: ir-4, text: "Cyber scenarios, including prolonged EHR loss, are exercised at least annually with clinical participants.", evidence: "Exercise reports and action tracking", reference: "HICP 8"}
+        - key: recovery
+          name: Recovery and clinical continuity
+          practices:
+            - {key: rec-1, text: "Backups of critical systems are kept offline or immutable and protected from compromise of the main network.", evidence: "Backup scope list; storage description", reference: "HICP 4 and 8; HIPAA contingency plan"}
+            - {key: rec-2, text: "Full restoration of critical systems is tested on a schedule and results are recorded.", evidence: "Restore test records", reference: "HIPAA contingency plan testing"}
+            - {key: rec-3, text: "Recovery time objectives are set by clinical criticality and recovery order is documented.", evidence: "Business impact analysis; recovery runbooks", reference: "NIST CSF Recover"}
+            - {key: rec-4, text: "Downtime procedures, paper kits and read-only record copies are ready, and staff practise using them.", evidence: "Downtime procedures; drill records", reference: "HIPAA emergency mode operation plan"}
+        - key: third-party
+          name: Third-party and supply chain risk
+          practices:
+            - {key: tp-1, text: "Vendors and business associates with access to systems or ePHI are inventoried and risk-tiered.", evidence: "Supplier register with risk tier", reference: "HPH CPG essential: Vendor/supplier cybersecurity requirements"}
+            - {key: tp-2, text: "Contracts and business associate agreements include security requirements and incident notification obligations.", evidence: "Contract clauses; BAA template", reference: "HPH CPG enhanced: Third-party incident reporting"}
+            - {key: tp-3, text: "Concentration risks, such as a single clearinghouse or cloud provider, are identified with contingency arrangements.", evidence: "Dependency review; alternate arrangements", reference: "HICP 10; supply chain resilience"}
+            - {key: tp-4, text: "Vendor access is removed when contracts end or engineers change.", evidence: "Offboarding records", reference: "HICP 3"}
+        - key: workforce
+          name: Workforce preparedness
+          practices:
+            - {key: wf-1, text: "All workforce members receive role-appropriate cybersecurity training, including phishing and social engineering.", evidence: "Training completion records", reference: "HPH CPG essential: Basic cybersecurity training; HICP 1"}
+            - {key: wf-2, text: "Help desk staff verify identity before resetting passwords or multifactor authentication.", evidence: "Verification procedure; sample records", reference: "HICP 3"}
+            - {key: wf-3, text: "Staff know how to report suspicious activity and are encouraged to do so without blame.", evidence: "Reporting channel; communications", reference: "HICP 8"}
+            - {key: wf-4, text: "Critical security and clinical technology roles have trained deputies and documented procedures.", evidence: "Succession and cross-training records", reference: "HICP 10"}

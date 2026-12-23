@@ -1,0 +1,392 @@
+# Educational profiles of generic care-setting TYPES. Nothing here describes a real facility.
+# No locations, floor plans, system inventories, staffing levels or security postures are included by design.
+# Regulatory criteria quoted (bed limits, distance and length-of-stay tests) are programme definitions, not
+# statistics; check the cited CMS pages and the eCFR for the current text before relying on them.
+table: facility_types
+sources:
+  - {slug: cms-critical-access-hospitals, name: Critical Access Hospitals, publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/critical-access-hospitals", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-hospital-guidance, name: "Guidance for Laws & Regulations: Hospitals", publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/medicare/health-safety-standards/guidance-for-laws-regulations/hospitals", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: healthcare-gov-fqhc, name: "Federally Qualified Health Center (FQHC) - Glossary", publisher: Centers for Medicare & Medicaid Services (HealthCare.gov), url: "https://www.healthcare.gov/glossary/federally-qualified-health-center-fqhc/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: hrsa-find-a-health-center, name: Find a Health Center, publisher: Health Resources and Services Administration, url: "https://findahealthcenter.hrsa.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cms-clia, name: Clinical Laboratory Improvement Amendments (CLIA), publisher: Centers for Medicare & Medicaid Services, url: "https://www.cms.gov/medicare/quality/clinical-laboratory-improvement-amendments", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-blood-products, name: Blood & Blood Products, publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/vaccines-blood-biologics/blood-blood-products", license: U.S. Government work (public domain), access_method: manual}
+items:
+  - slug: general-acute-care-hospital
+    name: General acute care hospital
+    category: Hospitals
+    summary: A hospital that admits patients for short stays to diagnose and treat a wide range of illnesses and injuries, usually with a 24-hour emergency department, operating rooms, imaging and a laboratory. It is the reference model most people picture when they think of "a hospital".
+    details:
+      purpose: Provide inpatient medical and surgical care, emergency care and a broad set of outpatient and diagnostic services to a community.
+      role_in_system: General hospitals are the hub of most local care networks. They receive patients from emergency medical services, physician offices and other hospitals, and discharge them to home, home health, skilled nursing or rehabilitation. Many are part of multi-hospital health systems, and larger ones serve as regional referral, trauma or teaching centres. In NAICS they are classified in 622110.
+      services: [Emergency department, Inpatient medical and surgical units, Intensive care, Operating rooms and anaesthesia, Labour and delivery (in many hospitals), Imaging, Clinical laboratory and blood bank, Pharmacy, Outpatient clinics and infusion, Case management and discharge planning]
+      typical_staffing: [Physicians and advanced practice providers, Registered nurses and nursing assistants, Pharmacists and pharmacy technicians, Laboratory and imaging technologists, Respiratory and rehabilitation therapists, Case managers and social workers, Health information management and coding staff, Biomedical (clinical) engineering, IT and information security staff, Facilities, environmental services and security staff]
+      key_systems: [ehr-systems, revenue-cycle-systems, laboratory-information-systems, radiology-pacs, pharmacy-information-systems, clinical-decision-support, medication-dispensing-cabinets, infusion-pumps, patient-monitoring, medical-imaging-equipment, nurse-call-systems, building-automation, real-time-location-systems, identity-access-management]
+      payer_mix_notes: Revenue usually comes from a blend of Medicare, Medicaid, commercial insurance and self-pay patients, and the blend varies widely with the community served. Medicare pays most general hospitals for inpatient stays through a prospective payment system based on diagnosis-related groups; EMTALA obligations mean emergency patients must be screened and stabilised regardless of ability to pay.
+      patient_safety_practices: [Medication safety programmes including barcode administration, Surgical safety checklists and time-outs, Infection prevention and hand hygiene, Sepsis recognition protocols, Falls prevention, Alarm management, Safety event reporting and root cause analysis]
+      cybersecurity_considerations: [The EHR and its connections are a single point of failure for many clinical workflows, "Large, mixed fleets of networked medical devices, some running legacy operating systems", Many third-party connections for billing, imaging reading, laboratory and cloud services, Ransomware can force ambulance diversion and paper downtime, Clinical engineering and IT must coordinate patching and segmentation, 24-hour operations limit maintenance windows]
+      regulations: [cms-conditions-of-participation, cms-emergency-preparedness-rule, emtala, hipaa-privacy-rule, hipaa-security-rule, hipaa-breach-notification-rule, cures-act-information-blocking, joint-commission-accreditation, clia, hhs-cpgs, hicp-405d, nist-csf-2]
+      resilience_considerations: [Tested EHR downtime procedures and read-only downtime viewers, Backup power and water for critical areas, Hospital incident command and surge plans, Diversification of critical supplies and drugs, Mutual aid through healthcare coalitions, Restoration priorities agreed between clinical leaders and IT]
+    sources: [cms-hospital-guidance, cms-home, aspr-cip, hhs-hipaa, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:622110", "segment:hospitals-health-systems", "REGULATED_BY regulation:cms-conditions-of-participation", "REGULATED_BY regulation:emtala", "PROTECTED_BY control:downtime-procedures", "guidance:hospital-incident-command-system", "journey:hospital-admission-discharge"]
+    last_verified: 2026-12-20
+
+  - slug: critical-access-hospital
+    name: Critical access hospital (CAH)
+    category: Hospitals
+    summary: A small rural hospital that has a special Medicare designation, usually with no more than 25 inpatient beds, which lets it be paid on a cost basis so that essential local services can remain open.
+    details:
+      purpose: Keep emergency care and basic inpatient and outpatient services available in rural communities that would otherwise be far from a hospital.
+      role_in_system: The CAH designation was created under the Medicare Rural Hospital Flexibility Program. Under the CMS conditions of participation a CAH must be in a rural area (or treated as rural), generally be more than 35 miles from another hospital or CAH (15 miles in mountainous terrain or areas with only secondary roads, with limited exceptions for facilities certified as necessary providers before 2006), maintain no more than 25 inpatient beds that may also be used as swing beds, keep an annual average length of stay of 96 hours or less for acute inpatients, and provide 24-hour emergency care. CAHs typically transfer complex patients to larger referral hospitals through formal agreements.
+      services: [24-hour emergency department, Short-stay inpatient care, Swing beds for post-acute skilled care, Laboratory and basic imaging, Outpatient clinics, "Rural health clinics operated by the CAH (in many communities)", Telehealth links to specialists]
+      typical_staffing: [Physicians and advanced practice providers (often with on-call coverage), Registered nurses who cross-cover emergency and inpatient units, Laboratory and radiology technologists, Pharmacy staff or remote pharmacy services, Small administrative and billing teams, IT staff or an outsourced IT provider]
+      key_systems: [ehr-systems, revenue-cycle-systems, laboratory-information-systems, radiology-pacs, telehealth-platforms, health-information-exchange, patient-monitoring, cloud-hosting]
+      payer_mix_notes: Medicare pays CAHs on a reasonable-cost basis for most inpatient and outpatient services rather than through the standard prospective payment systems. Rural communities often have a high share of older residents and of Medicaid and uninsured patients, which makes the facility's finances sensitive to payment policy.
+      patient_safety_practices: [Transfer agreements and stabilisation protocols for time-critical conditions, Telemedicine consultation for stroke and other specialty needs, Medication review where on-site pharmacists are not always available, Infection prevention, Safety event reporting]
+      cybersecurity_considerations: [Small IT teams and heavy reliance on vendors and managed service providers, Hosted or shared EHR instances create third-party concentration risk, Limited budget for security tooling makes essential controls such as MFA and offline backups especially important, An outage may leave the community without nearby alternatives]
+      regulations: [cms-conditions-of-participation, cms-emergency-preparedness-rule, emtala, ssa-title-xviii-medicare, hipaa-security-rule, hipaa-privacy-rule, hhs-cpgs, hicp-405d]
+      resilience_considerations: [Long transport distances to referral centres, Weather and road closures can isolate the facility, Small staff numbers make absences disruptive, Backup power and communications, Regional coalition support during emergencies]
+    sources: [cms-critical-access-hospitals, ecfr, cms-home, applied-insight-editorial]
+    related: ["BELONGS_TO industry:622110", "segment:hospitals-health-systems", "facility:rural-emergency-hospital", "facility:general-acute-care-hospital", "REGULATED_BY regulation:cms-conditions-of-participation", "PAYS_FOR payer:medicare", "technology:telehealth-platforms"]
+    last_verified: 2026-12-20
+
+  - slug: rural-emergency-hospital
+    name: Rural emergency hospital (REH)
+    category: Hospitals
+    summary: A Medicare provider type for rural facilities that keep emergency and outpatient services but stop providing inpatient care. It was created by the Consolidated Appropriations Act, 2021 and became available on 1 January 2023.
+    details:
+      purpose: Preserve local access to emergency, observation and outpatient services in rural communities where an inpatient hospital is no longer sustainable.
+      role_in_system: Eligible facilities are critical access hospitals and small rural hospitals that were enrolled in Medicare when the law was enacted and that convert to REH status. An REH provides emergency department and observation care and may offer other outpatient services, but it may not provide acute inpatient services; it must keep the annual per-patient average length of stay at 24 hours or less and have transfer agreements with Medicare-certified hospitals that are designated level I or level II trauma centres. It may operate a distinct-part skilled nursing facility unit.
+      services: [24-hour emergency department, Observation care, Outpatient diagnostics such as laboratory and imaging, Outpatient clinics and therapy, Telehealth, "Distinct-part skilled nursing unit (optional)", Transfer coordination]
+      typical_staffing: [Emergency physicians and advanced practice providers, Emergency and observation nurses, Laboratory and imaging technologists, Transfer and care coordination staff, Administrative and billing staff, Contracted or shared IT support]
+      key_systems: [ehr-systems, revenue-cycle-systems, laboratory-information-systems, radiology-pacs, telehealth-platforms, health-information-exchange, patient-monitoring]
+      payer_mix_notes: Medicare pays REHs for covered outpatient services at an enhanced outpatient payment rate and also makes a monthly facility payment. As with other rural facilities, Medicaid, uninsured and older patients are important parts of the patient base.
+      patient_safety_practices: [Rapid stabilisation and transfer protocols, Telemedicine consultation, Medication safety in the emergency department, Infection prevention, Safety event reporting]
+      cybersecurity_considerations: [Reliance on transfer partners and regional networks for clinical data exchange, Small IT capacity and dependence on vendors, Loss of the EHR or telehealth links slows transfers, Essential controls such as MFA and offline backups are a priority]
+      regulations: [cms-conditions-of-participation, cms-emergency-preparedness-rule, emtala, ssa-title-xviii-medicare, hipaa-security-rule, hipaa-privacy-rule, hhs-cpgs]
+      resilience_considerations: [Dependence on transport capacity for transfers, Weather and distance, Workforce recruitment and retention, Communications redundancy with referral hospitals]
+    sources: [cms-hospital-guidance, ecfr, cms-home, applied-insight-editorial]
+    related: ["BELONGS_TO industry:622110", "segment:hospitals-health-systems", "facility:critical-access-hospital", "facility:freestanding-emergency-department", "REGULATED_BY regulation:emtala", "PAYS_FOR payer:medicare"]
+    last_verified: 2026-12-20
+
+  - slug: childrens-hospital
+    name: Children's hospital
+    category: Hospitals
+    summary: A hospital dedicated to infants, children and adolescents, often providing highly specialised paediatric surgery, intensive care and treatment for rare and complex conditions.
+    details:
+      purpose: Provide paediatric emergency, inpatient, surgical and specialty care with equipment, medicines and staff sized and trained for children.
+      role_in_system: Free-standing children's hospitals and children's units within general hospitals serve as regional referral centres for neonatal and paediatric intensive care, paediatric oncology, cardiac surgery and rare diseases. Many are teaching hospitals. Because few Medicare patients are children, they are excluded from the Medicare inpatient prospective payment system, and their finances depend heavily on Medicaid and CHIP.
+      services: [Paediatric emergency care, Neonatal and paediatric intensive care, Paediatric surgery and anaesthesia, Paediatric oncology and haematology, Specialty clinics, Child life and family support services, Paediatric pharmacy with weight-based dosing]
+      typical_staffing: [Paediatricians and paediatric subspecialists, Paediatric nurses, Paediatric pharmacists, Respiratory therapists, Child life specialists, Social workers, Clinical engineering and IT staff]
+      key_systems: [ehr-systems, pharmacy-information-systems, clinical-decision-support, infusion-pumps, patient-monitoring, medication-dispensing-cabinets, real-time-location-systems, patient-portals]
+      payer_mix_notes: Medicaid and CHIP are major payers for children's hospitals, alongside employer-sponsored insurance. Medicare plays a small role.
+      patient_safety_practices: [Weight-based dosing checks and smart pump drug libraries, Infant security and abduction prevention, Paediatric early warning scores, Family engagement in safety, Safety event reporting]
+      cybersecurity_considerations: [Patient portals with parent and adolescent proxy access need careful identity management, Smart infusion pump libraries and monitors must be protected, Infant security and RTLS systems are networked, Paediatric records may hold sensitive adolescent information with special privacy rules]
+      regulations: [cms-conditions-of-participation, cms-emergency-preparedness-rule, emtala, hipaa-privacy-rule, hipaa-security-rule, joint-commission-accreditation, ssa-title-xix-medicaid]
+      resilience_considerations: [Limited regional paediatric surge capacity, Paediatric-specific drug and supply shortages, Specialised transport teams, Coalition planning for paediatric patients in disasters]
+    sources: [cms-hospital-guidance, cms-home, aspr-cip, applied-insight-editorial]
+    related: ["BELONGS_TO industry:622110", "segment:hospitals-health-systems", "PAYS_FOR payer:medicaid", "PAYS_FOR payer:chip", "guidance:infant-abduction-prevention", "safety:medication-safety"]
+    last_verified: 2026-12-20
+
+  - slug: psychiatric-hospital
+    name: Psychiatric hospital
+    category: Hospitals
+    summary: A hospital primarily engaged in diagnosing and treating mental health and substance use disorders on an inpatient basis.
+    details:
+      purpose: Provide safe, structured inpatient care for people in acute psychiatric crisis or needing intensive treatment for mental health or substance use conditions.
+      role_in_system: Psychiatric hospitals and psychiatric units in general hospitals receive patients from emergency departments, crisis services and courts. They connect to outpatient mental health centres, residential programmes and community supports at discharge. NAICS classifies them in 622210, Psychiatric and Substance Abuse Hospitals, and Medicare pays inpatient psychiatric facilities through a separate prospective payment system.
+      services: [Psychiatric evaluation and stabilisation, Inpatient psychiatric treatment, Detoxification and substance use treatment, Group and individual therapy, Medication management, Discharge planning and community linkage]
+      typical_staffing: [Psychiatrists and psychiatric nurse practitioners, Psychiatric nurses and mental health technicians, Psychologists and licensed therapists, Social workers, Pharmacists, Security staff trained in de-escalation]
+      key_systems: [ehr-systems, pharmacy-information-systems, practice-management-systems, revenue-cycle-systems, medication-dispensing-cabinets, nurse-call-systems]
+      payer_mix_notes: Medicaid, Medicare and commercial insurance all play roles; federal Medicaid rules have historically limited payment for adults in certain freestanding psychiatric facilities, so financing arrangements vary by state.
+      patient_safety_practices: [Ligature and environmental risk assessment, Suicide risk screening, Restraint and seclusion minimisation, Medication safety, Workplace violence prevention, Safety event reporting]
+      cybersecurity_considerations: [Records about mental health and substance use treatment are highly sensitive, and substance use disorder records may be subject to 42 CFR Part 2, Insider misuse of records is a particular concern, Exposure of records can cause stigma and harm, Access controls should follow role-based least privilege]
+      regulations: [cms-conditions-of-participation, cms-emergency-preparedness-rule, emtala, 42-cfr-part-2, hipaa-privacy-rule, hipaa-security-rule, joint-commission-accreditation]
+      resilience_considerations: [Limited bed capacity leads to boarding in emergency departments, Evacuation of locked units requires special planning, Staffing shortages, Continuity of medication during disruptions]
+    sources: [cms-hospital-guidance, ecfr, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:622210", "segment:hospitals-health-systems", "REGULATED_BY regulation:42-cfr-part-2", "threat:insider-misuse", "guidance:workplace-violence-prevention", "condition:depression"]
+    last_verified: 2026-12-20
+
+  - slug: long-term-care-hospital
+    name: Long-term care hospital (LTCH)
+    category: Hospitals
+    summary: A hospital that treats patients with serious, medically complex conditions who need hospital-level care for an extended period, such as prolonged ventilator weaning.
+    details:
+      purpose: Provide extended hospital-level care for patients who remain medically complex after an acute stay.
+      role_in_system: LTCHs receive patients from intensive care units of general hospitals. For Medicare purposes an LTCH must generally have an average inpatient length of stay greater than 25 days, and Medicare pays it through a separate LTCH prospective payment system with site-neutral rates for patients who do not meet specified criteria. NAICS classifies them with specialty hospitals in 622310.
+      services: [Ventilator weaning and respiratory care, Complex wound care, Long-term intravenous therapy, Multi-system medical management, Dialysis for inpatients, Rehabilitation therapies]
+      typical_staffing: [Hospitalists and pulmonologists, Registered nurses, Respiratory therapists, Wound care specialists, Physical, occupational and speech therapists, Pharmacists, Case managers]
+      key_systems: [ehr-systems, patient-monitoring, infusion-pumps, pharmacy-information-systems, revenue-cycle-systems, health-information-exchange]
+      payer_mix_notes: Medicare is typically a dominant payer; commercial and Medicare Advantage plans often require prior authorisation for LTCH admission.
+      patient_safety_practices: [Ventilator-associated event prevention, Pressure injury prevention, Infection prevention for long-stay patients, Medication reconciliation at transfer, Alarm management]
+      cybersecurity_considerations: [Continuous dependence on ventilators, monitors and pumps, Data exchange with referring ICUs, Many facilities are part of multi-site chains that share IT services]
+      regulations: [cms-conditions-of-participation, cms-emergency-preparedness-rule, ssa-title-xviii-medicare, hipaa-security-rule, hipaa-privacy-rule, cms-interoperability-prior-authorization-rule]
+      resilience_considerations: [Patients are hard to evacuate, Backup power for life-sustaining equipment, Supply of respiratory consumables and oxygen]
+    sources: [cms-hospital-guidance, cms-home, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:622310", "segment:post-acute-long-term-care", "facility:general-acute-care-hospital", "journey:prior-authorization", "PAYS_FOR payer:medicare"]
+    last_verified: 2026-12-20
+
+  - slug: inpatient-rehabilitation-facility
+    name: Inpatient rehabilitation facility (IRF)
+    category: Post-acute care
+    summary: A freestanding rehabilitation hospital or hospital unit that provides intensive, physician-supervised therapy to help patients recover function after stroke, injury or surgery.
+    details:
+      purpose: Restore function and independence through an intensive, coordinated programme of physical, occupational and speech therapy.
+      role_in_system: IRFs receive patients from acute hospitals and discharge them home or to lower levels of care. Medicare requires that patients be able to participate in and benefit from intensive therapy (generally described as about three hours a day, at least five days a week) and that a specified share of a facility's patients have one of a list of qualifying conditions. Medicare pays IRFs through the IRF prospective payment system using patient assessment data.
+      services: [Physical therapy, Occupational therapy, Speech-language therapy, Rehabilitation nursing, Physician oversight by physiatrists, Prosthetic and orthotic coordination, Family training]
+      typical_staffing: [Physiatrists, Rehabilitation nurses, Physical, occupational and speech therapists, Neuropsychologists, Case managers and social workers]
+      key_systems: [ehr-systems, revenue-cycle-systems, practice-management-systems, health-information-exchange, patient-portals]
+      payer_mix_notes: Medicare is a major payer; Medicare Advantage and commercial plans frequently require prior authorisation, which affects timely admission.
+      patient_safety_practices: [Falls prevention, Medication reconciliation at transfer, Pressure injury prevention, Safe patient handling]
+      cybersecurity_considerations: [Assessment data drive payment, so loss of the EHR affects both care and billing, Data exchange with referring hospitals, Shared services across multi-site operators]
+      regulations: [cms-conditions-of-participation, cms-emergency-preparedness-rule, ssa-title-xviii-medicare, hipaa-security-rule, hipaa-privacy-rule, cms-interoperability-prior-authorization-rule]
+      resilience_considerations: [Evacuation of patients with limited mobility, Staffing of specialised therapists, Continuity of therapy during disruptions]
+    sources: [cms-hospital-guidance, cms-home, applied-insight-editorial]
+    related: ["BELONGS_TO industry:622310", "segment:post-acute-long-term-care", "safety:falls-prevention", "journey:prior-authorization", "condition:stroke"]
+    last_verified: 2026-12-20
+
+  - slug: ambulatory-surgical-center
+    name: Ambulatory surgical center (ASC)
+    category: Outpatient care
+    summary: A facility that performs surgical procedures for patients who are not expected to need an overnight hospital stay.
+    details:
+      purpose: Provide scheduled outpatient surgery and procedures in a setting that is often more convenient and less costly than a hospital.
+      role_in_system: For Medicare, an ASC is a distinct entity that operates exclusively to furnish surgical services to patients who do not require hospitalisation and whose expected stay does not exceed 24 hours after admission. ASCs must meet Medicare conditions for coverage and are often owned by physicians, hospitals or management companies. NAICS classifies them in 621493, Freestanding Ambulatory Surgical and Emergency Centers.
+      services: [Orthopaedic and sports medicine procedures, Ophthalmology procedures such as cataract surgery, Gastrointestinal endoscopy, Pain management procedures, "Ear, nose and throat procedures", Anaesthesia and recovery]
+      typical_staffing: [Surgeons and anaesthesia providers, Perioperative and recovery nurses, Surgical technologists, Sterile processing technicians, Scheduling and billing staff]
+      key_systems: [ehr-systems, practice-management-systems, revenue-cycle-systems, patient-monitoring, medical-imaging-equipment, healthcare-clearinghouses]
+      payer_mix_notes: Mostly scheduled procedures paid by commercial insurance, Medicare (through the ASC payment system) and Medicare Advantage, often with prior authorisation.
+      patient_safety_practices: [Surgical safety checklists, Site marking and time-outs, Sterile processing and infection prevention, Anaesthesia monitoring, Emergency transfer agreements with hospitals]
+      cybersecurity_considerations: [Small IT footprints and reliance on hosted systems and vendors, Scheduling and billing outages halt operations, Anaesthesia and imaging equipment connected to networks]
+      regulations: [cms-conditions-of-participation, cms-emergency-preparedness-rule, hipaa-security-rule, hipaa-privacy-rule, hipaa-transactions-code-sets, hicp-405d]
+      resilience_considerations: [Dependence on sterile supply and implant supply chains, Cancellation and rescheduling plans, Transfer plans for complications]
+    sources: [ecfr, cms-home, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:621493", "segment:outpatient-ambulatory", "safety:surgical-safety-checklist", "journey:prior-authorization", "journey:outpatient-revenue-cycle"]
+    last_verified: 2026-12-20
+
+  - slug: physician-office
+    name: Physician office and medical group
+    category: Outpatient care
+    summary: The offices of independent and employed physicians and other clinicians, where most people receive primary care, specialty visits and preventive services.
+    details:
+      purpose: Provide first-contact, continuing and specialty medical care outside hospitals.
+      role_in_system: Physician offices range from solo practices to large multi-specialty groups owned by health systems or investors. They are the main source of referrals, prescriptions and orders for tests that drive activity elsewhere in the system. NAICS classifies them in 6211, Offices of Physicians.
+      services: [Primary care and preventive visits, Specialty consultations, Chronic disease management, Immunisations, Minor procedures, In-office laboratory testing and imaging, Telehealth visits]
+      typical_staffing: [Physicians, Nurse practitioners and physician assistants, Medical assistants and nurses, Front-desk and scheduling staff, Billing and coding staff, Practice managers]
+      key_systems: [ehr-systems, practice-management-systems, revenue-cycle-systems, healthcare-clearinghouses, patient-portals, telehealth-platforms, clinical-decision-support]
+      payer_mix_notes: Practices bill many payers; Medicare pays through the physician fee schedule and the Quality Payment Program, and practices often work with several commercial and Medicaid managed care plans with different rules.
+      patient_safety_practices: [Diagnostic follow-up and test result tracking, Medication reconciliation, Immunisation safety, Referral loop closure]
+      cybersecurity_considerations: [Limited in-house IT and reliance on hosted EHR and clearinghouse vendors, Business email compromise and phishing against billing staff, Outages at clearinghouses can stop claims and cash flow, Patient portal account takeover]
+      regulations: [hipaa-privacy-rule, hipaa-security-rule, hipaa-breach-notification-rule, hipaa-transactions-code-sets, cures-act-information-blocking, no-surprises-act, hicp-405d, clia]
+      resilience_considerations: [Cash-flow buffers for payment disruptions, Alternative claims submission routes, Paper or offline scheduling and prescribing fallbacks]
+    sources: [cms-home, hhs-hipaa, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:6211", "segment:outpatient-ambulatory", "journey:outpatient-revenue-cycle", "journey:e-prescribing", "threat:business-email-compromise", "incident:change-healthcare-2024"]
+    last_verified: 2026-12-20
+
+  - slug: federally-qualified-health-center
+    name: Federally qualified health center (FQHC)
+    category: Outpatient care
+    summary: A community-based health centre that provides comprehensive primary care to underserved populations regardless of ability to pay, and that receives funding under Section 330 of the Public Health Service Act or meets the same requirements.
+    details:
+      purpose: Provide accessible primary, dental, behavioural health and enabling services in medically underserved areas and to underserved populations.
+      role_in_system: FQHCs include health centres that receive grants under Section 330 of the Public Health Service Act (community, migrant, homeless and public housing health centres), "look-alikes" that meet the requirements without the grant, and certain tribal and urban Indian health organisations. Health centres must serve an underserved area or population, offer a sliding fee scale, provide comprehensive primary care, and be governed by a board on which patients form a majority. The programme is administered by HRSA.
+      services: [Primary medical care, Dental care, Behavioural health and substance use services, Pharmacy services, Enabling services such as translation and transportation, Case management, Preventive services and immunisations]
+      typical_staffing: [Physicians, nurse practitioners and physician assistants, Dentists and dental hygienists, Behavioural health clinicians, Community health workers, Enrolment and eligibility specialists, Pharmacists]
+      key_systems: [ehr-systems, practice-management-systems, revenue-cycle-systems, patient-portals, telehealth-platforms, health-information-exchange, healthcare-clearinghouses]
+      payer_mix_notes: Medicaid and uninsured patients are a large part of the patient base. Medicare and Medicaid pay FQHCs under prospective payment arrangements specific to health centres, and Section 330 grants help cover care for uninsured patients.
+      patient_safety_practices: [Medication reconciliation, Test result and referral tracking, Immunisation safety, Culturally and linguistically appropriate communication]
+      cybersecurity_considerations: [Constrained budgets and small IT teams, Shared or hosted EHR services through networks of health centres, Data on vulnerable populations requires strong privacy protection, Phishing and business email compromise against grants and finance staff]
+      regulations: [hipaa-privacy-rule, hipaa-security-rule, hipaa-breach-notification-rule, ssa-title-xix-medicaid, ssa-title-xviii-medicare, 42-cfr-part-2, hicp-405d, hhs-cpgs]
+      resilience_considerations: [Health centres often act as community anchors in disasters, Dependence on grant cycles, Workforce recruitment in underserved areas, Mobile and temporary sites for emergency response]
+    sources: [healthcare-gov-fqhc, hrsa-find-a-health-center, cms-home, applied-insight-editorial]
+    related: ["BELONGS_TO industry:621498", "segment:outpatient-ambulatory", "org:hrsa", "PAYS_FOR payer:medicaid", "guidance:community-resilience", "facility:physician-office"]
+    last_verified: 2026-12-20
+
+  - slug: urgent-care-center
+    name: Urgent care centre
+    category: Outpatient care
+    summary: A walk-in clinic for illnesses and injuries that need prompt attention but are not life-threatening, typically open evenings and weekends.
+    details:
+      purpose: Offer convenient, unscheduled care for minor acute conditions without the cost and wait of an emergency department.
+      role_in_system: There is no single federal definition of urgent care, and centres vary from physician-led clinics with imaging to small nurse-practitioner-led sites. Unlike hospital emergency departments, independent urgent care centres are not generally subject to EMTALA, and they should direct patients with emergency symptoms to an emergency department. Many are owned by health systems or chains.
+      services: [Minor injuries and illnesses, X-ray and point-of-care testing, Suturing and splinting, Occupational health visits, Vaccinations, Telehealth visits]
+      typical_staffing: [Physicians and advanced practice providers, Nurses and medical assistants, Radiologic technologists, Front-desk staff]
+      key_systems: [ehr-systems, practice-management-systems, revenue-cycle-systems, healthcare-clearinghouses, telehealth-platforms, medical-imaging-equipment]
+      payer_mix_notes: Commercial insurance and self-pay visits are common; Medicare and Medicaid coverage depends on how the centre is enrolled and billed.
+      patient_safety_practices: [Triage and recognition of emergency symptoms, Diagnostic follow-up, Antibiotic stewardship]
+      cybersecurity_considerations: [Multi-site chains share EHR and practice management platforms, Online check-in and payment systems are internet facing, Phishing against front-desk staff]
+      regulations: [hipaa-privacy-rule, hipaa-security-rule, hipaa-transactions-code-sets, no-surprises-act, clia]
+      resilience_considerations: [Absorbs demand during respiratory virus surges and disasters, Can serve as overflow for emergency departments, Dependent on staffing and supply]
+    sources: [cms-home, hhs-hipaa, applied-insight-editorial]
+    related: ["BELONGS_TO industry:621493", "segment:outpatient-ambulatory", "facility:freestanding-emergency-department", "technology:telehealth-platforms"]
+    last_verified: 2026-12-20
+
+  - slug: freestanding-emergency-department
+    name: Freestanding emergency department
+    category: Outpatient care
+    summary: An emergency department that is physically separate from a hospital's main campus. It can be an off-campus department of a hospital or, in some states, an independently licensed facility.
+    details:
+      purpose: Provide emergency evaluation and stabilisation in communities without a nearby hospital campus.
+      role_in_system: Hospital-affiliated freestanding emergency departments operate under the hospital's Medicare certification and are subject to EMTALA as dedicated emergency departments of that hospital. Independent freestanding emergency centres are licensed only in some states and are not Medicare-certified as hospital emergency departments, which affects coverage and billing. Both must transfer patients needing admission to a hospital.
+      services: [Emergency evaluation and stabilisation, Laboratory and imaging, Observation in some models, Transfer coordination]
+      typical_staffing: [Emergency physicians, Emergency nurses, Laboratory and imaging technologists, Registration staff]
+      key_systems: [ehr-systems, laboratory-information-systems, radiology-pacs, patient-monitoring, medical-imaging-equipment, health-information-exchange]
+      payer_mix_notes: Coverage and patient cost-sharing differ between hospital-affiliated and independent models; federal surprise-billing protections apply to emergency services, including at independent freestanding emergency departments.
+      patient_safety_practices: [Rapid triage, Sepsis and stroke protocols, Safe transfer and handoff, Medication safety]
+      cybersecurity_considerations: [Dependence on the parent hospital's network and EHR, Remote reading of imaging, Communications with emergency medical services]
+      regulations: [emtala, no-surprises-act, cms-conditions-of-participation, cms-emergency-preparedness-rule, hipaa-security-rule, hipaa-privacy-rule]
+      resilience_considerations: [Transport links to inpatient hospitals, Redundant network connections to the parent hospital, Surge role during regional emergencies]
+    sources: [cms-hospital-guidance, cms-home, applied-insight-editorial]
+    related: ["BELONGS_TO industry:621493", "segment:hospitals-health-systems", "REGULATED_BY regulation:emtala", "REGULATED_BY regulation:no-surprises-act", "facility:general-acute-care-hospital", "category:emergency-medical-services"]
+    last_verified: 2026-12-20
+
+  - slug: skilled-nursing-facility
+    name: Skilled nursing facility (SNF) and nursing facility
+    category: Post-acute care
+    summary: A facility providing 24-hour nursing care, either short-term skilled nursing and rehabilitation after a hospital stay or long-term custodial care for people who cannot live independently.
+    details:
+      purpose: Provide skilled nursing, rehabilitation and long-term care for people with medical needs or functional limitations.
+      role_in_system: The Medicare term "skilled nursing facility" refers to post-acute skilled care that Medicare Part A covers after a qualifying inpatient hospital stay; the Medicaid term "nursing facility" refers mainly to long-term care. Many facilities are certified for both. They must meet the federal requirements for participation for long-term care facilities and are inspected by state survey agencies. NAICS classifies them in 623110.
+      services: [Skilled nursing, Physical, occupational and speech therapy, Wound care, Medication administration, Long-term custodial care, Memory care, Respite care]
+      typical_staffing: [Registered nurses and licensed practical nurses, Certified nursing assistants, Therapists, Medical director and attending clinicians, Social workers, Dietary and activity staff, Administrator]
+      key_systems: [ehr-systems, pharmacy-information-systems, revenue-cycle-systems, nurse-call-systems, health-information-exchange, telehealth-platforms]
+      payer_mix_notes: Medicaid is the main payer for long-term residents, Medicare pays for short-term skilled stays, and private pay and long-term care insurance cover the rest.
+      patient_safety_practices: [Falls prevention, Pressure injury prevention, Infection prevention and outbreak management, Medication safety and antipsychotic stewardship, Elopement prevention]
+      cybersecurity_considerations: [Small IT teams and reliance on hosted vendors, Exchange of records and medication lists with hospitals and pharmacies, Outages affect medication administration records, Residents' financial information is a target]
+      regulations: [cms-conditions-of-participation, cms-emergency-preparedness-rule, ssa-title-xviii-medicare, ssa-title-xix-medicaid, hipaa-privacy-rule, hipaa-security-rule]
+      resilience_considerations: [Residents are highly vulnerable to heat, cold and power loss, Evacuation is difficult and risky, Staffing shortages, Outbreak response capacity]
+    sources: [ecfr, cms-home, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:623110", "segment:post-acute-long-term-care", "PAYS_FOR payer:medicaid", "PAYS_FOR payer:medicare", "safety:falls-prevention", "guidance:extreme-weather-utility-loss"]
+    last_verified: 2026-12-20
+
+  - slug: home-health-agency
+    name: Home health agency
+    category: Post-acute care
+    summary: An organisation that sends nurses and therapists to patients' homes to provide skilled care, often after a hospital stay.
+    details:
+      purpose: Deliver skilled nursing and therapy in the home so that patients can recover or manage illness without institutional care.
+      role_in_system: Medicare covers home health services for beneficiaries who are homebound and need intermittent skilled nursing or therapy under a plan of care certified by a physician or allowed practitioner. Agencies must meet Medicare conditions of participation and complete standardised patient assessments (OASIS). NAICS classifies them in 621610.
+      services: [Skilled nursing visits, Physical, occupational and speech therapy, Home health aide services, Medication management, Wound care, Patient and caregiver education, Remote monitoring]
+      typical_staffing: [Registered nurses, Therapists, Home health aides, Medical social workers, Intake and scheduling coordinators]
+      key_systems: [ehr-systems, remote-patient-monitoring, telehealth-platforms, revenue-cycle-systems, health-information-exchange, identity-access-management]
+      payer_mix_notes: Medicare is a major payer through the home health prospective payment system; Medicaid, Medicare Advantage and commercial plans also cover home health with varying rules.
+      patient_safety_practices: [Medication reconciliation in the home, Falls risk assessment, Infection prevention, Caregiver education]
+      cybersecurity_considerations: [Mobile devices used in patients' homes, Clinicians working over home and cellular networks, Lost or stolen devices, Remote monitoring data flows]
+      regulations: [cms-conditions-of-participation, cms-emergency-preparedness-rule, ssa-title-xviii-medicare, hipaa-privacy-rule, hipaa-security-rule]
+      resilience_considerations: [Tracking patients dependent on electricity during outages, Staff travel in severe weather, Communication with patients during disasters]
+    sources: [ecfr, cms-home, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:621610", "segment:post-acute-long-term-care", "technology:remote-patient-monitoring", "technology:hospital-at-home", "PAYS_FOR payer:medicare"]
+    last_verified: 2026-12-20
+
+  - slug: hospice
+    name: Hospice
+    category: Post-acute care
+    summary: An organisation that provides comfort-focused care for people with a terminal illness and support for their families, usually at home.
+    details:
+      purpose: Relieve pain and symptoms and support the emotional and spiritual needs of patients near the end of life and their families.
+      role_in_system: Under the Medicare hospice benefit, a patient must be certified as terminally ill with a life expectancy of six months or less if the illness runs its normal course, and elects hospice care in place of curative treatment for that illness. Medicare defines four levels of hospice care - routine home care, continuous home care, inpatient respite care and general inpatient care. Care is delivered by an interdisciplinary team in homes, nursing facilities and inpatient hospice units.
+      services: [Pain and symptom management, Nursing visits, Hospice aide services, Social work and counselling, Spiritual care, Bereavement support for families, Respite care, Medications and equipment related to the terminal illness]
+      typical_staffing: [Hospice physicians and medical directors, Registered nurses, Hospice aides, Social workers, Chaplains, Volunteers, Bereavement coordinators]
+      key_systems: [ehr-systems, pharmacy-information-systems, revenue-cycle-systems, telehealth-platforms, identity-access-management]
+      payer_mix_notes: Medicare is the dominant payer for hospice care; Medicaid and private insurance also cover it.
+      patient_safety_practices: [Safe management and disposal of controlled substances in the home, Symptom assessment, Family caregiver education, Falls prevention]
+      cybersecurity_considerations: [Mobile clinicians and devices, Controlled substance records, Small organisations with outsourced IT]
+      regulations: [cms-conditions-of-participation, cms-emergency-preparedness-rule, ssa-title-xviii-medicare, hipaa-privacy-rule, hipaa-security-rule]
+      resilience_considerations: [Maintaining medication supply to homebound patients, Staff travel during emergencies, Coordination with nursing facilities]
+    sources: [ecfr, cms-home, applied-insight-editorial]
+    related: ["BELONGS_TO industry:621610", "segment:post-acute-long-term-care", "guidance:controlled-substance-security", "PAYS_FOR payer:medicare", "facility:home-health-agency"]
+    last_verified: 2026-12-20
+
+  - slug: dialysis-facility
+    name: Dialysis facility
+    category: Outpatient care
+    summary: An outpatient facility that provides dialysis for people with kidney failure, usually several times a week, and supports patients who dialyse at home.
+    details:
+      purpose: Provide life-sustaining dialysis and related care for people with end-stage renal disease (ESRD).
+      role_in_system: People with ESRD can qualify for Medicare regardless of age. Dialysis facilities must meet the Medicare conditions for coverage for ESRD facilities, are paid through the ESRD prospective payment system, and participate in regional ESRD Networks that support quality and emergency coordination. NAICS classifies them in 621492, Kidney Dialysis Centers.
+      services: [In-centre haemodialysis, Home haemodialysis and peritoneal dialysis training and support, Dietary counselling, Social work, Laboratory monitoring, Transplant referral]
+      typical_staffing: [Nephrologists, Dialysis nurses, Patient care technicians, Biomedical technicians who maintain machines and water treatment, Renal dietitians, Social workers]
+      key_systems: [ehr-systems, iomt-devices, patient-monitoring, laboratory-information-systems, revenue-cycle-systems, building-automation]
+      payer_mix_notes: Medicare is the principal payer for dialysis; commercial insurance and Medicaid also pay, and coordination-of-benefits rules apply in the period after a patient becomes eligible for Medicare.
+      patient_safety_practices: [Water and dialysate quality monitoring, Bloodstream infection prevention, Vascular access care, Medication safety]
+      cybersecurity_considerations: [Networked dialysis machines and water treatment controls, Hosted EHRs shared across large multi-site operators, Missed treatments quickly become dangerous, so outages need rapid workarounds]
+      regulations: [cms-conditions-of-participation, cms-emergency-preparedness-rule, ssa-title-xviii-medicare, fdca-524b-cyber-devices, hipaa-security-rule, hipaa-privacy-rule]
+      resilience_considerations: [Treatment cannot be skipped for long, so patients need emergency diet and alternate-site plans, Dependence on electricity and large volumes of treated water, Supply of dialysis fluids and consumables, ESRD Network coordination in disasters]
+    sources: [ecfr, cms-home, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:621492", "segment:outpatient-ambulatory", "condition:chronic-kidney-disease", "PAYS_FOR payer:medicare", "guidance:extreme-weather-utility-loss", "guidance:drug-device-supply-resilience"]
+    last_verified: 2026-12-20
+
+  - slug: clinical-laboratory
+    name: Clinical laboratory
+    category: Diagnostics
+    summary: A laboratory that tests specimens such as blood, urine and tissue to help diagnose, monitor and prevent disease. Labs may be inside hospitals, in physician offices or run as independent reference laboratories.
+    details:
+      purpose: Produce accurate and timely test results that guide diagnosis, treatment and public health action.
+      role_in_system: In the United States, any facility that tests human specimens for health assessment or diagnosis must hold a certificate under the Clinical Laboratory Improvement Amendments (CLIA), administered by CMS with FDA and CDC. Requirements scale with test complexity (waived, moderate and high complexity). Laboratories also report notifiable results to public health. Independent laboratories are classified in NAICS 621511, Medical Laboratories.
+      services: [Clinical chemistry, Haematology, Microbiology, Molecular diagnostics, Anatomic pathology, Blood banking and transfusion services (in hospitals), Reference and esoteric testing, Specimen collection]
+      typical_staffing: [Pathologists, Medical laboratory scientists and technicians, Phlebotomists, Laboratory directors, Specimen processors and couriers, LIS analysts]
+      key_systems: [laboratory-information-systems, ehr-systems, health-information-exchange, revenue-cycle-systems, iomt-devices]
+      payer_mix_notes: Laboratories bill Medicare under the clinical laboratory fee schedule as well as Medicaid and commercial plans; much testing is billed through hospitals or physician practices.
+      patient_safety_practices: [Positive patient identification and specimen labelling, Quality control and proficiency testing, Critical value notification, Diagnostic error reduction]
+      cybersecurity_considerations: [Analysers and middleware connected to the LIS, Interfaces to many EHRs and to public health, A laboratory outage delays diagnosis and transfusions across many hospitals, Concentration of testing in a few large labs]
+      regulations: [clia, hipaa-privacy-rule, hipaa-security-rule, hipaa-transactions-code-sets, cures-act-information-blocking, nist-csf-2]
+      resilience_considerations: [Backup testing arrangements with other laboratories, Reagent and supply resilience, Courier logistics, Surge testing capacity during outbreaks]
+    sources: [cms-clia, ecfr, cdc-home, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:621511", "segment:clinical-laboratories", "REGULATED_BY regulation:clia", "technology:laboratory-information-systems", "incident:synnovis-2024", "journey:public-health-case-reporting"]
+    last_verified: 2026-12-20
+
+  - slug: retail-pharmacy
+    name: Retail and community pharmacy
+    category: Pharmacy
+    summary: A community pharmacy where pharmacists dispense prescription medicines, counsel patients and provide services such as vaccinations.
+    details:
+      purpose: Dispense medications safely and help patients use them well, close to where people live.
+      role_in_system: Community pharmacies, including chain, independent, supermarket and mass-merchant pharmacies, are often the most accessible health professionals in a community. They connect prescribers, pharmacy benefit managers, health plans and wholesalers. Pharmacies are licensed by state boards of pharmacy and register with the DEA to dispense controlled substances. NAICS classifies them in 456110, Pharmacies and Drug Retailers.
+      services: [Prescription dispensing, Medication counselling, Immunisations, Medication therapy management, Point-of-care testing where permitted, Over-the-counter product advice]
+      typical_staffing: [Pharmacists, Pharmacy technicians, Pharmacy clerks]
+      key_systems: [pharmacy-information-systems, healthcare-clearinghouses, revenue-cycle-systems, identity-access-management]
+      payer_mix_notes: Most prescriptions are paid through pharmacy benefit managers acting for Medicare Part D plans, Medicaid, employer plans and marketplace plans, with patient copays or coinsurance.
+      patient_safety_practices: [Drug interaction and allergy checking, Prescription verification, Patient counselling, Controlled substance monitoring]
+      cybersecurity_considerations: [Real-time claims switching through intermediaries, so a switch or clearinghouse outage stops claims processing, E-prescribing connections, Controlled substance diversion and fraud, Point-of-sale payment systems]
+      regulations: [hipaa-privacy-rule, hipaa-security-rule, hipaa-transactions-code-sets, hipaa-breach-notification-rule, prep-act]
+      resilience_considerations: [Drug shortages, Wholesaler concentration, Pharmacy closures creating access gaps, Role in mass vaccination and countermeasure dispensing]
+    sources: [cms-home, hhs-hipaa, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:456110", "segment:pharmaceutical-supply", "journey:e-prescribing", "standard:ncpdp-script", "PAYS_FOR payer:medicare-part-d", "guidance:medical-countermeasure-dispensing"]
+    last_verified: 2026-12-20
+
+  - slug: public-health-department
+    name: Public health department
+    category: Public health
+    summary: A state, local, tribal or territorial government agency responsible for protecting and improving the health of a whole population, through surveillance, prevention, emergency preparedness and services.
+    details:
+      purpose: Prevent disease, prolong life and promote health at population level, guided by the Ten Essential Public Health Services.
+      role_in_system: Health departments investigate outbreaks, run immunisation and disease control programmes, collect vital records and disease reports, inspect food and environmental hazards, and lead the health response in emergencies. Their authority comes mainly from state and local law, and federal agencies such as CDC and ASPR fund and support them. They are classified in NAICS 923120, Administration of Public Health Programs.
+      services: [Disease surveillance and outbreak investigation, Immunisation programmes, Maternal and child health services, Environmental health inspection, Vital records, Public health laboratories, Emergency preparedness and response, Health education and chronic disease prevention]
+      typical_staffing: [Epidemiologists, Public health nurses, Environmental health specialists, Laboratory scientists, Health educators, Informaticians and data analysts, Emergency preparedness coordinators]
+      key_systems: [health-information-exchange, fhir-apis, laboratory-information-systems, cloud-hosting, identity-access-management, predictive-analytics]
+      payer_mix_notes: Public health departments are funded mainly by state and local appropriations and federal grants; some clinical services are billed to Medicaid and other insurers.
+      patient_safety_practices: [Vaccine safety monitoring, Case investigation protocols, Confidentiality of reportable disease data]
+      cybersecurity_considerations: [Large volumes of identifiable surveillance data, Electronic case reporting and laboratory feeds from many partners, Legacy systems and limited security staffing, Public-facing systems during emergencies attract attack]
+      regulations: [hipaa-privacy-rule, pahpa, prep-act, nist-csf-2, cisa-cpg, cures-act-information-blocking]
+      resilience_considerations: [Surge staffing during outbreaks, Data system modernisation, Communications with the public, Continuity of essential services]
+    sources: [cdc-home, aspr-cip, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:923120", "segment:public-health-system", "category:public-health", "program:nndss", "journey:public-health-case-reporting", "org:naccho"]
+    last_verified: 2026-12-20
+
+  - slug: blood-establishment
+    name: Blood establishment and blood bank
+    category: Diagnostics
+    summary: An organisation that collects, tests, processes, stores and distributes blood and blood components for transfusion, including community blood centres and hospital blood banks.
+    details:
+      purpose: Ensure a safe, adequate supply of blood components for surgery, trauma, cancer care, childbirth and chronic conditions.
+      role_in_system: The FDA regulates blood and blood components as biological products. Establishments that collect or process blood must register with FDA and follow current good manufacturing practice and donor eligibility and testing requirements; those shipping across state lines are licensed. Hospital transfusion services are also subject to CLIA. Community blood centres are classified in NAICS 621991, Blood and Organ Banks.
+      services: [Donor recruitment and collection, Donor eligibility screening, Infectious disease testing, Component processing, Storage and distribution, Compatibility testing and transfusion services]
+      typical_staffing: [Medical directors, Phlebotomists and collection staff, Laboratory scientists, Quality assurance staff, Logistics and distribution staff, Donor recruiters]
+      key_systems: [laboratory-information-systems, ehr-systems, health-information-exchange, building-automation, real-time-location-systems]
+      payer_mix_notes: Blood centres are generally paid by hospitals for the components they supply; hospitals recover costs through their own payment arrangements.
+      patient_safety_practices: [Donor eligibility and testing, Product labelling and traceability, Patient identification before transfusion, Haemovigilance and adverse event reporting]
+      cybersecurity_considerations: [Blood establishment computer software is regulated as a medical device, Temperature monitoring and cold chain controls, Inventory and distribution systems shared with hospitals, An outage can halt collection and release of products]
+      regulations: [clia, fdca-524b-cyber-devices, hipaa-privacy-rule, hipaa-security-rule, nist-csf-2]
+      resilience_considerations: [Short shelf life of components, especially platelets, means supply cannot be stockpiled for long, Donor turnout drops in severe weather and emergencies, Regional sharing arrangements]
+    sources: [fda-blood-products, ecfr, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:621991", "segment:clinical-laboratories", "category:laboratories-blood-pharmaceuticals", "org:fda", "REGULATED_BY regulation:clia", "incident:synnovis-2024"]
+    last_verified: 2026-12-20

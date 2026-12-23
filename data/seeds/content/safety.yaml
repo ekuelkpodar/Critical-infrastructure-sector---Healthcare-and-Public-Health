@@ -1,0 +1,369 @@
+table: safety_controls
+# Patient safety education topics. Educational only: this content does not replace qualified
+# clinicians, infection preventionists, patient safety officers or compliance specialists, and it is
+# not clinical guidance. No statistics are stated; see the cited sources for current data.
+# URLs checked 2026-12-20. Sites marked "403 to automated clients" refuse scripted requests from the
+# verification environment; for those, an Internet Archive capture with HTTP 200 was confirmed.
+sources:
+  - {slug: psnet-systems-approach, name: "PSNet Primer: Systems Approach", publisher: Agency for Healthcare Research and Quality, url: "https://psnet.ahrq.gov/primer/systems-approach", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: psnet-rca, name: "PSNet Primer: Root Cause Analysis", publisher: Agency for Healthcare Research and Quality, url: "https://psnet.ahrq.gov/primer/root-cause-analysis", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: psnet-culture-of-safety, name: "PSNet Primer: Culture of Safety", publisher: Agency for Healthcare Research and Quality, url: "https://psnet.ahrq.gov/primer/culture-safety", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: psnet-high-reliability, name: "PSNet Primer: High Reliability", publisher: Agency for Healthcare Research and Quality, url: "https://psnet.ahrq.gov/primer/high-reliability", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: psnet-diagnostic-errors, name: "PSNet Primer: Diagnostic Errors", publisher: Agency for Healthcare Research and Quality, url: "https://psnet.ahrq.gov/primer/diagnostic-errors", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: psnet-medication-errors, name: "PSNet Primer: Medication Errors and Adverse Drug Events", publisher: Agency for Healthcare Research and Quality, url: "https://psnet.ahrq.gov/primer/medication-errors-and-adverse-drug-events", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: psnet-falls, name: "PSNet Primer: Falls", publisher: Agency for Healthcare Research and Quality, url: "https://psnet.ahrq.gov/primer/falls", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: psnet-alert-fatigue, name: "PSNet Primer: Alert Fatigue", publisher: Agency for Healthcare Research and Quality, url: "https://psnet.ahrq.gov/primer/alert-fatigue", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: psnet-reporting, name: "PSNet Primer: Reporting Patient Safety Events", publisher: Agency for Healthcare Research and Quality, url: "https://psnet.ahrq.gov/primer/reporting-patient-safety-events", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: psnet-hai, name: "PSNet Primer: Health Care-Associated Infections", publisher: Agency for Healthcare Research and Quality, url: "https://psnet.ahrq.gov/primer/health-care-associated-infections", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: psnet-checklists, name: "PSNet Primer: Checklists", publisher: Agency for Healthcare Research and Quality, url: "https://psnet.ahrq.gov/primer/checklists", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: psnet-wrong-site-surgery, name: "PSNet Primer: Wrong-Site, Wrong-Procedure, and Wrong-Patient Surgery", publisher: Agency for Healthcare Research and Quality, url: "https://psnet.ahrq.gov/primer/wrong-site-wrong-procedure-and-wrong-patient-surgery", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: who-safe-surgery, name: "Safe Surgery: tools and resources (WHO Surgical Safety Checklist)", publisher: World Health Organization, url: "https://www.who.int/teams/integrated-health-services/patient-safety/research/safe-surgery/tool-and-resources", license: WHO terms of use, access_method: manual}
+  - {slug: who-hand-hygiene, name: Hand hygiene, publisher: World Health Organization, url: "https://www.who.int/teams/integrated-health-services/infection-prevention-control/hand-hygiene", license: WHO terms of use, access_method: manual}
+  - {slug: cdc-hand-hygiene-hcp, name: Clinical Safety - Hand Hygiene for Healthcare Workers, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/clean-hands/hcp/clinical-safety/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-hai, name: Healthcare-Associated Infections (HAIs), publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/healthcare-associated-infections/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-nhsn, name: National Healthcare Safety Network (NHSN), publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/nhsn/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-sepsis-core-elements, name: Hospital Sepsis Program Core Elements, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/sepsis/hcp/core-elements/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: onc-safer-guides, name: SAFER Guides (Safety Assurance Factors for EHR Resilience), publisher: Assistant Secretary for Technology Policy / Office of the National Coordinator for Health IT, url: "https://www.healthit.gov/topic/safety/safer-guides", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: jc-npsg, name: National Patient Safety Goals, publisher: The Joint Commission, url: "https://www.jointcommission.org/en-us/standards/national-patient-safety-goals", license: Public web pages (standards copyrighted, summarised only), access_method: manual, notes: "Site returns HTTP 403 to automated clients; Internet Archive capture with HTTP 200 confirmed (2026)."}
+  - {slug: ismp, name: Institute for Safe Medication Practices, publisher: Institute for Safe Medication Practices, url: "https://www.ismp.org/", license: Public web pages, access_method: manual}
+items:
+  - slug: swiss-cheese-model
+    name: Swiss cheese model of accident causation
+    category: Safety science
+    summary: James Reason's model showing that harm usually happens when weaknesses in several layers of defense line up, so safety depends on strengthening systems rather than blaming individuals.
+    details:
+      what_it_is: A model developed by psychologist James Reason in which each layer of defense (technology, procedures, training, supervision) is pictured as a slice of Swiss cheese with holes. Holes come from active failures (unsafe acts at the front line) and latent conditions (design, staffing, policy and organizational decisions). Harm occurs when holes in several slices align.
+      why_it_matters: It underpins the systems approach to patient safety promoted by AHRQ and others. It explains why focusing only on the last person involved rarely prevents recurrence and why latent conditions deserve attention.
+      key_elements:
+        - Distinction between active failures and latent conditions
+        - Multiple, independent layers of defense
+        - Attention to organizational and design factors upstream of the bedside
+        - Use in incident analysis to find where defenses can be strengthened
+      common_pitfalls:
+        - Treating the model as a full explanation rather than a way of thinking
+        - Adding layers that are not independent, so one failure defeats several
+        - Ignoring how layers erode over time through workarounds and drift
+      related_requirements:
+        - AHRQ PSNet systems approach primer
+        - Used widely in root cause analysis and safety training
+    sources: [psnet-systems-approach, ahrq-psnet]
+    related: ["safety:root-cause-analysis", "safety:just-culture", "safety:high-reliability-organizations", "safety:health-it-safety", "course:patient-safety-foundations"]
+    last_verified: 2026-12-20
+
+  - slug: root-cause-analysis
+    name: Root cause analysis
+    category: Learning from events
+    summary: A structured team method for understanding why a patient safety event happened, focused on system causes and actions that prevent recurrence.
+    details:
+      what_it_is: A retrospective analysis of a serious adverse event or close call that identifies contributing factors in systems and processes. Approaches such as RCA2 (root cause analysis and action) emphasize strong, sustainable corrective actions and follow-up.
+      why_it_matters: The Joint Commission's sentinel event policy expects accredited organizations to conduct a comprehensive systematic analysis and develop a corrective action plan after a sentinel event. Done well, analysis turns harm into learning.
+      key_elements:
+        - Timely, interdisciplinary team review with people who know the work
+        - Focus on systems and processes rather than individual blame
+        - Identification of contributing factors and latent conditions
+        - Action hierarchy favouring stronger actions (design changes, forcing functions) over weaker ones (reminders, retraining alone)
+        - Measurement to confirm actions worked
+      common_pitfalls:
+        - Stopping at "human error" as the cause
+        - Relying mainly on education and policy changes as actions
+        - Not closing the loop or sharing lessons across the organization
+        - Excluding patients and families from the learning process where appropriate
+      related_requirements:
+        - Joint Commission Sentinel Event Policy (comprehensive systematic analysis and action plan)
+        - CMS Conditions of Participation quality assessment and performance improvement requirements (42 CFR 482.21)
+    sources: [psnet-rca, ahrq-psnet]
+    related: ["safety:swiss-cheese-model", "safety:safety-reporting-systems", "safety:just-culture", "GUIDED_BY regulation:joint-commission-accreditation", "regulation:cms-conditions-of-participation", "org:joint-commission"]
+    last_verified: 2026-12-20
+
+  - slug: healthcare-associated-infections
+    name: Healthcare-associated infections (HAIs)
+    category: Infection prevention
+    summary: Infections patients acquire while receiving care, such as central line-associated bloodstream infections and surgical site infections, many of which are preventable with consistent practices.
+    details:
+      what_it_is: Infections that develop as a result of healthcare, including central line-associated bloodstream infection (CLABSI), catheter-associated urinary tract infection (CAUTI), surgical site infection (SSI), ventilator-associated events, Clostridioides difficile infection and infections with antimicrobial-resistant organisms. CDC tracks them through the National Healthcare Safety Network (NHSN).
+      why_it_matters: HAIs cause patient harm and are a major focus of public reporting and CMS quality programs. Prevention depends on reliable practice by every team member, every time.
+      key_elements:
+        - Evidence-based prevention bundles for device and procedure-related infections
+        - Hand hygiene and environmental cleaning
+        - Surveillance using standard NHSN definitions
+        - Antimicrobial stewardship
+        - Feedback of data to frontline teams
+      common_pitfalls:
+        - Inconsistent adherence to bundles across shifts and units
+        - Treating surveillance as a reporting exercise without acting on results
+        - Leaving devices in place longer than necessary
+      related_requirements:
+        - CDC NHSN reporting used by CMS quality reporting programs
+        - CMS Conditions of Participation infection prevention and control program (42 CFR 482.42)
+        - Joint Commission infection prevention and control standards
+    sources: [cdc-hai, cdc-nhsn, psnet-hai, cdc-home]
+    related: ["safety:hand-hygiene", "safety:sepsis-recognition", "org:cdc", "regulation:cms-conditions-of-participation", "facility:general-acute-care-hospital"]
+    last_verified: 2026-12-20
+
+  - slug: medication-safety
+    name: Medication safety
+    category: Medications
+    summary: Preventing errors and harm across prescribing, transcribing, dispensing, administering and monitoring medicines.
+    details:
+      what_it_is: The set of practices and system designs that reduce medication errors and adverse drug events. It spans ordering (including e-prescribing and clinical decision support), pharmacy verification, dispensing, barcode-supported administration, reconciliation at transitions and monitoring.
+      why_it_matters: Medication use is one of the most common sources of preventable harm. High-alert medications such as anticoagulants, insulin and opioids carry heightened risk.
+      key_elements:
+        - Medication reconciliation at admission, transfer and discharge
+        - Barcode medication administration and smart infusion pumps
+        - Clinical decision support tuned to avoid alert fatigue
+        - Special safeguards for high-alert medications
+        - Pharmacist involvement and patient education
+        - Reporting and learning from medication errors and near misses
+      common_pitfalls:
+        - Workarounds of barcode scanning
+        - Look-alike, sound-alike names and packaging
+        - Excessive, low-value alerts that are overridden by habit
+        - Incomplete medication lists at transitions of care
+      related_requirements:
+        - Joint Commission National Patient Safety Goals (including medication labeling, anticoagulant safety and medication reconciliation)
+        - CMS Conditions of Participation pharmaceutical services (42 CFR 482.23 and 482.25)
+        - ISMP guidance on high-alert medications
+    sources: [psnet-medication-errors, ismp, jc-npsg]
+    related: ["technology:pharmacy-information-systems", "technology:infusion-pumps", "technology:clinical-decision-support", "journey:e-prescribing", "guidance:controlled-substance-security", "safety:alarm-safety"]
+    last_verified: 2026-12-20
+
+  - slug: diagnostic-safety
+    name: Diagnostic safety
+    category: Diagnosis
+    summary: Reducing missed, wrong and delayed diagnoses by improving how information is gathered, interpreted, communicated and followed up.
+    details:
+      what_it_is: The National Academies defined diagnostic error as the failure to establish an accurate and timely explanation of the patient's health problem or to communicate that explanation to the patient. Diagnostic safety work addresses cognitive factors, system factors and test result follow-up.
+      why_it_matters: Diagnostic errors are a significant and under-measured source of patient harm, often involving communication breakdowns and missed test results.
+      key_elements:
+        - Reliable closed-loop communication of test results and referrals
+        - Engaging patients in the diagnostic process
+        - Decision support and second opinions in high-risk situations
+        - Learning from diagnostic error cases
+        - Teamwork among clinicians, laboratories and radiology
+      common_pitfalls:
+        - Abnormal results not followed up after handoffs or discharge
+        - Premature closure on an initial diagnosis
+        - Assuming technology alone will catch missed diagnoses
+      related_requirements:
+        - Joint Commission National Patient Safety Goal on reporting critical results
+        - ONC SAFER Guide on test results reporting and follow-up
+    sources: [psnet-diagnostic-errors, onc-safer-guides, ahrq-psnet]
+    related: ["technology:laboratory-information-systems", "technology:radiology-pacs", "journey:referral-information-exchange", "safety:health-it-safety", "technology:clinical-decision-support"]
+    last_verified: 2026-12-20
+
+  - slug: falls-prevention
+    name: Falls prevention
+    category: Patient harm prevention
+    summary: Identifying patients at risk of falling and putting individualized measures in place, in hospitals, long-term care and the home.
+    details:
+      what_it_is: A program combining risk assessment, individualized interventions (mobility support, toileting schedules, medication review, environmental changes) and post-fall review. AHRQ provides hospital and long-term care toolkits.
+      why_it_matters: Falls can cause serious injury, especially in older adults and patients taking sedating medications, and are a common reportable event.
+      key_elements:
+        - Validated risk screening on admission and when condition changes
+        - Interventions tailored to each patient's risk factors
+        - Medication review for drugs that increase fall risk
+        - Patient and family engagement
+        - Post-fall huddles to learn and adjust care
+      common_pitfalls:
+        - Applying the same generic precautions to every patient
+        - Over-reliance on bed alarms, which add to alarm burden
+        - Restricting mobility in ways that increase deconditioning
+      related_requirements:
+        - CMS long-term care facility requirements on accident prevention
+        - Joint Commission standards on assessment and fall reduction
+    sources: [psnet-falls, ahrq-psnet]
+    related: ["facility:skilled-nursing-facility", "facility:general-acute-care-hospital", "safety:alarm-safety", "safety:medication-safety", "condition:arthritis"]
+    last_verified: 2026-12-20
+
+  - slug: surgical-safety-checklist
+    name: Surgical safety checklist
+    category: Procedures
+    summary: The World Health Organization's checklist of critical safety checks before anesthesia, before incision and before the patient leaves the operating room, designed to improve teamwork and prevent avoidable errors.
+    details:
+      what_it_is: A tool published by WHO in 2008 as part of the Safe Surgery Saves Lives initiative. It structures three pauses (sign in, time out, sign out) to confirm patient identity, procedure and site, anesthesia safety, anticipated critical events, counts and specimen labeling. It is meant to be adapted locally.
+      why_it_matters: It provides a shared moment for the team to speak up and confirm critical information. In the United States, the Joint Commission Universal Protocol addresses wrong-site, wrong-procedure and wrong-person surgery.
+      key_elements:
+        - Sign in before induction of anesthesia
+        - Time out before skin incision with the whole team engaged
+        - Sign out before the patient leaves the operating room
+        - Local adaptation and team training
+        - Leadership support and auditing of real use
+      common_pitfalls:
+        - Reading the checklist as a box-ticking exercise without team engagement
+        - Skipping steps under time pressure
+        - Hierarchies that discourage team members from speaking up
+      related_requirements:
+        - WHO Surgical Safety Checklist
+        - Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery
+    sources: [who-safe-surgery, psnet-checklists, psnet-wrong-site-surgery]
+    related: ["org:who", "facility:ambulatory-surgical-center", "facility:general-acute-care-hospital", "safety:high-reliability-organizations", "technology:robotic-surgery"]
+    last_verified: 2026-12-20
+
+  - slug: hand-hygiene
+    name: Hand hygiene
+    category: Infection prevention
+    summary: Cleaning hands with alcohol-based hand rub or soap and water at the right moments, the single most basic measure for preventing the spread of infections in healthcare.
+    details:
+      what_it_is: Practices recommended by CDC and WHO for when and how healthcare personnel clean their hands. The WHO "My 5 Moments for Hand Hygiene" are before touching a patient, before a clean or aseptic procedure, after body fluid exposure risk, after touching a patient and after touching patient surroundings.
+      why_it_matters: Hands of healthcare workers are a common route for transmitting organisms between patients and environments. Hand hygiene underpins prevention of healthcare-associated infections and antimicrobial resistance.
+      key_elements:
+        - Alcohol-based hand rub available at the point of care
+        - Soap and water when hands are visibly soiled and for certain organisms such as C. difficile
+        - Monitoring adherence and giving feedback
+        - Leadership role-modelling and patient engagement
+        - Glove use as a complement to, not a replacement for, hand hygiene
+      common_pitfalls:
+        - Monitoring that measures only a small, observed sample
+        - Product not available where care happens
+        - Assuming gloves remove the need for hand hygiene
+      related_requirements:
+        - CDC hand hygiene recommendations for healthcare settings
+        - WHO Guidelines on Hand Hygiene in Health Care
+        - Joint Commission National Patient Safety Goal on infection prevention
+    sources: [cdc-hand-hygiene-hcp, who-hand-hygiene, jc-npsg]
+    related: ["safety:healthcare-associated-infections", "org:cdc", "org:who", "guidance:pandemic-preparedness"]
+    last_verified: 2026-12-20
+
+  - slug: sepsis-recognition
+    name: Sepsis recognition and response
+    category: Clinical deterioration
+    summary: Recognizing sepsis early and treating it promptly, supported by hospital-wide sepsis programs such as those described in CDC's Hospital Sepsis Program Core Elements.
+    details:
+      what_it_is: Sepsis is the body's extreme response to an infection and is a medical emergency. Hospital sepsis programs combine leadership commitment, accountability, multiprofessional expertise, action, tracking, reporting and education, as set out in CDC's Hospital Sepsis Program Core Elements (2023).
+      why_it_matters: Sepsis can rapidly lead to organ failure and death; early recognition and treatment improve outcomes. CMS measures sepsis care through quality reporting.
+      key_elements:
+        - Screening and early warning processes in emergency and inpatient settings
+        - Protocols for timely evaluation and treatment
+        - Program leadership and data tracking
+        - Education of clinicians, patients and families on early signs
+        - Attention to sepsis after discharge and in post-acute settings
+      common_pitfalls:
+        - Screening tools that generate many false alerts and are ignored
+        - Delays at handoffs and transfers
+        - Measuring compliance without examining outcomes
+      related_requirements:
+        - CDC Hospital Sepsis Program Core Elements
+        - CMS Severe Sepsis and Septic Shock Management Bundle measure (SEP-1) in hospital quality reporting
+    sources: [cdc-sepsis-core-elements, cdc-home]
+    related: ["safety:healthcare-associated-infections", "technology:predictive-analytics", "technology:clinical-decision-support", "safety:diagnostic-safety", "org:cdc"]
+    last_verified: 2026-12-20
+
+  - slug: alarm-safety
+    name: Clinical alarm safety
+    category: Medical devices
+    summary: Making sure clinical alarms from monitors, pumps and other devices are meaningful and acted on, and reducing alarm fatigue caused by excessive non-actionable alarms.
+    details:
+      what_it_is: Managing the configuration, delivery and response to alarms from physiologic monitors, ventilators, infusion pumps and other devices, together with secondary notification systems. Alarm fatigue occurs when clinicians are exposed to so many alarms that they become desensitized.
+      why_it_matters: Missed or ignored alarms have been linked to patient harm. The Joint Commission made alarm system safety a National Patient Safety Goal for hospitals.
+      key_elements:
+        - Organization-wide alarm management governance
+        - Defaults and thresholds set for clinical relevance by patient population
+        - Monitoring only patients with a clinical indication
+        - Reliable secondary notification to the right clinician
+        - Education and periodic review of alarm data
+      common_pitfalls:
+        - Default settings left unchanged from the manufacturer
+        - Adding new alarm sources without considering total burden
+        - Silencing or disabling alarms as a workaround
+      related_requirements:
+        - Joint Commission National Patient Safety Goal on clinical alarm safety (hospitals)
+        - AAMI alarm management resources
+    sources: [psnet-alert-fatigue, jc-npsg, ahrq-psnet]
+    related: ["technology:patient-monitoring", "technology:infusion-pumps", "technology:nurse-call-systems", "org:aami", "safety:health-it-safety"]
+    last_verified: 2026-12-20
+
+  - slug: high-reliability-organizations
+    name: High reliability organizations
+    category: Safety culture
+    summary: Organizations that operate in hazardous conditions with very few serious failures by staying alert to risk, deferring to expertise and learning continuously; healthcare has adopted these principles to reduce harm.
+    details:
+      what_it_is: A concept from studies of aviation, nuclear power and naval aircraft carriers, described by Weick and Sutcliffe through five principles - preoccupation with failure, reluctance to simplify, sensitivity to operations, commitment to resilience and deference to expertise.
+      why_it_matters: It gives health systems a framework for building cultures where problems are surfaced early and handled before they cause harm. AHRQ and the Joint Commission promote high reliability concepts.
+      key_elements:
+        - Leadership commitment to zero preventable harm as a goal
+        - Safety culture where staff speak up without fear
+        - Daily safety huddles and situational awareness
+        - Standardized processes and robust improvement methods
+        - Learning from near misses as well as harm
+      common_pitfalls:
+        - Adopting slogans without changing systems
+        - Treating reliability as only standardization, ignoring adaptability
+        - Neglecting frontline input
+      related_requirements:
+        - AHRQ PSNet high reliability primer
+        - Joint Commission leadership standards on safety culture
+    sources: [psnet-high-reliability, psnet-culture-of-safety]
+    related: ["safety:just-culture", "safety:swiss-cheese-model", "safety:safety-reporting-systems", "org:ahrq", "org:joint-commission"]
+    last_verified: 2026-12-20
+
+  - slug: just-culture
+    name: Just culture
+    category: Safety culture
+    summary: A fair approach to accountability that distinguishes human error, at-risk behavior and reckless behavior, so people feel safe reporting problems while individuals remain accountable for their choices.
+    details:
+      what_it_is: A model, associated with David Marx and with James Reason's work, in which human error is met with consolation and system redesign, at-risk behavior (drift into unsafe habits) with coaching and removal of incentives, and reckless behavior with appropriate discipline.
+      why_it_matters: Fear of blame suppresses reporting, and without reports organizations cannot learn. Just culture supports a culture of safety, a concept AHRQ measures through its Surveys on Patient Safety Culture.
+      key_elements:
+        - Clear distinction among human error, at-risk behavior and reckless behavior
+        - Consistent application by managers using a shared decision approach
+        - Focus on system design and behavioral choices, not outcomes alone
+        - Transparency with staff about how events are handled
+      common_pitfalls:
+        - Equating just culture with "no blame" for any behavior
+        - Judging actions by outcome severity rather than the behavior
+        - Inconsistent application between professions or levels of seniority
+      related_requirements:
+        - AHRQ PSNet culture of safety primer
+        - Joint Commission leadership standards on a culture of safety
+    sources: [psnet-culture-of-safety, ahrq-psnet]
+    related: ["safety:safety-reporting-systems", "safety:high-reliability-organizations", "safety:root-cause-analysis", "guidance:workplace-violence-prevention", "guidance:workforce-resilience"]
+    last_verified: 2026-12-20
+
+  - slug: health-it-safety
+    name: Health IT safety
+    category: Health IT
+    summary: Making sure electronic health records and other health IT are designed, configured and used safely, and that care can continue safely when they fail.
+    details:
+      what_it_is: The sociotechnical discipline of preventing harm related to health IT, from usability and configuration problems to interface errors and downtime. The ONC SAFER Guides (Safety Assurance Factors for EHR Resilience), updated in 2025, provide self-assessment checklists for organizations.
+      why_it_matters: EHRs and connected systems sit in almost every care process. Design flaws, misconfigured alerts and outages - including those caused by cyberattacks - can directly affect patient safety. CMS requires hospitals participating in the Medicare Promoting Interoperability Program to attest to completing a SAFER Guides self-assessment.
+      key_elements:
+        - Using the SAFER Guides to assess high-priority practices, contingency planning and other areas
+        - Governance that includes clinicians, IT, patient safety and vendors
+        - Testing changes and interfaces before go-live
+        - Reporting and analysing health IT-related safety events
+        - Planned downtime procedures and recovery
+      common_pitfalls:
+        - Treating health IT problems as purely technical
+        - Configuration changes made without clinical safety review
+        - Assuming downtime will be short
+      related_requirements:
+        - ONC SAFER Guides
+        - CMS Medicare Promoting Interoperability Program SAFER Guides attestation (eligible hospitals and critical access hospitals)
+    sources: [onc-safer-guides, healthit-gov, ahrq-psnet]
+    related: ["technology:ehr-systems", "control:downtime-procedures", "guidance:ehr-downtime-planning", "threat:ehr-outage", "org:astp-onc", "safety:alarm-safety"]
+    last_verified: 2026-12-20
+
+  - slug: safety-reporting-systems
+    name: Patient safety event reporting systems
+    category: Learning from events
+    summary: Systems that let staff report errors, near misses and unsafe conditions so the organization can learn and fix problems before they cause harm.
+    details:
+      what_it_is: Internal reporting systems capture events and hazards for analysis. In the United States, Patient Safety Organizations under the Patient Safety and Quality Improvement Act of 2005 provide privilege and confidentiality protections for analysis, and AHRQ maintains Common Formats for consistent reporting.
+      why_it_matters: Most events are never reported; reporting systems are valuable only when they lead to visible improvement. They complement, rather than replace, other detection methods such as trigger tools.
+      key_elements:
+        - Easy, non-punitive reporting open to all staff
+        - Timely review, analysis and prioritisation
+        - Feedback to reporters about actions taken
+        - Use of standard formats to compare and aggregate data
+        - Linkage to root cause analysis and improvement work
+      common_pitfalls:
+        - Reports collected but not analysed or acted on
+        - No feedback, leading staff to stop reporting
+        - Using report counts as a measure of safety performance
+      related_requirements:
+        - Patient Safety and Quality Improvement Act of 2005 and Patient Safety Organizations
+        - AHRQ Common Formats
+        - Joint Commission Sentinel Event Policy
+    sources: [psnet-reporting, ahrq-psnet]
+    related: ["safety:root-cause-analysis", "safety:just-culture", "safety:high-reliability-organizations", "org:ahrq", "safety:health-it-safety"]
+    last_verified: 2026-12-20

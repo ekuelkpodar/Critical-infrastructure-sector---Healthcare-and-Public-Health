@@ -1,0 +1,217 @@
+# Payer programme profiles. Educational descriptions only; no enrolment, spending or premium figures are
+# stated here (those are served from statistical_observations with provenance, e.g. CMS National Health
+# Expenditure data). `nhe_key` names the NHE source-of-funds line that contains each programme.
+table: payer_programs
+sources:
+  - {slug: medicare-gov, name: Medicare.gov - Get started with Medicare, publisher: Centers for Medicare & Medicaid Services, url: "https://www.medicare.gov/basics/get-started-with-medicare", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: medicare-gov-part-d, name: Medicare.gov - Drug coverage (Part D), publisher: Centers for Medicare & Medicaid Services, url: "https://www.medicare.gov/drug-coverage-part-d", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: medicaid-gov, name: Medicaid.gov, publisher: Centers for Medicare & Medicaid Services, url: "https://www.medicaid.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: medicaid-gov-chip, name: "Children's Health Insurance Program (CHIP)", publisher: Centers for Medicare & Medicaid Services, url: "https://www.medicaid.gov/chip", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: healthcare-gov, name: HealthCare.gov, publisher: Centers for Medicare & Medicaid Services, url: "https://www.healthcare.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: tricare-mil, name: TRICARE, publisher: Defense Health Agency, url: "https://www.tricare.mil/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: va-health-care, name: VA Health Care, publisher: U.S. Department of Veterans Affairs, url: "https://www.va.gov/health-care/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: dol-owcp, name: Office of Workers' Compensation Programs, publisher: U.S. Department of Labor, url: "https://www.dol.gov/agencies/owcp", license: U.S. Government work (public domain), access_method: manual}
+items:
+  - slug: medicare
+    name: Medicare (Original Medicare, Parts A and B)
+    category: Public programme
+    nhe_key: payer:medicare
+    summary: The federal health insurance programme for people aged 65 and older, certain younger people with disabilities, and people with end-stage renal disease. Original Medicare pays providers directly on a fee-for-service basis.
+    details:
+      who_it_covers: People aged 65 or older who qualify through their own or a spouse's work history, people under 65 who have received Social Security disability benefits for a qualifying period, and people with end-stage renal disease or amyotrophic lateral sclerosis.
+      how_it_is_financed: Part A (hospital insurance) is financed mainly by payroll taxes paid into the Hospital Insurance Trust Fund. Part B (medical insurance) is financed by beneficiary premiums and federal general revenues through the Supplementary Medical Insurance Trust Fund. Beneficiaries also pay deductibles and coinsurance, which many cover with supplemental Medigap, employer retiree or Medicaid coverage.
+      administered_by: Centers for Medicare & Medicaid Services, with claims processed by Medicare Administrative Contractors; the Social Security Administration handles most enrolment.
+      key_features: ["Part A covers inpatient hospital, skilled nursing facility, hospice and some home health care", "Part B covers physician services, outpatient care, preventive services, durable medical equipment and some home health care", Providers are paid through prospective payment systems and fee schedules, Established by Title XVIII of the Social Security Act in 1965, Beneficiaries can choose Original Medicare or a Medicare Advantage plan]
+      transactions: [x12-transactions, npi, icd-10-cm, icd-10-pcs, cpt, hcpcs]
+      program_integrity: CMS uses prepayment edits, medical review, recovery audit contractors, provider enrolment screening and fraud prevention analytics; the HHS Office of Inspector General and the Department of Justice investigate fraud.
+      resilience_considerations: Medicare Administrative Contractors and CMS systems process very large claim volumes. CMS has used advance and accelerated payments to support providers when claims processing was disrupted, and providers depend on clearinghouses to reach Medicare contractors.
+    sources: [medicare-gov, cms-home, cms-nhe, applied-insight-editorial]
+    related: ["REGULATED_BY regulation:ssa-title-xviii-medicare", "payer:medicare-advantage", "payer:medicare-part-d", "journey:medicare-enrollment", "journey:claims-adjudication-appeals", "org:cms", "course:health-insurance-coverage"]
+    last_verified: 2026-12-20
+
+  - slug: medicare-advantage
+    name: Medicare Advantage (Part C)
+    category: Public programme
+    nhe_key: payer:medicare
+    summary: Private health plans approved by Medicare that provide Part A and Part B benefits, usually with Part D drug coverage, in place of Original Medicare.
+    details:
+      who_it_covers: Medicare beneficiaries enrolled in Parts A and B who choose to join a private plan available in their area, including special needs plans for people with certain chronic conditions, institutional needs or dual Medicare-Medicaid eligibility.
+      how_it_is_financed: CMS pays plans a risk-adjusted amount per enrollee each month based on a bidding process and benchmarks, funded from the Medicare trust funds. Enrollees continue to pay the Part B premium and may pay a plan premium and cost-sharing.
+      administered_by: Private insurers and health plans under contract with CMS.
+      key_features: [Plans must cover all services covered by Original Medicare, Often use provider networks and prior authorisation, Annual limit on out-of-pocket costs for covered Part A and B services, May offer supplemental benefits such as dental and vision, Plan quality is rated through a star ratings system]
+      transactions: [x12-transactions, hl7-fhir, npi, icd-10-cm, cpt, hcpcs]
+      program_integrity: CMS conducts risk adjustment data validation audits and oversight of plan compliance, including network adequacy and prior authorisation practices; federal rules require payer APIs and timelines for prior authorisation decisions.
+      resilience_considerations: Plans rely on their own claims platforms, delegated vendors and clearinghouses. Disruptions to plan or intermediary systems can delay authorisations and payments to providers.
+    sources: [medicare-gov, cms-home, cms-nhe, applied-insight-editorial]
+    related: ["payer:medicare", "payer:medicare-part-d", "journey:prior-authorization", "REGULATED_BY regulation:cms-interoperability-prior-authorization-rule", "segment:health-insurance", "category:health-plans-payers"]
+    last_verified: 2026-12-20
+
+  - slug: medicare-part-d
+    name: Medicare Part D (prescription drug coverage)
+    category: Public programme
+    nhe_key: payer:medicare
+    summary: Voluntary outpatient prescription drug coverage for Medicare beneficiaries, offered through private stand-alone drug plans or Medicare Advantage drug plans.
+    details:
+      who_it_covers: Medicare beneficiaries who enrol in a stand-alone prescription drug plan or a Medicare Advantage plan with drug coverage. Low-income beneficiaries can receive Extra Help with premiums and cost-sharing.
+      how_it_is_financed: Federal subsidies from the Supplementary Medical Insurance Trust Fund (largely general revenues), beneficiary premiums, state contributions for dual-eligible beneficiaries, and manufacturer discounts.
+      administered_by: Private plan sponsors under contract with CMS, typically working with pharmacy benefit managers.
+      key_features: [Created by the Medicare Prescription Drug, Improvement, and Modernization Act of 2003 and launched in 2006, Plans use formularies and pharmacy networks, The Inflation Reduction Act of 2022 introduced an annual out-of-pocket cap and Medicare drug price negotiation, Plan sponsors must support the adopted electronic prescribing standards]
+      transactions: [ncpdp-script, rxnorm, npi, x12-transactions]
+      program_integrity: CMS and plan sponsors monitor prescription drug events, pharmacy and prescriber fraud, and opioid overuse through safety edits and drug management programmes.
+      resilience_considerations: Real-time pharmacy claims depend on claims switches and pharmacy benefit manager systems. An outage at an intermediary can prevent pharmacies from confirming coverage, forcing manual workarounds or out-of-pocket payment.
+    sources: [medicare-gov-part-d, cms-home, cms-nhe, applied-insight-editorial]
+    related: ["payer:medicare", "facility:retail-pharmacy", "journey:e-prescribing", "standard:ncpdp-script", "segment:pharmaceutical-supply", "incident:change-healthcare-2024"]
+    last_verified: 2026-12-20
+
+  - slug: medicaid
+    name: Medicaid
+    category: Public programme
+    nhe_key: payer:medicaid
+    summary: A joint federal-state programme that provides health coverage to eligible low-income people, including children, pregnant women, parents, older adults, people with disabilities and, in states that expanded, other low-income adults.
+    details:
+      who_it_covers: Groups defined by federal law and state choices, including low-income children and pregnant women, people receiving Supplemental Security Income, low-income older adults and people with disabilities, and in expansion states adults with incomes up to the expansion limit set by the Affordable Care Act.
+      how_it_is_financed: Jointly by the federal government and the states. The federal share for most services is set by the Federal Medical Assistance Percentage, which is higher for states with lower per-capita income; expansion adults have a separate, higher federal match.
+      administered_by: State Medicaid agencies under federal rules overseen by CMS, often through contracted managed care organisations.
+      key_features: [Established by Title XIX of the Social Security Act in 1965, The largest public payer for long-term services and supports, Many states deliver most benefits through managed care, States operate within federal requirements and may seek waivers, Pays for a large share of births in the United States]
+      transactions: [x12-transactions, ncpdp-script, npi, icd-10-cm, cpt, hcpcs]
+      program_integrity: States and CMS conduct provider screening, payment error rate measurement, audits and fraud control through state Medicaid fraud control units.
+      resilience_considerations: State eligibility and claims systems (Medicaid management information systems) are large and often modernised in modules. Disruption at a state system or managed care organisation can affect coverage verification and provider payments.
+    sources: [medicaid-gov, cms-home, cms-nhe, applied-insight-editorial]
+    related: ["REGULATED_BY regulation:ssa-title-xix-medicaid", "REGULATED_BY regulation:affordable-care-act", "payer:chip", "segment:post-acute-long-term-care", "facility:federally-qualified-health-center", "org:cms"]
+    last_verified: 2026-12-20
+
+  - slug: chip
+    name: "Children's Health Insurance Program (CHIP)"
+    category: Public programme
+    nhe_key: payer:chip
+    summary: A joint federal-state programme that provides health coverage to children in families with incomes too high for Medicaid but who cannot afford private coverage, and in some states to pregnant women.
+    details:
+      who_it_covers: Uninsured children in families whose incomes are above Medicaid limits, up to levels set by each state, and in some states pregnant women.
+      how_it_is_financed: Jointly by the federal government and the states, with an enhanced federal matching rate that is higher than the Medicaid rate, subject to federal allotments.
+      administered_by: States, under federal oversight by CMS; states can run CHIP as an expansion of Medicaid, as a separate programme or as a combination.
+      key_features: [Created by the Balanced Budget Act of 1997 under Title XXI of the Social Security Act, Covers routine check-ups, immunisations, doctor visits, prescriptions and dental and vision care, States may charge limited premiums and cost-sharing, Often coordinated with Medicaid enrolment]
+      transactions: [x12-transactions, npi, icd-10-cm, cpt]
+      program_integrity: States apply eligibility verification and Medicaid-style payment integrity processes, and CMS measures improper payments.
+      resilience_considerations: CHIP shares eligibility and claims systems with Medicaid in many states, so the same system dependencies apply.
+    sources: [medicaid-gov-chip, cms-home, cms-nhe, applied-insight-editorial]
+    related: ["payer:medicaid", "facility:childrens-hospital", "program:maternal-child-health", "program:immunization-programs", "org:cms"]
+    last_verified: 2026-12-20
+
+  - slug: employer-sponsored-insurance
+    name: Employer-sponsored insurance
+    category: Private coverage
+    nhe_key: payer:private-health-insurance
+    summary: Health coverage that employers offer to workers and their families, either by buying insurance from a carrier or by self-funding claims through an administrator.
+    details:
+      who_it_covers: Employees, retirees in some plans, and their dependants. It is the most common source of coverage for working-age people in the United States.
+      how_it_is_financed: Employer and employee premium contributions, with employee contributions often made before tax. Federal tax law excludes employer contributions from workers' taxable income.
+      administered_by: Employers, either through fully insured plans purchased from insurers (regulated mainly by states) or self-funded plans governed by federal ERISA rules and usually administered by insurers or third-party administrators.
+      key_features: [Fully insured and self-funded arrangements, Provider networks and cost-sharing designs, Affordable Care Act requirements such as coverage of preventive services, COBRA continuation coverage after job loss, No Surprises Act protections against surprise bills]
+      transactions: [x12-transactions, ncpdp-script, npi, icd-10-cm, cpt, hcpcs]
+      program_integrity: Insurers and administrators run special investigations units and payment integrity programmes; state insurance regulators and the Department of Labor oversee plans.
+      resilience_considerations: Claims and eligibility processing is concentrated in a limited number of large insurers, administrators and clearinghouses, so outages can delay payments to providers across many employers.
+    sources: [healthcare-gov, cms-home, cms-nhe, applied-insight-editorial]
+    related: ["segment:health-insurance", "category:health-plans-payers", "REGULATED_BY regulation:affordable-care-act", "REGULATED_BY regulation:no-surprises-act", "journey:claims-adjudication-appeals", "industry:524114"]
+    last_verified: 2026-12-20
+
+  - slug: aca-marketplace
+    name: Affordable Care Act Marketplace coverage
+    category: Private coverage
+    nhe_key: payer:private-health-insurance
+    summary: Individual and family health insurance purchased through the Health Insurance Marketplaces established by the Affordable Care Act, often with income-based premium tax credits.
+    details:
+      who_it_covers: People who do not have access to affordable employer coverage or public programmes, including self-employed people and early retirees, who buy individual plans through a federal or state-based Marketplace.
+      how_it_is_financed: Enrollee premiums, reduced for eligible people by federal premium tax credits paid in advance to insurers; some enrollees also receive cost-sharing reductions.
+      administered_by: Private insurers that offer qualified health plans on federally facilitated or state-based Marketplaces, with eligibility and enrolment run by CMS or the state.
+      key_features: [Plans must cover essential health benefits, Guaranteed issue regardless of pre-existing conditions, Metal tiers that indicate the share of costs the plan pays, Annual open enrolment with special enrolment periods, Premium tax credits based on income]
+      transactions: [x12-transactions, npi, icd-10-cm, cpt, hcpcs]
+      program_integrity: CMS and states verify eligibility for tax credits, oversee agent and broker conduct, and reconcile advance credits with tax returns.
+      resilience_considerations: Marketplace eligibility platforms and insurer systems must handle enrolment peaks; outages during open enrolment affect consumers' ability to obtain coverage.
+    sources: [healthcare-gov, cms-home, cms-nhe, applied-insight-editorial]
+    related: ["REGULATED_BY regulation:affordable-care-act", "segment:health-insurance", "payer:employer-sponsored-insurance", "payer:medicaid", "org:cms"]
+    last_verified: 2026-12-20
+
+  - slug: tricare
+    name: TRICARE
+    category: Federal programme
+    nhe_key: payer:department-of-defense
+    summary: The health care programme for uniformed service members, retirees and their families, combining military hospitals and clinics with civilian provider networks.
+    details:
+      who_it_covers: Active duty and retired members of the uniformed services, National Guard and Reserve members in certain circumstances, and their eligible family members and survivors.
+      how_it_is_financed: Federal appropriations to the Department of Defense, with enrollment fees and cost-sharing for some beneficiary groups. Medicare-eligible military retirees use TRICARE For Life as a wraparound to Medicare.
+      administered_by: The Defense Health Agency, using military treatment facilities and regional civilian contractors.
+      key_features: [Several plan options such as TRICARE Prime and TRICARE Select, Care in military hospitals and clinics plus civilian networks, TRICARE For Life for Medicare-eligible beneficiaries, Pharmacy programme with retail, mail-order and military pharmacy options]
+      transactions: [x12-transactions, ncpdp-script, npi, icd-10-cm, cpt]
+      program_integrity: The Defense Health Agency's program integrity office and Department of Defense investigators address fraud and abuse.
+      resilience_considerations: The programme spans military and civilian systems and contractors; cybersecurity requirements for defense systems apply alongside HIPAA. Deployment and mobilisation can shift demand between military and civilian care.
+    sources: [tricare-mil, cms-nhe, applied-insight-editorial]
+    related: ["org:dha", "payer:medicare", "payer:va-health-care", "segment:health-insurance", "sector:defense-industrial-base"]
+    last_verified: 2026-12-20
+
+  - slug: va-health-care
+    name: Veterans Health Administration health care
+    category: Federal programme
+    nhe_key: payer:department-of-veterans-affairs
+    summary: Health care for eligible veterans, delivered mainly in VA medical centres and clinics and supplemented by community care from non-VA providers.
+    details:
+      who_it_covers: Veterans who meet service and discharge requirements, with enrolment priority groups based on factors such as service-connected disability and income. Certain family members are covered through separate VA programmes.
+      how_it_is_financed: Federal appropriations to the Department of Veterans Affairs, with copayments for some veterans and collections from veterans' private insurance for non-service-connected care.
+      administered_by: The Veterans Health Administration, an integrated delivery system that both provides and pays for care.
+      key_features: [One of the largest integrated health care systems in the United States, Enrolment priority groups, Community care programme for care outside VA facilities, Major role in training clinicians and in research, Ongoing EHR modernisation]
+      transactions: [x12-transactions, hl7-fhir, npi, icd-10-cm, cpt]
+      program_integrity: The VA Office of Inspector General audits and investigates programmes, and VA reviews community care claims for accuracy.
+      resilience_considerations: As both provider and payer, VHA depends on national IT systems and community care claims processing; it also has a statutory "fourth mission" to support national emergency preparedness and response.
+    sources: [va-health-care, cms-nhe, applied-insight-editorial]
+    related: ["org:va-vha", "payer:tricare", "technology:ehr-systems", "segment:hospitals-health-systems", "sector:government-services-and-facilities"]
+    last_verified: 2026-12-20
+
+  - slug: indian-health-service
+    name: Indian Health Service
+    category: Federal programme
+    nhe_key: payer:other-third-party
+    summary: The federal health programme for American Indians and Alaska Natives, provided through federal facilities, tribally operated programmes and urban Indian health organisations.
+    details:
+      who_it_covers: People of American Indian or Alaska Native descent who belong to, or are regarded as members of, federally recognised tribal communities, as defined in IHS eligibility regulations; some services are limited to people living in designated service areas.
+      how_it_is_financed: Federal appropriations, supplemented by collections from Medicare, Medicaid and private insurance for eligible patients. IHS funding is not an insurance entitlement, and purchased or referred care is limited by available funds.
+      administered_by: The Indian Health Service in HHS, together with tribes and tribal organisations that operate programmes under self-determination and self-governance agreements, and urban Indian organisations.
+      key_features: [Fulfils the federal trust responsibility for health services to tribes, Three delivery components often summarised as federal IHS, tribal and urban programmes, Purchased and referred care for services not available at IHS or tribal facilities, Many facilities in rural and remote areas]
+      transactions: [x12-transactions, npi, icd-10-cm, cpt]
+      program_integrity: HHS oversight bodies audit programmes; IHS and tribes maintain compliance programmes for third-party billing.
+      resilience_considerations: Remote locations, limited broadband and reliance on legacy health IT systems create operational and cyber risks; IHS is modernising its health IT.
+    sources: [cms-nhe, aspr-cip, applied-insight-editorial]
+    related: ["org:ihs", "payer:medicaid", "facility:critical-access-hospital", "segment:hospitals-health-systems", "threat:legacy-systems"]
+    last_verified: 2026-12-20
+
+  - slug: out-of-pocket
+    name: Out-of-pocket payments
+    category: Patient payments
+    nhe_key: payer:out-of-pocket
+    summary: Money that patients pay directly for care, including deductibles, copayments, coinsurance and services that insurance does not cover.
+    details:
+      who_it_covers: Everyone who uses health care, insured or uninsured. Uninsured patients pay the full charge or a discounted self-pay rate, and insured patients pay cost-sharing and any non-covered costs.
+      how_it_is_financed: Household income and savings, including health savings accounts and flexible spending accounts. Premiums paid for insurance are not counted as out-of-pocket spending in the National Health Expenditure accounts.
+      administered_by: Not administered by a single body; patients pay providers directly, and providers collect through patient billing and financial assistance programmes.
+      key_features: [Deductibles, copayments and coinsurance, Non-covered services such as some dental and vision care, Hospital charity care and financial assistance policies, Good faith estimates for uninsured and self-pay patients under the No Surprises Act, Price transparency requirements for hospitals and plans]
+      transactions: [x12-transactions]
+      program_integrity: Consumer protections include the No Surprises Act, state balance-billing laws and federal requirements for non-profit hospital financial assistance policies.
+      resilience_considerations: When insurance claims processing is disrupted, providers may ask patients to pay up front or delay billing; patients with high cost-sharing are vulnerable to financial hardship after major illness.
+    sources: [cms-nhe, healthcare-gov, cms-home, applied-insight-editorial]
+    related: ["REGULATED_BY regulation:no-surprises-act", "journey:outpatient-revenue-cycle", "payer:employer-sponsored-insurance", "course:health-economics-nhe"]
+    last_verified: 2026-12-20
+
+  - slug: workers-compensation
+    name: Workers' compensation
+    category: Other third-party
+    nhe_key: payer:other-third-party
+    summary: State-mandated and federal insurance programmes that pay for medical care and wage replacement for workers injured or made ill on the job.
+    details:
+      who_it_covers: Employees with work-related injuries or illnesses. Each state runs or regulates its own system for most private and state and local government employees; federal programmes cover federal workers and certain other groups.
+      how_it_is_financed: Employer-paid insurance premiums, self-insurance by large employers, or state funds; workers do not pay premiums.
+      administered_by: State workers' compensation agencies and insurers; the U.S. Department of Labor's Office of Workers' Compensation Programs administers federal programmes.
+      key_features: [No-fault system in exchange for limits on lawsuits against employers, Medical benefits typically without patient cost-sharing, State fee schedules and treatment guidelines, Case management and return-to-work programmes]
+      transactions: [x12-transactions, npi, icd-10-cm, cpt]
+      program_integrity: State agencies and insurers investigate claimant, provider and employer fraud; federal programmes have their own integrity units.
+      resilience_considerations: Workers' compensation claims are handled outside standard health plan workflows, so providers maintain separate billing processes; some states have adopted electronic billing standards.
+    sources: [dol-owcp, cms-nhe, applied-insight-editorial]
+    related: ["facility:urgent-care-center", "facility:physician-office", "journey:claims-adjudication-appeals", "category:health-plans-payers"]
+    last_verified: 2026-12-20

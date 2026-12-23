@@ -1,0 +1,374 @@
+# NAICS 2022 hierarchy for health care (sector 62) and related health industries outside it.
+# Codes and titles checked on 2026-12-20 against the official "2-6 digit 2022 Codes" file published at
+# https://www.census.gov/naics/ (https://www.census.gov/naics/2022NAICS/2-6%20digit_2022_Codes.xlsx).
+# Descriptions and examples are editorial summaries, not the official NAICS definitions.
+# 6-digit codes point directly at their 4-digit industry group (5-digit codes are omitted). Industries
+# outside sector 62 are included as separate roots (parent: null) when their parent is not in this file.
+system: NAICS2022
+source: census-naics
+last_verified: 2026-12-20
+industries:
+  - code: '62'
+    title: Health Care and Social Assistance
+    level: 2
+    parent: null
+    description: The NAICS sector for establishments that provide health care and social assistance. Health care is covered by subsectors 621 (ambulatory care), 622 (hospitals) and 623 (nursing and residential
+      care); subsector 624, Social Assistance, is generally outside the Healthcare and Public Health critical infrastructure sector and is not detailed here.
+    examples: [Physician offices, Hospitals, Nursing facilities, Home health agencies, Laboratories, Ambulance services]
+  - code: '621'
+    title: Ambulatory Health Care Services
+    level: 3
+    parent: '62'
+    description: Establishments that provide health care services directly or indirectly to ambulatory patients, without inpatient admission.
+    examples: [Physician and dental offices, Outpatient care centres, Medical and diagnostic laboratories, Home health care, Ambulance services, Blood and organ banks]
+  - code: '6211'
+    title: Offices of Physicians
+    level: 4
+    parent: '621'
+    description: Offices of physicians (MD and DO) in private or group practice, including mental health specialists.
+    examples: [Primary care practices, Specialty practices, Multi-specialty medical groups]
+  - code: '621111'
+    title: Offices of Physicians (except Mental Health Specialists)
+    level: 6
+    parent: '6211'
+    description: Offices of physicians other than psychiatrists, practising general or specialised medicine.
+    examples: [Family medicine practices, Internal medicine practices, Cardiology practices, Surgical group offices]
+  - code: '621112'
+    title: Offices of Physicians, Mental Health Specialists
+    level: 6
+    parent: '6211'
+    description: Offices of psychiatrists, psychoanalysts and other physicians specialising in mental health.
+    examples: [Psychiatry practices, Child and adolescent psychiatry practices]
+  - code: '6212'
+    title: Offices of Dentists
+    level: 4
+    parent: '621'
+    description: Offices of dentists in general or specialised practice.
+    examples: [General dentistry, Orthodontics, Oral surgery]
+  - code: '621210'
+    title: Offices of Dentists
+    level: 6
+    parent: '6212'
+    description: Offices of dentists in general or specialised practice, including dental surgeons.
+    examples: [General dental practices, Orthodontic practices, Periodontic practices]
+  - code: '6213'
+    title: Offices of Other Health Practitioners
+    level: 4
+    parent: '621'
+    description: Offices of independent health practitioners other than physicians and dentists.
+    examples: [Chiropractors, Optometrists, Therapists, Podiatrists]
+  - code: '621310'
+    title: Offices of Chiropractors
+    level: 6
+    parent: '6213'
+    description: Offices of chiropractors.
+    examples: [Chiropractic offices]
+  - code: '621320'
+    title: Offices of Optometrists
+    level: 6
+    parent: '6213'
+    description: Offices of optometrists providing eye examinations and vision care.
+    examples: [Optometry offices]
+  - code: '621330'
+    title: Offices of Mental Health Practitioners (except Physicians)
+    level: 6
+    parent: '6213'
+    description: Offices of independent mental health practitioners other than physicians, such as psychologists, social workers and counsellors.
+    examples: [Psychologist offices, Licensed clinical social worker offices, Marriage and family therapist offices]
+  - code: '621340'
+    title: Offices of Physical, Occupational and Speech Therapists, and Audiologists
+    level: 6
+    parent: '6213'
+    description: Offices of physical, occupational and speech therapists and audiologists.
+    examples: [Physical therapy clinics, Occupational therapy offices, Speech-language pathology offices, Audiology offices]
+  - code: '621391'
+    title: Offices of Podiatrists
+    level: 6
+    parent: '6213'
+    description: Offices of podiatrists.
+    examples: [Podiatry offices]
+  - code: '621399'
+    title: Offices of All Other Miscellaneous Health Practitioners
+    level: 6
+    parent: '6213'
+    description: Offices of health practitioners not classified elsewhere.
+    examples: [Dietitians, Midwives (independent), Acupuncturists, Nurse practitioner offices]
+  - code: '6214'
+    title: Outpatient Care Centers
+    level: 4
+    parent: '621'
+    description: Establishments that provide a range of outpatient services by medical staff, such as health centres, outpatient mental health centres, dialysis centres and freestanding surgical and emergency
+      centres.
+    examples: [Community health centres, Dialysis centres, Ambulatory surgical centres, Outpatient mental health centres]
+  - code: '621410'
+    title: Family Planning Centers
+    level: 6
+    parent: '6214'
+    description: Centres providing family planning and reproductive health services on an outpatient basis.
+    examples: [Family planning clinics]
+  - code: '621420'
+    title: Outpatient Mental Health and Substance Abuse Centers
+    level: 6
+    parent: '6214'
+    description: Outpatient centres providing services related to mental health and substance use disorders.
+    examples: [Community mental health centres, Outpatient substance use treatment programmes]
+  - code: '621491'
+    title: HMO Medical Centers
+    level: 6
+    parent: '6214'
+    description: Outpatient medical centres operated by health maintenance organisations, providing care mainly to HMO members.
+    examples: [HMO medical centres]
+  - code: '621492'
+    title: Kidney Dialysis Centers
+    level: 6
+    parent: '6214'
+    description: Outpatient facilities that provide kidney dialysis services.
+    examples: [Dialysis centres, Home dialysis training centres]
+  - code: '621493'
+    title: Freestanding Ambulatory Surgical and Emergency Centers
+    level: 6
+    parent: '6214'
+    description: Freestanding facilities that provide outpatient surgery or emergency care.
+    examples: [Ambulatory surgical centres, Freestanding emergency centres, Urgent care centres]
+  - code: '621498'
+    title: All Other Outpatient Care Centers
+    level: 6
+    parent: '6214'
+    description: Outpatient care centres not classified elsewhere, including community health centres.
+    examples: [Community and migrant health centres, Outpatient rehabilitation centres, Pain therapy centres]
+  - code: '6215'
+    title: Medical and Diagnostic Laboratories
+    level: 4
+    parent: '621'
+    description: Laboratories that provide analytic or diagnostic services, including diagnostic imaging, generally to the medical profession or patients on referral.
+    examples: [Medical laboratories, Diagnostic imaging centres]
+  - code: '621511'
+    title: Medical Laboratories
+    level: 6
+    parent: '6215'
+    description: Laboratories that perform clinical tests on specimens such as blood and tissue, including pathology and dental laboratories.
+    examples: [Clinical reference laboratories, Pathology laboratories, Medical testing laboratories]
+  - code: '621512'
+    title: Diagnostic Imaging Centers
+    level: 6
+    parent: '6215'
+    description: Establishments that produce images of the patient for diagnosis, such as X-ray, CT, MRI and ultrasound centres.
+    examples: [Diagnostic imaging centres, Mammography centres]
+  - code: '6216'
+    title: Home Health Care Services
+    level: 4
+    parent: '621'
+    description: Establishments that provide skilled nursing and related services in patients' homes.
+    examples: [Home health agencies, Visiting nurse associations, Home infusion services]
+  - code: '621610'
+    title: Home Health Care Services
+    level: 6
+    parent: '6216'
+    description: Establishments that provide skilled nursing and related services in the home, including personal care, therapy and medical equipment.
+    examples: [Home health agencies, Visiting nurse associations, In-home hospice care providers]
+  - code: '6219'
+    title: Other Ambulatory Health Care Services
+    level: 4
+    parent: '621'
+    description: Ambulatory health care services not classified elsewhere, such as ambulance services and blood and organ banks.
+    examples: [Ambulance services, Blood and organ banks, Health screening services]
+  - code: '621910'
+    title: Ambulance Services
+    level: 6
+    parent: '6219'
+    description: Establishments that provide transportation of patients by ground or air with medical care.
+    examples: [Ground ambulance services, Air ambulance services]
+  - code: '621991'
+    title: Blood and Organ Banks
+    level: 6
+    parent: '6219'
+    description: Establishments that collect, store and distribute blood and blood products and store and distribute body organs.
+    examples: [Blood centres, Organ procurement organisations, Tissue banks]
+  - code: '621999'
+    title: All Other Miscellaneous Ambulatory Health Care Services
+    level: 6
+    parent: '6219'
+    description: Ambulatory health care services not classified elsewhere.
+    examples: [Health screening services, Smoking cessation programmes, Hearing testing services]
+  - code: '622'
+    title: Hospitals
+    level: 3
+    parent: '62'
+    description: Licensed hospitals that provide inpatient medical, diagnostic and treatment services, including physician, nursing and other health services, and often outpatient services.
+    examples: [General medical and surgical hospitals, Psychiatric and substance use hospitals, 'Children''s, rehabilitation and long-term care hospitals']
+  - code: '6221'
+    title: General Medical and Surgical Hospitals
+    level: 4
+    parent: '622'
+    description: General medical and surgical hospitals providing diagnostic and medical treatment to inpatients with a wide variety of conditions.
+    examples: [Community hospitals, Academic medical centres, Critical access hospitals]
+  - code: '622110'
+    title: General Medical and Surgical Hospitals
+    level: 6
+    parent: '6221'
+    description: General medical and surgical hospitals providing diagnostic and medical treatment, both surgical and non-surgical, to inpatients.
+    examples: [General hospitals, Teaching hospitals, Critical access hospitals]
+  - code: '6222'
+    title: Psychiatric and Substance Abuse Hospitals
+    level: 4
+    parent: '622'
+    description: Hospitals that provide diagnostic, treatment and monitoring services for inpatients with mental illness or substance use disorders.
+    examples: [Psychiatric hospitals, Substance use treatment hospitals]
+  - code: '622210'
+    title: Psychiatric and Substance Abuse Hospitals
+    level: 6
+    parent: '6222'
+    description: Psychiatric and substance use hospitals providing inpatient diagnosis, treatment and monitoring.
+    examples: [Psychiatric hospitals, Children's psychiatric hospitals, Detoxification hospitals]
+  - code: '6223'
+    title: Specialty (except Psychiatric and Substance Abuse) Hospitals
+    level: 4
+    parent: '622'
+    description: Hospitals that serve patients with a particular type of disease or condition, other than psychiatric and substance use.
+    examples: [Children's hospitals, Rehabilitation hospitals, Long-term care hospitals, Cancer hospitals]
+  - code: '622310'
+    title: Specialty (except Psychiatric and Substance Abuse) Hospitals
+    level: 6
+    parent: '6223'
+    description: Specialty hospitals other than psychiatric and substance use hospitals, serving a particular type of disease or condition.
+    examples: [Children's hospitals, Rehabilitation hospitals, Long-term acute care hospitals, Orthopaedic hospitals]
+  - code: '623'
+    title: Nursing and Residential Care Facilities
+    level: 3
+    parent: '62'
+    description: Establishments that provide residential care combined with nursing, supervisory or other types of care as required by residents.
+    examples: [Skilled nursing facilities, Residential mental health facilities, Continuing care retirement communities, Assisted living facilities]
+  - code: '6231'
+    title: Nursing Care Facilities (Skilled Nursing Facilities)
+    level: 4
+    parent: '623'
+    description: Facilities that provide inpatient nursing and rehabilitative services, generally for an extended period.
+    examples: [Skilled nursing facilities, Nursing homes]
+  - code: '623110'
+    title: Nursing Care Facilities (Skilled Nursing Facilities)
+    level: 6
+    parent: '6231'
+    description: Nursing care facilities providing inpatient nursing and rehabilitative services, with permanent core staff of registered or licensed practical nurses.
+    examples: [Skilled nursing facilities, Nursing homes, Convalescent homes]
+  - code: '6232'
+    title: Residential Intellectual and Developmental Disability, Mental Health, and Substance Abuse Facilities
+    level: 4
+    parent: '623'
+    description: Residential care for people with intellectual and developmental disabilities, mental illness or substance use disorders.
+    examples: [Group homes, Residential treatment centres]
+  - code: '623210'
+    title: Residential Intellectual and Developmental Disability Facilities
+    level: 6
+    parent: '6232'
+    description: Residential facilities for people with intellectual and developmental disabilities.
+    examples: [Intermediate care facilities for people with intellectual disabilities, Group homes]
+  - code: '623220'
+    title: Residential Mental Health and Substance Abuse Facilities
+    level: 6
+    parent: '6232'
+    description: Residential care and treatment for people with mental illness or substance use disorders.
+    examples: [Residential substance use treatment facilities, Residential mental health facilities]
+  - code: '6233'
+    title: Continuing Care Retirement Communities and Assisted Living Facilities for the Elderly
+    level: 4
+    parent: '623'
+    description: Continuing care retirement communities and assisted living facilities for older adults.
+    examples: [Continuing care retirement communities, Assisted living facilities]
+  - code: '623311'
+    title: Continuing Care Retirement Communities
+    level: 6
+    parent: '6233'
+    description: Communities that provide a range of residential and personal care services, including on-site nursing care, for older adults.
+    examples: [Continuing care retirement communities]
+  - code: '623312'
+    title: Assisted Living Facilities for the Elderly
+    level: 6
+    parent: '6233'
+    description: Facilities that provide residential and personal care services, without on-site nursing care, for older adults and others who cannot fully care for themselves.
+    examples: [Assisted living facilities, Homes for the elderly without nursing care]
+  - code: '6239'
+    title: Other Residential Care Facilities
+    level: 4
+    parent: '623'
+    description: Residential care facilities not classified elsewhere.
+    examples: [Group homes for children, Halfway houses, Homes for the emotionally disturbed]
+  - code: '623990'
+    title: Other Residential Care Facilities
+    level: 6
+    parent: '6239'
+    description: Other residential care facilities not classified elsewhere.
+    examples: [Child group homes, Halfway group homes, Residential homes for people with disabilities]
+  - code: '3254'
+    title: Pharmaceutical and Medicine Manufacturing
+    level: 4
+    parent: null
+    description: Establishments that manufacture biological and medicinal products, pharmaceutical preparations, in vitro diagnostic substances and related products. Part of the HPH Laboratories, Blood, and
+      Pharmaceuticals subsector.
+    examples: [Pharmaceutical preparations, Vaccines and other biologics, In vitro diagnostic substances, Medicinal chemicals]
+  - code: '325412'
+    title: Pharmaceutical Preparation Manufacturing
+    level: 6
+    parent: '3254'
+    description: Establishments that manufacture in-vivo diagnostic substances and pharmaceutical preparations intended for internal and external consumption in dose forms.
+    examples: [Tablets and capsules, Injectable preparations, Ointments and topical preparations]
+  - code: '3391'
+    title: Medical Equipment and Supplies Manufacturing
+    level: 4
+    parent: null
+    description: Establishments that manufacture medical equipment and supplies, including laboratory apparatus, surgical and medical instruments, surgical appliances, dental equipment, ophthalmic goods and
+      dental laboratories.
+    examples: [Surgical instruments, Orthopaedic appliances, Personal protective equipment, Dental equipment]
+  - code: '339112'
+    title: Surgical and Medical Instrument Manufacturing
+    level: 6
+    parent: '3391'
+    description: Establishments that manufacture medical, surgical, ophthalmic and veterinary instruments and apparatus.
+    examples: [Syringes and needles, Catheters, Surgical instruments, Blood pressure apparatus]
+  - code: '339113'
+    title: Surgical Appliance and Supplies Manufacturing
+    level: 6
+    parent: '3391'
+    description: Establishments that manufacture surgical appliances and supplies.
+    examples: [Orthopaedic devices, Prosthetic appliances, Surgical dressings, Personal protective equipment]
+  - code: '334510'
+    title: Electromedical and Electrotherapeutic Apparatus Manufacturing
+    level: 6
+    parent: null
+    description: Establishments that manufacture electromedical and electrotherapeutic apparatus.
+    examples: [MRI equipment, Ultrasound equipment, Patient monitoring systems, Pacemakers]
+  - code: '423450'
+    title: Medical, Dental, and Hospital Equipment and Supplies Merchant Wholesalers
+    level: 6
+    parent: null
+    description: Merchant wholesale distributors of professional medical equipment, instruments and supplies.
+    examples: [Medical-surgical supply distributors, Hospital equipment wholesalers, Dental supply wholesalers]
+  - code: '424210'
+    title: Drugs and Druggists' Sundries Merchant Wholesalers
+    level: 6
+    parent: null
+    description: Merchant wholesale distributors of biological and medical products, botanical drugs, druggists' sundries and toiletries.
+    examples: [Pharmaceutical wholesalers, Vaccine distributors, Specialty drug distributors]
+  - code: '456110'
+    title: Pharmacies and Drug Retailers
+    level: 6
+    parent: null
+    description: Retailers known as pharmacies and drug stores engaged in retailing prescription or non-prescription drugs and medicines.
+    examples: [Community pharmacies, Chain drug stores, Independent pharmacies]
+  - code: '524114'
+    title: Direct Health and Medical Insurance Carriers
+    level: 6
+    parent: null
+    description: Establishments primarily engaged in initially underwriting (assuming the risk and assigning premiums) health and medical insurance policies.
+    examples: [Health insurance carriers, Health maintenance organisations (carriers), Dental insurance carriers]
+  - code: '541714'
+    title: Research and Development in Biotechnology (except Nanobiotechnology)
+    level: 6
+    parent: null
+    description: Establishments conducting biotechnology research and experimental development, except nanobiotechnology.
+    examples: [Biopharmaceutical research, Genomic research, Vaccine research and development]
+  - code: '923120'
+    title: Administration of Public Health Programs
+    level: 6
+    parent: null
+    description: Government establishments primarily engaged in planning, administering and coordinating public health programmes and services.
+    examples: [State health departments, Local health departments, Federal public health agencies]
